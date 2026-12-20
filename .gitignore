@@ -1,0 +1,17 @@
+# Secrets: never commit these
+.env
+*.env
+
+# Mac system files
+.DS_Store
+
+# Editor settings
+.vscode/
+
+# Downloaded dependencies
+vendor/
+node_modules/
+
+# Uploaded photos and database dumps
+uploads/
+*.sql.gz
