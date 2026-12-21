@@ -1,0 +1,50 @@
+:root {
+  /* Colour */
+  --color-bg: #FFFFFF;
+  --color-surface: #F5F5F7;      /* soft grey panels */
+  --color-border: #D2D2D7;
+  --color-hairline: #E8E8ED;     /* thin dividers */
+  --color-text: #1D1D1F;         /* near-black, softer than pure black */
+  --color-text-muted: #6E6E73;
+  --color-button: #000000;
+  --color-on-button: #FFFFFF;
+  --color-danger: #B3261E;       /* the only colour: errors */
+
+  /* Type */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif;
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-lg: 1.3125rem;   /* 21px */
+  --text-xl: 1.75rem;     /* 28px */
+  --text-2xl: 2.5rem;     /* 40px */
+  --text-hero: 4rem;      /* 64px */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --leading-tight: 1.05;
+  --leading-body: 1.5;
+
+  /* Space: everything sits on an 8px grid */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Shape */
+  --radius-card: 18px;
+  --radius-panel: 24px;
+  --radius-pill: 999px;  /* any value bigger than half the height makes a pill */
+
+  /* Layout */
+  --content-max: 1200px;
+  --touch-min: 44px;     /* smallest comfortable tap target */
+
+  /* Motion */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration: 250ms;
+}
