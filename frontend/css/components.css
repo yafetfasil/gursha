@@ -30,3 +30,91 @@
 @media (max-width: 600px) {
   .hero h1 { font-size: var(--text-2xl); }
 }
+/* Header: sticks to the top, frosted like Apple's */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--color-bg-translucent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--color-hairline);
+}
+.nav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-4); padding-block: var(--space-3);
+}
+.brand { display: flex; align-items: baseline; gap: var(--space-2); }
+.brand-name { font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
+.brand-amharic { font-size: var(--text-sm); color: var(--color-text-muted); }
+.address-pill {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--touch-min); padding: 0 var(--space-4);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-bg); color: var(--color-text);
+  font: inherit; font-size: var(--text-sm); cursor: pointer;
+}
+.address-pill:hover { border-color: var(--color-text-muted); }
+.nav-actions { display: flex; align-items: center; gap: var(--space-2); }
+.nav-link { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 var(--space-4); font-size: var(--text-sm); }
+
+/* Inputs */
+.input {
+  min-height: 52px; padding: 0 var(--space-6);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-bg); color: var(--color-text);
+  font: inherit;
+}
+.input:focus-visible { border-color: var(--color-text); }
+.btn-lg { min-height: 52px; padding: 0 var(--space-8); font-size: var(--text-base); }
+
+/* Address form in the hero */
+.address-form { display: flex; flex-wrap: wrap; gap: var(--space-3); width: 100%; max-width: 600px; margin-top: var(--space-4); }
+.address-form .input { flex: 1 1 300px; }
+.hint { margin: 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* Sections */
+.section { padding-bottom: var(--space-24); }
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-4); margin-bottom: var(--space-8);
+}
+.section-head h2 { margin: 0; font-size: var(--text-2xl); line-height: 1.1; font-weight: var(--weight-semibold); letter-spacing: -0.025em; }
+.section-head p { margin: var(--space-2) 0 0; }
+.muted { color: var(--color-text-muted); }
+
+/* Filter chips */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip {
+  min-height: var(--touch-min); padding: 0 var(--space-4);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-size: var(--text-sm); cursor: pointer;
+}
+.chip.is-active { background: var(--color-text); color: var(--color-bg); }
+
+/* Restaurant cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-12) var(--space-6);
+}
+.restaurant-card { display: flex; flex-direction: column; gap: var(--space-1); }
+.restaurant-card:hover { color: inherit; }
+.card-photo {
+  aspect-ratio: 4 / 3; margin-bottom: var(--space-3);
+  border-radius: var(--radius-card); background: var(--color-surface);
+  transition: transform var(--duration) var(--ease);
+}
+.restaurant-card:hover .card-photo { transform: scale(1.02); }
+.card-title { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
+.card-meta { margin: 0; font-size: var(--text-sm); }
+.is-closed .card-photo { opacity: 0.5; }
+
+/* Footer */
+.site-footer { background: var(--color-surface); }
+.footer-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-6); padding-block: var(--space-8);
+}
+.footer-inner p { margin: 0; font-size: var(--text-xs); }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); font-size: var(--text-xs); }
+.footer-links a { display: inline-flex; align-items: center; min-height: var(--touch-min); }

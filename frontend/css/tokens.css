@@ -9,6 +9,7 @@
   --color-button: #000000;
   --color-on-button: #FFFFFF;
   --color-danger: #B3261E;       /* the only colour: errors */
+  --color-bg-translucent: rgba(255, 255, 255, 0.8);  /* frosted header */
 
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif;
