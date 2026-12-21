@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow auth">
+      <h1 class="page-title">Log in</h1>
+
+      <p class="form-error" role="alert" hidden>Email or password is incorrect.</p>
+
+      <form action="#" method="post">
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="text-field" id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="text-field" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Log in</button>
+      </form>
+
+      <p class="auth-switch">Forgot your password? <a href="help.html">Contact support</a></p>
+      <p class="auth-switch">New to Gursha? <a href="register.html">Create an account</a></p>
+    </div>
+  </main>
+</body>
+</html>

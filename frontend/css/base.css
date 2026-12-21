@@ -38,3 +38,5 @@ img { display: block; max-width: 100%; }
     transition-duration: 0.01ms !important;
   }
 }
+/* The hidden attribute always wins, even over a class that sets display */
+[hidden] { display: none !important; }

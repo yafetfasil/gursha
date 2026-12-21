@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow auth">
+      <h1 class="page-title">Create an account</h1>
+      <p class="auth-sub">Order from local restaurants and track every step.</p>
+
+      <p class="form-error" role="alert" hidden>This email can't be used. Try another, or log in.</p>
+
+      <form action="#" method="post">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="text-field" id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="text-field" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number <span class="muted">(optional)</span></label>
+          <input class="text-field" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="text-field" id="password" name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="password-hint">
+          <p class="field-hint" id="password-hint">At least 10 characters.</p>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="auth-switch">Run a restaurant? <a href="partners.html">Apply as a partner</a> · Want to ride? <a href="riders.html">Deliver with us</a></p>
+    </div>
+  </main>
+</body>
+</html>
