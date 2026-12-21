@@ -41,6 +41,7 @@
   --radius-card: 18px;
   --radius-panel: 24px;
   --radius-pill: 999px;  /* any value bigger than half the height makes a pill */
+  --radius-field: 12px;  /* text boxes in forms */
 
   /* Layout */
   --content-max: 1200px;
