@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "10.0.2.4:8080:80"
+    volumes:
+      - ../../api:/var/www/api:ro
