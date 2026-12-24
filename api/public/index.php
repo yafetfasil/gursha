@@ -7,15 +7,32 @@ $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 $routes = [
-    'GET /api/health'    => 'health',
-    'GET /api/csrf'      => 'csrf',
-    'GET /api/me'        => 'me',
-    'POST /api/register' => 'register',
-    'POST /api/login'    => 'login',
-    'POST /api/logout'   => 'logout',
+    'GET /api/health'      => 'health',
+    'GET /api/csrf'        => 'csrf',
+    'GET /api/me'          => 'me',
+    'GET /api/restaurants' => 'restaurants',
+    'POST /api/register'   => 'register',
+    'POST /api/login'      => 'login',
+    'POST /api/logout'     => 'logout',
+];
+
+$patternRoutes = [
+    'GET #^/api/restaurants/([0-9]+)$#' => 'restaurant',
 ];
 
 $route = $routes["$method $path"] ?? null;
+$params = [];
+
+if ($route === null) {
+    foreach ($patternRoutes as $key => $name) {
+        [$routeMethod, $regex] = explode(' ', $key, 2);
+        if ($routeMethod === $method && preg_match($regex, $path, $matches) === 1) {
+            $route = $name;
+            $params = array_slice($matches, 1);
+            break;
+        }
+    }
+}
 
 if ($route === null) {
     json_response(['error' => 'Not found'], 404);
