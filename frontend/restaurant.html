@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Habesha Kitchen · Gursha</title>
+  <title>Restaurant · Gursha</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -27,131 +27,50 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="index.html">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      All restaurants
-    </a>
-    <div class="cover"></div>
+    <a class="back-link" href="index.html">← All restaurants</a>
 
-    <div class="split">
-      <div class="split-main">
-        <h1 class="restaurant-title">Habesha Kitchen</h1>
-        <p class="restaurant-sub">Ethiopian · Via Cardines 41</p>
-        <p class="restaurant-facts">1.2 km · €2.10 delivery · Minimum €10.00 · 29 min · Open until 23:00</p>
+    <p class="form-error" role="alert" hidden></p>
 
-        <nav class="chips menu-nav" aria-label="Menu sections">
-          <a class="chip is-active" href="#mains">Mains</a>
-          <a class="chip" href="#sides">Sides</a>
-          <a class="chip" href="#drinks">Drinks</a>
-        </nav>
+    <div id="restaurant" hidden>
+      <div class="cover"></div>
+      <h1 class="restaurant-title"></h1>
+      <p class="restaurant-sub"></p>
+      <p class="restaurant-facts"></p>
+      <nav class="menu-nav chips" aria-label="Menu sections"></nav>
 
-        <section aria-labelledby="mains">
-          <h2 class="menu-heading" id="mains">Mains</h2>
-          <ul class="dish-list">
-            <li class="dish">
-              <div class="dish-info">
-                <h3 class="dish-name">Doro wat</h3>
-                <p class="dish-desc">Chicken slow-cooked in berbere spice with a boiled egg, served on injera.</p>
-                <p class="dish-price">€13.50</p>
-              </div>
-              <button class="icon-btn" type="button" aria-label="Add doro wat to your order">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </li>
-            <li class="dish">
-              <div class="dish-info">
-                <h3 class="dish-name">Tibs</h3>
-                <p class="dish-desc">Pan-fried beef with onion, rosemary and green chilli.</p>
-                <p class="dish-price">€12.00</p>
-              </div>
-              <button class="icon-btn" type="button" aria-label="Add tibs to your order">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </li>
-            <li class="dish">
-              <div class="dish-info">
-                <h3 class="dish-name">Shiro</h3>
-                <p class="dish-desc">Creamy chickpea stew, vegan.</p>
-                <p class="dish-price">€9.00</p>
-              </div>
-              <button class="icon-btn" type="button" aria-label="Add shiro to your order">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </li>
-          </ul>
-        </section>
+      <div class="split">
+        <div class="split-main" id="menu"></div>
 
-        <section aria-labelledby="sides">
-          <h2 class="menu-heading" id="sides">Sides</h2>
-          <ul class="dish-list">
-            <li class="dish">
-              <div class="dish-info">
-                <h3 class="dish-name">Extra injera</h3>
-                <p class="dish-desc">Two rolls of soft teff flatbread.</p>
-                <p class="dish-price">€3.00</p>
-              </div>
-              <button class="icon-btn" type="button" aria-label="Add extra injera to your order">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </li>
-            <li class="dish is-sold-out">
-              <div class="dish-info">
-                <h3 class="dish-name">Sambusa</h3>
-                <p class="dish-desc">Crisp pastry filled with spiced lentils.</p>
-                <p class="dish-price">€5.50 · Sold out today</p>
-              </div>
-              <button class="icon-btn" type="button" disabled aria-label="Sambusa is sold out">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="drinks">
-          <h2 class="menu-heading" id="drinks">Drinks</h2>
-          <ul class="dish-list">
-            <li class="dish">
-              <div class="dish-info">
-                <h3 class="dish-name">Buna</h3>
-                <p class="dish-desc">Ethiopian coffee, freshly roasted.</p>
-                <p class="dish-price">€3.50</p>
-              </div>
-              <button class="icon-btn" type="button" aria-label="Add buna to your order">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </li>
-          </ul>
-        </section>
+        <aside class="cart" aria-labelledby="cart-title">
+          <h2 id="cart-title">Your order</h2>
+          <p class="cart-from">Add dishes to start an order.</p>
+          <button class="btn btn-primary btn-lg btn-block" type="button" disabled>Go to checkout</button>
+        </aside>
       </div>
-
-      <aside class="cart" aria-labelledby="cart-title">
-        <h2 id="cart-title">Your order</h2>
-        <p class="cart-from">From Habesha Kitchen</p>
-        <ul class="cart-lines">
-          <li class="cart-line"><span>1 × Doro wat</span><span>€13.50</span></li>
-          <li class="cart-line"><span>2 × Extra injera</span><span>€6.00</span></li>
-        </ul>
-        <dl class="cart-sums">
-          <div><dt>Subtotal</dt><dd>€19.50</dd></div>
-          <div><dt>Delivery · 1.2 km</dt><dd>€2.10</dd></div>
-          <div class="cart-total"><dt>Total</dt><dd>€21.60</dd></div>
-        </dl>
-        <a class="btn btn-primary btn-lg btn-block" href="checkout.html">Go to checkout</a>
-        <p class="cart-note">Prices are checked again when you pay.</p>
-      </aside>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="muted">© 2027 Gursha</p>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="partners.html">Add your restaurant</a>
-        <a href="riders.html">Deliver with us</a>
-        <a href="help.html">Help</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-    </div>
-  </footer>
+  <template id="menu-section-template">
+    <section class="menu-section">
+      <h2 class="menu-heading"></h2>
+      <ul class="dish-list"></ul>
+    </section>
+  </template>
+
+  <template id="dish-template">
+    <li class="dish">
+      <div class="dish-info">
+        <h3 class="dish-name"></h3>
+        <p class="dish-desc"></p>
+        <p class="dish-price"></p>
+      </div>
+      <button class="icon-btn" type="button">+</button>
+    </li>
+  </template>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/restaurant.js"></script>
 </body>
 </html>

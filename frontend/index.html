@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
-  
 <body>
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
@@ -44,7 +43,7 @@
       <div class="section-head">
         <div>
           <h2 id="near-title">Near you</h2>
-          <p class="muted">6 restaurants deliver to this address, nearest first.</p>
+          <p class="muted" id="restaurant-count" aria-live="polite">Loading restaurants…</p>
         </div>
         <div class="chips" role="group" aria-label="Cuisine">
           <button class="chip is-active" type="button" aria-pressed="true">All</button>
@@ -55,45 +54,17 @@
         </div>
       </div>
 
-      <div class="card-grid">
-        <a class="restaurant-card" href="restaurant.html">
-          <div class="card-photo"></div>
-          <h3 class="card-title">Arancineria Peloro</h3>
-          <p class="card-meta muted">Sicilian street food</p>
-          <p class="card-meta">0.8 km · €1.90 delivery · 22 min</p>
-        </a>
-        <a class="restaurant-card" href="restaurant.html">
-          <div class="card-photo"></div>
-          <h3 class="card-title">Habesha Kitchen</h3>
-          <p class="card-meta muted">Ethiopian</p>
-          <p class="card-meta">1.2 km · €2.10 delivery · 29 min</p>
-        </a>
-        <a class="restaurant-card" href="restaurant.html">
-          <div class="card-photo"></div>
-          <h3 class="card-title">Pizzeria del Faro</h3>
-          <p class="card-meta muted">Pizza</p>
-          <p class="card-meta">1.9 km · €2.50 delivery · 31 min</p>
-        </a>
-        <a class="restaurant-card" href="restaurant.html">
-          <div class="card-photo"></div>
-          <h3 class="card-title">Trattoria dello Stretto</h3>
-          <p class="card-meta muted">Sicilian · Seafood</p>
-          <p class="card-meta">2.5 km · €2.80 delivery · 38 min</p>
-        </a>
-        <a class="restaurant-card is-closed" href="restaurant.html">
-          <div class="card-photo"></div>
-          <h3 class="card-title">Granita &amp; Brioche</h3>
-          <p class="card-meta muted">Desserts</p>
-          <p class="card-meta muted">Not taking orders right now</p>
-        </a>
-        <a class="restaurant-card is-closed" href="restaurant.html">
-          <div class="card-photo"></div>
-          <h3 class="card-title">Sushi dello Stretto</h3>
-          <p class="card-meta muted">Japanese</p>
-          <p class="card-meta muted">3.1 km · €3.10 delivery · Opens at 19:00</p>
-        </a>
-      </div>
+      <div class="card-grid" id="restaurant-grid"></div>
     </section>
+
+    <template id="restaurant-card-template">
+      <a class="restaurant-card" href="#">
+        <div class="card-photo"></div>
+        <h3 class="card-title"></h3>
+        <p class="card-meta muted card-cuisine"></p>
+        <p class="card-meta card-status"></p>
+      </a>
+    </template>
   </main>
 
   <footer class="site-footer">
@@ -107,8 +78,10 @@
       </nav>
     </div>
   </footer>
+
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/api.js"></script>
   <script src="js/header.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
