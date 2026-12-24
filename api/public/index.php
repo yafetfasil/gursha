@@ -8,6 +8,7 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 $routes = [
     'GET /api/health' => 'health',
+    'POST /api/register' => 'register',
 ];
 
 $route = $routes["$method $path"] ?? null;
