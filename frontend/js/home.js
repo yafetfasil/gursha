@@ -18,6 +18,9 @@ $(function () {
         $card.find('.card-title').text(restaurant.name);
         $card.find('.card-cuisine').text(restaurant.cuisine);
         $card.find('.card-status').text(Gursha.statusText(restaurant));
+        if (restaurant.image) {
+          $card.find('.card-img').attr('src', restaurant.image).prop('hidden', false);
+        }
         if (!Gursha.isOrderable(restaurant)) {
           $card.addClass('is-closed');
         }
