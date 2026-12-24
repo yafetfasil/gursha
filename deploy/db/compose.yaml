@@ -5,6 +5,11 @@ services:
     env_file: .env
     environment:
       MYSQL_ROOT_HOST: 127.0.0.1
+    command:
+      - --performance-schema=OFF
+      - --max-connections=30
+      - --innodb-buffer-pool-size=128M
+    mem_limit: 640m
     ports:
       - "10.0.3.4:3306:3306"
     volumes:
