@@ -298,3 +298,15 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 }
 .auth-switch a { color: var(--color-text); font-weight: var(--weight-semibold); }
 .auth-switch a:hover { color: var(--color-text-muted); }
+
+.nav-user {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.nav-logout {
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}

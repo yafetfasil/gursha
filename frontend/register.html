@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
+  
 <body>
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
@@ -25,7 +26,7 @@
 
       <p class="form-error" role="alert" hidden>This email can't be used. Try another, or log in.</p>
 
-      <form action="#" method="post">
+      <form id="register-form" action="#" method="post">
         <div class="field">
           <label for="name">Full name</label>
           <input class="text-field" id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
@@ -50,5 +51,9 @@
       <p class="auth-switch">Run a restaurant? <a href="partners.html">Apply as a partner</a> · Want to ride? <a href="riders.html">Deliver with us</a></p>
     </div>
   </main>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
 </body>
+ 
 </html>
