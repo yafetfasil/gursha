@@ -45,7 +45,7 @@ if ($user === false) {
 if (!password_verify($password, $user['password_hash'])) {
     login_failed($email, $ip, (int) $user['id']);
 }
-if (in_array($user['status'], ['suspended', 'rejected'], true)) {
+if ($user['status'] === 'suspended') {
     log_activity((int) $user['id'], $user['role'], 'login_blocked', 'user', (int) $user['id']);
     json_response(['error' => 'This account is not active. Please contact support.'], 403);
 }
@@ -63,4 +63,5 @@ json_response([
     'ok' => true,
     'user' => ['name' => $user['name'], 'role' => $user['role'], 'status' => $user['status']],
     'must_change_password' => (bool) $user['must_change_password'],
+    'redirect' => home_page_for($user['role'], $user['status']),
 ]);

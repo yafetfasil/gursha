@@ -49,3 +49,33 @@ function nominatim_search(string $query): ?array
         'label' => (string) $results[0]['display_name'],
     ];
 }
+
+// Address -> place, with the shared cache. Used by POST /api/geocode and by merchant applications.
+// Returns null when nothing is found; throws RuntimeException when Nominatim can't be reached.
+function geocode_address(string $address): ?array
+{
+    $normalized = mb_strtolower(preg_replace('/\s+/u', ' ', $address));
+    $hash = hash('sha256', $normalized);
+
+    $stmt = db()->prepare('SELECT lat, lng, display_name FROM geocode_cache WHERE query_hash = ?');
+    $stmt->execute([$hash]);
+    $cached = $stmt->fetch();
+    if ($cached !== false) {
+        return [
+            'lat'    => (float) $cached['lat'],
+            'lng'    => (float) $cached['lng'],
+            'label'  => $cached['display_name'],
+            'cached' => true,
+        ];
+    }
+
+    $place = nominatim_search($address);
+    if ($place === null) {
+        return null;
+    }
+    $stmt = db()->prepare(
+        'INSERT IGNORE INTO geocode_cache (query_hash, query_text, lat, lng, display_name) VALUES (?, ?, ?, ?, ?)'
+    );
+    $stmt->execute([$hash, mb_substr($normalized, 0, 255), $place['lat'], $place['lng'], mb_substr($place['label'], 0, 255)]);
+    return $place + ['cached' => false];
+}

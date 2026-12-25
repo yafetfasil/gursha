@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add your restaurant · Gursha</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="login.html">Log in</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow">
+      <section class="partner-intro" aria-labelledby="partner-title">
+        <p class="eyebrow">For restaurants</p>
+        <h1 class="page-title" id="partner-title">Bring your kitchen to Gursha.</h1>
+        <p class="auth-sub">Reach customers nearby without running your own delivery.</p>
+        <ul class="partner-points">
+          <li><strong>You stay in charge.</strong> Your menu, your prices, your opening hours, and a pause switch for busy nights.</li>
+          <li><strong>We bring the riders.</strong> You cook; a rider picks the order up and takes it to the door.</li>
+          <li><strong>One simple fee.</strong> 15% commission on food sales. No sign-up fee, no monthly fee.</li>
+        </ul>
+      </section>
+
+      <form id="partner-form" action="#" method="post" novalidate>
+        <section class="form-section" aria-labelledby="about-you">
+          <h2 id="about-you">About you</h2>
+          <p>You'll use this email and password to log in.</p>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="text-field" id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="text-field" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input class="text-field" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="text-field" id="password" name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="password-hint">
+            <p class="field-hint" id="password-hint">At least 10 characters.</p>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="about-restaurant">
+          <h2 id="about-restaurant">Your restaurant</h2>
+          <div class="field">
+            <label for="restaurant_name">Restaurant name</label>
+            <input class="text-field" id="restaurant_name" name="restaurant_name" type="text" autocomplete="organization" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="cuisine">Cuisine</label>
+            <select class="text-field" id="cuisine" name="cuisine" required>
+              <option value="">Choose a cuisine</option>
+              <option>Ethiopian</option>
+              <option>Sicilian</option>
+              <option>Pizza</option>
+              <option>Japanese</option>
+              <option>Desserts</option>
+              <option>Burgers</option>
+              <option>Chinese</option>
+              <option>Indian</option>
+              <option>Mexican</option>
+              <option>Vegetarian</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="description">Short description</label>
+            <textarea class="text-field" id="description" name="description" minlength="10" maxlength="500" required aria-describedby="description-hint"></textarea>
+            <p class="field-hint" id="description-hint">What you cook and what you're known for. Customers see this on your page.</p>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="about-location">
+          <h2 id="about-location">Location</h2>
+          <p>Riders pick orders up here, and delivery distances are measured from this point.</p>
+          <div class="field">
+            <label for="address">Street address</label>
+            <div class="address-lookup">
+              <input class="text-field" id="address" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="Street, number and city" required>
+              <button class="btn btn-primary" id="partner-lookup" type="button">Look up</button>
+            </div>
+          </div>
+          <div class="form-map" id="partner-map" role="region" aria-label="Map of your restaurant's location"></div>
+          <p class="field-hint address-status" id="partner-map-status" aria-live="polite">Look up the address, then drag the pin onto your entrance.</p>
+        </section>
+
+        <p class="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Send application</button>
+        <p class="cart-note">We review every application by hand. You can log in at any time to see where it stands.</p>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/partners.js"></script>
+</body>
+</html>

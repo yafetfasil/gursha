@@ -68,6 +68,12 @@ const Gursha = (function () {
     return 'Open · ready in about ' + restaurant.prep_minutes + ' min';
   }
 
+  // Only ever navigate to one of our own pages, like "merchant.html". A full URL such as
+  // "https://evil.example" falls back to the home page (no open redirect).
+  function safePage(page) {
+    return /^[a-z-]+\.html$/.test(page || '') ? page : 'index.html';
+  }
+
   function showLocation(label) {
     if (label) {
       $('.address-pill span').text(label.split(',').slice(0, 2).join(','));
@@ -84,6 +90,7 @@ const Gursha = (function () {
     km: km,
     isOrderable: isOrderable,
     statusText: statusText,
-    showLocation: showLocation
+    showLocation: showLocation,
+    safePage: safePage
   };
 })();

@@ -11,8 +11,8 @@ $(function () {
     $button.prop('disabled', true);
 
     Gursha.post('/api/login', $form.serialize())
-      .done(function () {
-        window.location.href = 'index.html';
+      .done(function (data) {
+        window.location.href = Gursha.safePage(data.redirect);
       })
       .fail(function (xhr) {
         $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);

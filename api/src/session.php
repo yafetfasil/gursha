@@ -68,11 +68,41 @@ function current_user(): ?array
     $stmt = db()->prepare('SELECT id, name, email, role, status FROM users WHERE id = ?');
     $stmt->execute([$_SESSION['user_id']]);
     $user = $stmt->fetch();
-    if ($user === false || in_array($user['status'], ['suspended', 'rejected'], true)) {
+    // Only suspended accounts are thrown out (BR-9). Pending and rejected applicants may stay
+    // logged in, but only to read their application status (BR-7).
+    if ($user === false || $user['status'] === 'suspended') {
         end_session();
         return null;
     }
     $_SESSION['last_seen'] = time();
     $user['id'] = (int) $user['id'];
+    return $user;
+}
+
+// Where each account goes after logging in (BR-13). Decided by the server, never by the browser.
+function home_page_for(string $role, string $status): string
+{
+    if (in_array($role, ['merchant', 'rider'], true) && $status !== 'active') {
+        return 'application-status.html';
+    }
+    $pages = [
+        'customer' => 'index.html',
+        'merchant' => 'merchant.html',
+        'rider'    => 'rider.html',
+        'admin'    => 'admin.html',
+    ];
+    return $pages[$role] ?? 'index.html';
+}
+
+// Guard for role-only routes: logged in, one of these roles, and active. Otherwise 401 or 403.
+function require_user(array $roles): array
+{
+    $user = current_user();
+    if ($user === null) {
+        json_response(['error' => 'Please log in first.'], 401);
+    }
+    if (!in_array($user['role'], $roles, true) || $user['status'] !== 'active') {
+        json_response(['error' => "You don't have access to this."], 403);
+    }
     return $user;
 }

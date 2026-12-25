@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your application · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow auth">
+      <p class="eyebrow" id="status-eyebrow">Your application</p>
+      <h1 class="page-title" id="status-title">Loading…</h1>
+      <p class="auth-sub" id="status-text"></p>
+      <div class="status-box" id="status-reason" hidden>
+        <p class="status-box-label">Reason</p>
+        <p id="status-reason-text"></p>
+      </div>
+      <a class="btn btn-primary btn-lg btn-block" id="status-next" href="#" hidden>Go to your dashboard</a>
+      <p class="auth-switch">Questions? <a href="help.html">Contact support</a></p>
+    </div>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/application-status.js"></script>
+</body>
+</html>
