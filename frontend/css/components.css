@@ -12,6 +12,8 @@
 }
 .btn-primary { background: var(--color-button); color: var(--color-on-button); }
 .btn-primary:hover { opacity: 0.8; color: var(--color-on-button); }
+.btn-secondary { background: var(--color-surface); color: var(--color-text); }
+.btn-secondary:hover { background: var(--color-hairline); color: var(--color-text); }
 
 /* Hero */
 .hero {
@@ -80,9 +82,18 @@
 .input:focus-visible { border-color: var(--color-text); }
 .btn-lg { min-height: 52px; padding: 0 var(--space-8); font-size: var(--text-base); }
 
-/* Address form in the hero */
-.address-form { display: flex; flex-wrap: wrap; gap: var(--space-3); width: 100%; max-width: 600px; margin-top: var(--space-4); }
-.address-form .input { flex: 1 1 300px; }
+/* Food search in the hero */
+.search-form { position: relative; width: 100%; max-width: 600px; margin-top: var(--space-4); }
+.search-icon {
+  position: absolute; left: var(--space-6); top: 50%; transform: translateY(-50%);
+  color: var(--color-text-muted); pointer-events: none;   /* clicks go through to the input */
+}
+.search-input {
+  width: 100%;
+  padding-left: calc(var(--space-6) + 30px);   /* room for the icon */
+  -webkit-appearance: none; appearance: none;  /* drop Safari's own search-field styling */
+}
+.hero-address { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
 .hint { margin: 0; font-size: var(--text-xs); color: var(--color-text-muted); }
 
 /* Sections */

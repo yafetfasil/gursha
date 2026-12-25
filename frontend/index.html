@@ -32,8 +32,15 @@
       <p class="eyebrow">Food delivery near you</p>
       <h1>Local kitchens, brought to you with care.</h1>
       <p class="lead">Gursha is the Ethiopian gesture of feeding someone you love. Order from local restaurants and follow every step to your door.</p>
-      <button class="btn btn-primary btn-lg js-open-address" id="hero-address-btn" type="button">Set your delivery address</button>
-      <p class="hint">Delivery from €1.50, plus €0.50 per km. Up to 8 km.</p>
+      <form class="search-form" id="food-search-form" role="search" action="#" method="post">
+        <label class="visually-hidden" for="food-search">Search restaurants, dishes or cuisines</label>
+        <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="input search-input" id="food-search" name="q" type="search" placeholder="Search restaurants, dishes or cuisines" autocomplete="off" maxlength="80" enterkeyhint="search">
+      </form>
+      <div class="hero-address">
+        <button class="btn btn-secondary js-open-address" id="hero-address-btn" type="button">Set your delivery address</button>
+        <p class="hint">Delivery from €1.50, plus €0.50 per km. Up to 8 km.</p>
+      </div>
     </section>
 
     <section class="container section" aria-labelledby="near-title">
@@ -42,13 +49,7 @@
           <h2 id="near-title">Near you</h2>
           <p class="muted" id="restaurant-count" aria-live="polite">Loading restaurants…</p>
         </div>
-        <div class="chips" role="group" aria-label="Cuisine">
-          <button class="chip is-active" type="button" aria-pressed="true">All</button>
-          <button class="chip" type="button" aria-pressed="false">Sicilian</button>
-          <button class="chip" type="button" aria-pressed="false">Pizza</button>
-          <button class="chip" type="button" aria-pressed="false">Ethiopian</button>
-          <button class="chip" type="button" aria-pressed="false">Desserts</button>
-        </div>
+        <div class="chips" id="cuisine-chips" role="group" aria-label="Cuisine"></div>
       </div>
 
       <div class="card-grid" id="restaurant-grid"></div>
@@ -71,6 +72,7 @@
         <h3 class="card-title"></h3>
         <p class="card-meta muted card-cuisine"></p>
         <p class="card-meta card-status"></p>
+        <p class="card-meta muted card-match" hidden></p>
       </a>
     </template>
   </main>
