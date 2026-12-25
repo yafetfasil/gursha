@@ -13,6 +13,7 @@
   --color-danger-surface: #FCEEEE;  /* soft background behind error messages */
   --color-ochre: #C99A2E;
   --color-on-dark-muted: #A1A1A6;
+  --color-backdrop: rgba(0, 0, 0, 0.4);
 
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif;

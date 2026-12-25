@@ -14,9 +14,11 @@ function remember_delivery(array $place): void
 {
     start_session();
     $_SESSION['delivery'] = [
-        'label' => $place['label'],
-        'lat'   => (float) $place['lat'],
-        'lng'   => (float) $place['lng'],
+        'label'   => $place['label'],
+        'lat'     => (float) $place['lat'],
+        'lng'     => (float) $place['lng'],
+        'geo_lat' => (float) $place['lat'],
+        'geo_lng' => (float) $place['lng'],
     ];
 }
 

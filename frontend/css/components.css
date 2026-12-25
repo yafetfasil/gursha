@@ -358,3 +358,25 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 }
 .story-body { margin: 0; max-width: 520px; font-size: var(--text-lg); color: var(--color-on-dark-muted); }
 .story-feature-art { flex: 0 1 320px; width: 320px; max-width: 100%; height: auto; margin-inline: auto; }
+/* Address panel (native <dialog>) with the map pin */
+.address-dialog {
+  width: min(560px, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.address-dialog::backdrop { background: var(--color-backdrop); }
+.address-dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+.address-lookup { display: flex; gap: var(--space-3); }
+.address-lookup .text-field { flex: 1 1 auto; min-width: 0; }
+.address-found { margin-top: var(--space-4); }
+.address-map { height: 280px; margin-top: var(--space-3); border-radius: var(--radius-card); }
+.address-dialog-close {
+  position: absolute; top: var(--space-4); right: var(--space-4);
+  width: var(--touch-min); height: var(--touch-min);
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-surface); color: var(--color-text);
+  font-size: var(--text-lg); cursor: pointer;
+}

@@ -3,13 +3,11 @@
 $(function () {
   const $grid = $('#restaurant-grid');
   const $count = $('#restaurant-count');
-  const $form = $('.address-form');
-  const $input = $('#address');
-  const $addressError = $('#address-error');
-  const $button = $form.find('button[type="submit"]');
+  const $heroButton = $('#hero-address-btn');
 
   function render(list, location) {
     $grid.empty();
+    $heroButton.text(location ? 'Change delivery address' : 'Set your delivery address');
 
     if (location && list.length === 0) {
       $count.text('No restaurants deliver to this address yet. Try another address nearby.');
@@ -53,26 +51,7 @@ $(function () {
       });
   }
 
-  $form.on('submit', function (event) {
-    event.preventDefault();
-    $addressError.prop('hidden', true);
-    $button.prop('disabled', true);
-
-    Gursha.post('/api/geocode', { address: $input.val() })
-      .done(function () {
-        loadRestaurants();
-      })
-      .fail(function (xhr) {
-        $addressError.text(Gursha.errorMessage(xhr)).prop('hidden', false);
-      })
-      .always(function () {
-        $button.prop('disabled', false);
-      });
-  });
-
-  $('.address-pill').on('click', function () {
-    $input.trigger('focus');
-  });
+  $(document).on('gursha:location-changed', loadRestaurants);
 
   loadRestaurants();
 });

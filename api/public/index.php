@@ -15,6 +15,7 @@ $routes = [
     'POST /api/login'      => 'login',
     'POST /api/logout'     => 'logout',
     'POST /api/geocode'  => 'geocode',
+    'POST /api/location' => 'location',
 ];
 
 $patternRoutes = [
