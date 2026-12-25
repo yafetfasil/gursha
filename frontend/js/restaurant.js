@@ -21,6 +21,7 @@ $(function () {
     const orderable = Gursha.isOrderable(restaurant);
 
     document.title = restaurant.name + ' · Gursha';
+    Gursha.showLocation(data.location);
     $('.restaurant-title').text(restaurant.name);
     $('.restaurant-sub').text(restaurant.description || restaurant.cuisine);
     $('.restaurant-facts').text(Gursha.statusText(restaurant) + ' · ' + restaurant.address);
@@ -52,4 +53,7 @@ $(function () {
 
     $('#restaurant').prop('hidden', false);
   }
+$('.address-pill').on('click', function () {
+  window.location.href = 'index.html';
+});
 });

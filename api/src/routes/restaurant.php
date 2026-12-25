@@ -35,5 +35,8 @@ foreach ($stmt as $row) {
         'is_available' => (bool) $row['is_available'],
     ];
 }
-
-json_response(['restaurant' => $found[0], 'categories' => array_values($categories)]);
+json_response([
+    'restaurant' => $found[0],
+    'categories' => array_values($categories),
+    'location'   => delivery_location()['label'] ?? null,
+]);

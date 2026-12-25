@@ -44,18 +44,34 @@ const Gursha = (function () {
     return euroFormat.format(cents / 100);
   }
 
+  function km(metres) {
+    return (metres / 1000).toFixed(1) + ' km';
+  }
+
   function isOrderable(restaurant) {
-    return restaurant.is_open && !restaurant.is_paused;
+    return restaurant.is_open && !restaurant.is_paused && restaurant.in_range !== false;
   }
 
   function statusText(restaurant) {
+    if (restaurant.in_range === false) {
+      return 'Too far to deliver to your address';
+    }
     if (restaurant.is_paused) {
       return 'Not taking orders right now';
     }
     if (!restaurant.is_open) {
       return restaurant.opens_next ? 'Opens at ' + restaurant.opens_next : 'Closed now';
     }
+    if (restaurant.distance_m !== undefined) {
+      return km(restaurant.distance_m) + ' · ' + euros(restaurant.fee_cents) + ' delivery · ' + restaurant.eta_minutes + ' min';
+    }
     return 'Open · ready in about ' + restaurant.prep_minutes + ' min';
+  }
+
+  function showLocation(label) {
+    if (label) {
+      $('.address-pill span').text(label.split(',').slice(0, 2).join(','));
+    }
   }
 
   return {
@@ -64,7 +80,9 @@ const Gursha = (function () {
     errorMessage: errorMessage,
     fromTemplate: fromTemplate,
     euros: euros,
+    km: km,
     isOrderable: isOrderable,
-    statusText: statusText
+    statusText: statusText,
+    showLocation: showLocation
   };
 })();

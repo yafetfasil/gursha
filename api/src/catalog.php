@@ -2,10 +2,28 @@
 declare(strict_types=1);
 
 const PLATFORM_TIMEZONE = 'Europe/Rome';
+const RIDER_METRES_PER_MINUTE = 250;
+const PICKUP_BUFFER_MINUTES = 5;
 
 function platform_now(): DateTimeImmutable
 {
     return new DateTimeImmutable('now', new DateTimeZone(PLATFORM_TIMEZONE));
+}
+
+function remember_delivery(array $place): void
+{
+    start_session();
+    $_SESSION['delivery'] = [
+        'label' => $place['label'],
+        'lat'   => (float) $place['lat'],
+        'lng'   => (float) $place['lng'],
+    ];
+}
+
+function delivery_location(): ?array
+{
+    start_session();
+    return $_SESSION['delivery'] ?? null;
 }
 
 function fetch_restaurants(?int $onlyId = null): array
@@ -13,9 +31,10 @@ function fetch_restaurants(?int $onlyId = null): array
     $now = platform_now();
     $weekday = (int) $now->format('N');
     $time = $now->format('H:i:s');
+    $location = delivery_location();
 
     $sql = "SELECT r.id, r.name, r.description, r.cuisine, r.image_path, r.address,
-                   r.min_order_cents, r.prep_minutes, r.is_paused,
+                   r.lat, r.lng, r.min_order_cents, r.prep_minutes, r.is_paused,
                    EXISTS (SELECT 1 FROM opening_hours h
                            WHERE h.restaurant_id = r.id AND h.weekday = ?
                              AND h.opens_at <= ? AND h.closes_at > ?) AS is_open,
@@ -36,7 +55,7 @@ function fetch_restaurants(?int $onlyId = null): array
 
     $list = [];
     foreach ($stmt as $row) {
-        $list[] = [
+        $item = [
             'id'              => (int) $row['id'],
             'name'            => $row['name'],
             'description'     => $row['description'],
@@ -49,6 +68,18 @@ function fetch_restaurants(?int $onlyId = null): array
             'is_paused'       => (bool) $row['is_paused'],
             'opens_next'      => $row['opens_next'] === null ? null : substr($row['opens_next'], 0, 5),
         ];
+
+        if ($location !== null) {
+            $quote = delivery_quote((float) $row['lat'], (float) $row['lng'], $location['lat'], $location['lng']);
+            $item['distance_m']  = $quote['distance_m'];
+            $item['fee_cents']   = $quote['fee_cents'];
+            $item['in_range']    = $quote['in_range'];
+            $item['eta_minutes'] = $item['prep_minutes']
+                + (int) ceil($quote['distance_m'] / RIDER_METRES_PER_MINUTE)
+                + PICKUP_BUFFER_MINUTES;
+        }
+
+        $list[] = $item;
     }
     return $list;
 }

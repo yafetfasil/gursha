@@ -31,12 +31,13 @@
       <p class="eyebrow">Food delivery near you</p>
       <h1>Local kitchens, brought to you with care.</h1>
       <p class="lead">Gursha is the Ethiopian gesture of feeding someone you love. Order from local restaurants and follow every step to your door.</p>
-      <form class="address-form" action="#" method="get">
+      <form class="address-form" action="#" method="post">
         <label class="visually-hidden" for="address">Delivery address</label>
         <input class="input" id="address" name="address" type="text" placeholder="Enter your delivery address" autocomplete="street-address" required>
         <button class="btn btn-primary btn-lg" type="submit">Find food</button>
       </form>
-      <p class="hint">Delivery from €1.50, plus €0.50 per km. Up to 6 km.</p>
+      <p class="form-error" id="address-error" role="alert" hidden></p>
+      <p class="hint">Delivery from €1.50, plus €0.50 per km. Up to 8 km.</p>
     </section>
 
     <section class="container section" aria-labelledby="near-title">

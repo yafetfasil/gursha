@@ -12,29 +12,32 @@ $hash = hash('sha256', $normalized);
 $stmt = db()->prepare('SELECT lat, lng, display_name FROM geocode_cache WHERE query_hash = ?');
 $stmt->execute([$hash]);
 $cached = $stmt->fetch();
+
 if ($cached !== false) {
-    json_response([
-        'lat'    => (float) $cached['lat'],
-        'lng'    => (float) $cached['lng'],
-        'label'  => $cached['display_name'],
-        'cached' => true,
-    ]);
+    $place = [
+        'lat'   => (float) $cached['lat'],
+        'lng'   => (float) $cached['lng'],
+        'label' => $cached['display_name'],
+    ];
+    remember_delivery($place);
+    json_response($place + ['cached' => true]);
 }
 
 try {
-    $found = nominatim_search($address);
+    $place = nominatim_search($address);
 } catch (RuntimeException $e) {
     error_log('Geocoding failed: ' . $e->getMessage());
     json_response(['error' => "We can't look up addresses right now. Please try again in a minute."], 503);
 }
 
-if ($found === null) {
+if ($place === null) {
     json_response(['error' => "We couldn't find that address. Try adding the street number and city."], 404);
 }
 
 $stmt = db()->prepare(
     'INSERT IGNORE INTO geocode_cache (query_hash, query_text, lat, lng, display_name) VALUES (?, ?, ?, ?, ?)'
 );
-$stmt->execute([$hash, mb_substr($normalized, 0, 255), $found['lat'], $found['lng'], mb_substr($found['label'], 0, 255)]);
+$stmt->execute([$hash, mb_substr($normalized, 0, 255), $place['lat'], $place['lng'], mb_substr($place['label'], 0, 255)]);
 
-json_response($found + ['cached' => false]);
+remember_delivery($place);
+json_response($place + ['cached' => false]);
