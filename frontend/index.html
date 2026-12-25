@@ -95,12 +95,9 @@
       <button class="btn btn-primary" type="submit">Look up</button>
     </form>
     <p class="form-error" id="address-dialog-error" role="alert" hidden></p>
-    <div id="address-map-step" hidden>
-      <p class="field-hint address-found" id="address-found"></p>
-      <div class="address-map" id="address-map" role="region" aria-label="Map. Drag the pin to your door."></div>
-      <p class="field-hint">Drag the pin to your exact door.</p>
-      <button class="btn btn-primary btn-lg btn-block" id="address-confirm" type="button">Use this address</button>
-    </div>
+    <div class="address-map" id="address-map" role="region" aria-label="Map of your delivery address"></div>
+    <p class="field-hint address-status" id="address-status" aria-live="polite">Search for your street and the map will take you there.</p>
+    <button class="btn btn-primary btn-lg btn-block" id="address-confirm" type="button" disabled>Use this address</button>
     <button class="address-dialog-close" id="address-cancel" type="button" aria-label="Close">×</button>
   </dialog>
 

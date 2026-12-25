@@ -39,21 +39,35 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 .nav {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  /* Three columns: logo | pill | buttons. The side columns are equal, so the pill stays centred */
+  display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center;
   gap: var(--space-4); padding-block: var(--space-3);
 }
-.brand { display: flex; align-items: baseline; gap: var(--space-2); }
+.brand { justify-self: start; display: flex; align-items: baseline; gap: var(--space-2); }
 .brand-name { font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
 .brand-amharic { font-size: var(--text-sm); color: var(--color-text-muted); }
 .address-pill {
+  justify-self: center;
   display: inline-flex; align-items: center; gap: var(--space-2);
+  max-width: 320px; min-width: 0;   /* as wide as its text, up to 320px */
   min-height: var(--touch-min); padding: 0 var(--space-4);
   border: 1px solid var(--color-border); border-radius: var(--radius-pill);
   background: var(--color-bg); color: var(--color-text);
   font: inherit; font-size: var(--text-sm); cursor: pointer;
 }
 .address-pill:hover { border-color: var(--color-text-muted); }
-.nav-actions { display: flex; align-items: center; gap: var(--space-2); }
+.address-pill svg { flex: 0 0 auto; }
+.address-pill span {            /* long addresses end in "…" */
+  min-width: 0;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.nav-actions { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+
+/* Phones: logo and buttons on the first row, the pill full width underneath */
+@media (max-width: 600px) {
+  .nav { grid-template-columns: 1fr auto; }
+  .address-pill { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; max-width: none; }
+}
 .nav-link { display: inline-flex; align-items: center; min-height: var(--touch-min); padding: 0 var(--space-4); font-size: var(--text-sm); }
 
 /* Inputs */
@@ -358,9 +372,10 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 }
 .story-body { margin: 0; max-width: 520px; font-size: var(--text-lg); color: var(--color-on-dark-muted); }
 .story-feature-art { flex: 0 1 320px; width: 320px; max-width: 100%; height: auto; margin-inline: auto; }
-/* Address panel (native <dialog>) with the map pin */
+
+/* Address panel (native <dialog>): search, map and button visible from the start */
 .address-dialog {
-  width: min(560px, calc(100vw - 2 * var(--space-4)));
+  width: min(640px, calc(100vw - 2 * var(--space-4)));
   padding: var(--space-8);
   border: 0;
   border-radius: var(--radius-panel);
@@ -371,29 +386,18 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 .address-dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
 .address-lookup { display: flex; gap: var(--space-3); }
 .address-lookup .text-field { flex: 1 1 auto; min-width: 0; }
-.address-found { margin-top: var(--space-4); }
-.address-map { height: 280px; margin-top: var(--space-3); border-radius: var(--radius-card); }
+.address-map {
+  height: min(340px, 45vh);   /* never taller than 45% of the screen */
+  margin-top: var(--space-4);
+  border-radius: var(--radius-card);
+}
+.address-status { margin: var(--space-3) 0 var(--space-4); }
+.address-dialog .btn-block { margin-top: 0; }
+.address-dialog .btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .address-dialog-close {
   position: absolute; top: var(--space-4); right: var(--space-4);
   width: var(--touch-min); height: var(--touch-min);
   border: 0; border-radius: var(--radius-pill);
   background: var(--color-surface); color: var(--color-text);
   font-size: var(--text-lg); cursor: pointer;
-}
-/* Address pill: constant size; long addresses end in "…" */
-.address-pill {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 1 280px;
-  width: 280px;
-  min-width: 0;
-}
-.address-pill svg { flex: 0 0 auto; }
-.address-pill span {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  text-align: left;
 }
