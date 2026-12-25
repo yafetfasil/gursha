@@ -22,6 +22,7 @@ $routes = [
     'GET /api/merchant/restaurant' => 'merchant_restaurant',
     'POST /api/merchant/restaurant' => 'merchant_profile',
     'POST /api/merchant/restaurant/pause' => 'merchant_pause',
+    'POST /api/merchant/restaurant/hours' => 'merchant_hours',
 ];
 
 $patternRoutes = [

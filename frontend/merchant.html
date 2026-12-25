@@ -28,6 +28,7 @@
 
     <nav class="chips area-nav" aria-label="Sections">
       <a class="chip" href="#orders-switch">Orders</a>
+      <a class="chip" href="#hours">Hours</a>
       <a class="chip" href="#profile">Profile</a>
     </nav>
 
@@ -39,6 +40,33 @@
       <button class="switch" id="taking-orders" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label">
         <span class="switch-knob" aria-hidden="true"></span>
       </button>
+    </section>
+
+    <section class="panel" id="hours" aria-labelledby="hours-title">
+      <h2 id="hours-title">Opening hours</h2>
+      <p class="muted">Italian time. Untick a day to close it. Up to two periods a day, for example lunch and dinner.</p>
+      <form id="hours-form" action="#" method="post" novalidate>
+        <div class="hours-grid" id="hours-grid"></div>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="form-ok" role="status" hidden></p>
+        <button class="btn btn-primary btn-lg" type="submit">Save hours</button>
+      </form>
+      <template id="day-template">
+        <div class="hours-day">
+          <label class="hours-open"><input class="js-open" type="checkbox"> <span class="hours-name"></span></label>
+          <div class="hours-periods"></div>
+          <p class="hours-closed muted">Closed</p>
+          <button class="link-btn js-add" type="button">Add a second period</button>
+        </div>
+      </template>
+      <template id="period-template">
+        <div class="hours-period">
+          <input class="text-field js-opens" type="time" step="900" required>
+          <span aria-hidden="true">–</span>
+          <input class="text-field js-closes" type="time" step="900" required>
+          <button class="icon-btn js-remove" type="button" aria-label="Remove this period">×</button>
+        </div>
+      </template>
     </section>
 
     <section class="panel" id="profile" aria-labelledby="profile-title">
@@ -90,5 +118,6 @@
   <script src="js/api.js"></script>
   <script src="js/header.js"></script>
   <script src="js/merchant.js"></script>
+  <script src="js/merchant-hours.js"></script>
 </body>
 </html>
