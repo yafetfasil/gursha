@@ -380,3 +380,20 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
   background: var(--color-surface); color: var(--color-text);
   font-size: var(--text-lg); cursor: pointer;
 }
+/* Address pill: constant size; long addresses end in "…" */
+.address-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 280px;
+  width: 280px;
+  min-width: 0;
+}
+.address-pill svg { flex: 0 0 auto; }
+.address-pill span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+}

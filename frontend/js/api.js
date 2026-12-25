@@ -71,6 +71,7 @@ const Gursha = (function () {
   function showLocation(label) {
     if (label) {
       $('.address-pill span').text(label.split(',').slice(0, 2).join(','));
+      $('.address-pill').attr('title', label);
     }
   }
 
