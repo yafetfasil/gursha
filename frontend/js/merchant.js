@@ -15,18 +15,27 @@ $(function () {
   function showStatus(r) {
     $('#m-name').text(r.name);
     let status;
+    let state;
     let visibility;
     if (r.status !== 'live') {
       status = 'Not live';
+      state = 'off';
       visibility = 'Your restaurant is not visible to customers. Contact support if this is unexpected.';
     } else if (r.available_dishes === 0) {
-      status = 'Live · hidden';
+      status = 'Hidden';
+      state = 'hidden';
       visibility = 'Customers will see your restaurant as soon as you add at least one available dish.';
+    } else if (r.is_paused) {
+      status = 'Paused';
+      state = 'paused';
+      visibility = 'Customers can see your menu but can’t order until you switch orders back on.';
     } else {
-      status = r.is_paused ? 'Live · paused' : 'Live';
-      visibility = r.available_dishes + (r.available_dishes === 1 ? ' dish' : ' dishes') + ' on your menu.';
+      status = 'Live';
+      state = 'live';
+      visibility = r.available_dishes + (r.available_dishes === 1 ? ' dish' : ' dishes') + ' on your menu. Customers can order now.';
     }
-    $('#m-status').text(status);
+    // The class picks the dot: green live, orange paused, hollow ring hidden, grey off.
+    $('#m-status').text(status).removeClass('is-live is-paused is-hidden is-off').addClass('is-' + state);
     $('#m-visibility').text(visibility);
   }
 

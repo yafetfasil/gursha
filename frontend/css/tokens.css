@@ -14,6 +14,12 @@
   --color-ochre: #C99A2E;
   --color-on-dark-muted: #A1A1A6;
   --color-backdrop: rgba(0, 0, 0, 0.4);
+  --color-partner-bg: #F3F1EA;   /* partner area header: the tibeb's cream */
+  --color-indigo: #1F2A44;       /* tibeb thread */
+  /* Status dots: Apple's system colours, used only as small dots next to a word */
+  --color-live: #34C759;
+  --color-paused: #FF9F0A;
+  --color-off: #86868B;
 
   /* Type */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif;
