@@ -1,15 +1,17 @@
 'use strict';
 
 // Address panel: search box, map and confirm button are all visible from the start.
-// The map opens on the city; a lookup flies to the address and drops a draggable pin.
+// Two ways to choose the door, which can be mixed:
+//   - type an address and press Look up: the map flies there and moves the pin
+//   - drag the pin, or tap the map, to place it yourself
+// The server turns the final pin into an address label (see api/src/routes/location.php).
 $(function () {
   const dialog = document.getElementById('address-dialog');
   if (!dialog) {
     return;
   }
 
-  const MAX_PIN_DISTANCE_M = 300;
-  // Where the map starts before any lookup: the centre of the launch city (Messina).
+  // Where the map starts: the centre of the launch city (Messina).
   const START_VIEW = { center: [38.1938, 15.5540], zoom: 13 };
   const STREET_ZOOM = 17;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,10 +23,14 @@ $(function () {
   const $confirm = $('#address-confirm');
   let map = null;
   let marker = null;
-  let lookedUp = null;
 
   function showError(message) {
     $error.text(message).prop('hidden', false);
+  }
+
+  function pinPlaced(message) {
+    $confirm.prop('disabled', false);
+    $status.text(message);
   }
 
   function createMap() {
@@ -33,6 +39,16 @@ $(function () {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
+
+    marker = L.marker(START_VIEW.center, { draggable: true, title: 'Your door' }).addTo(map);
+    marker.on('dragend', function () {
+      pinPlaced('Pin placed. Zoom in to check it sits on your door.');
+    });
+    // A tap on the map (not a pan) moves the pin there.
+    map.on('click', function (event) {
+      marker.setLatLng(event.latlng);
+      pinPlaced('Pin placed. Zoom in to check it sits on your door.');
+    });
   }
 
   function openDialog() {
@@ -47,11 +63,7 @@ $(function () {
   }
 
   function goTo(lat, lng) {
-    if (marker === null) {
-      marker = L.marker([lat, lng], { draggable: true, title: 'Your door' }).addTo(map);
-    } else {
-      marker.setLatLng([lat, lng]);
-    }
+    marker.setLatLng([lat, lng]);
     if (reduceMotion) {
       map.setView([lat, lng], STREET_ZOOM);
     } else {
@@ -65,10 +77,8 @@ $(function () {
 
     Gursha.post('/api/geocode', { address: $input.val() })
       .done(function (place) {
-        lookedUp = place;
-        $status.text(place.label + ' · Drag the pin to your exact door.');
         goTo(place.lat, place.lng);
-        $confirm.prop('disabled', false);
+        pinPlaced(place.label + ' · Drag the pin to your exact door.');
       })
       .fail(function (xhr) {
         showError(Gursha.errorMessage(xhr));
@@ -76,14 +86,9 @@ $(function () {
   });
 
   $confirm.on('click', function () {
-    if (marker === null || lookedUp === null) {
-      return;
-    }
     const pin = marker.getLatLng();
-    if (pin.distanceTo([lookedUp.lat, lookedUp.lng]) > MAX_PIN_DISTANCE_M) {
-      showError('Your pin is more than 300 m from the address. Move it closer, or change the address.');
-      return;
-    }
+    $error.prop('hidden', true);
+    $confirm.prop('disabled', true).text('Saving…');   // no double submits
 
     Gursha.post('/api/location', { lat: pin.lat, lng: pin.lng })
       .done(function () {
@@ -92,6 +97,9 @@ $(function () {
       })
       .fail(function (xhr) {
         showError(Gursha.errorMessage(xhr));
+      })
+      .always(function () {
+        $confirm.prop('disabled', false).text('Use this address');
       });
   });
 

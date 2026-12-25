@@ -386,6 +386,7 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 .address-dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); font-weight: var(--weight-semibold); }
 .address-lookup { display: flex; gap: var(--space-3); }
 .address-lookup .text-field { flex: 1 1 auto; min-width: 0; }
+.address-lookup .btn { flex: 0 0 auto; white-space: nowrap; }   /* "Look up" never breaks onto two lines */
 .address-map {
   height: min(340px, 45vh);   /* never taller than 45% of the screen */
   margin-top: var(--space-4);
