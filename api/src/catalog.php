@@ -43,7 +43,9 @@ function fetch_restaurants(?int $onlyId = null): array
                    (SELECT MIN(h.opens_at) FROM opening_hours h
                      WHERE h.restaurant_id = r.id AND h.weekday = ? AND h.opens_at > ?) AS opens_next
             FROM restaurants r
-            WHERE r.status = 'live'";
+            WHERE r.status = 'live'
+              AND EXISTS (SELECT 1 FROM menu_items m
+                          WHERE m.restaurant_id = r.id AND m.is_available = 1 AND m.is_archived = 0)";
     $values = [$weekday, $time, $time, $weekday, $time];
 
     if ($onlyId !== null) {

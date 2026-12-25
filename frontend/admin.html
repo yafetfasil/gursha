@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applications · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <h1 class="page-title">Applications</h1>
+    <p class="muted" id="app-count" aria-live="polite">Loading…</p>
+    <p class="form-error" id="admin-error" role="alert" hidden></p>
+    <div class="app-list" id="app-list"></div>
+
+    <template id="app-template">
+      <article class="app-card">
+        <div class="app-head">
+          <div>
+            <p class="app-role"></p>
+            <h2 class="app-title"></h2>
+            <p class="app-sub muted"></p>
+          </div>
+          <div class="app-actions">
+            <button class="btn btn-secondary js-reject" type="button">Reject</button>
+            <button class="btn btn-primary js-approve" type="button">Approve</button>
+          </div>
+        </div>
+        <p class="app-description"></p>
+        <dl class="app-facts">
+          <div><dt>Owner</dt><dd class="app-owner"></dd></div>
+          <div><dt>Email</dt><dd class="app-email"></dd></div>
+          <div><dt>Phone</dt><dd class="app-phone"></dd></div>
+          <div><dt>Submitted</dt><dd class="app-date"></dd></div>
+          <div class="app-address-row"><dt>Address</dt><dd><span class="app-address"></span> <a class="app-map-link" href="#" target="_blank" rel="noopener noreferrer">View on map</a></dd></div>
+        </dl>
+      </article>
+    </template>
+  </main>
+
+  <dialog id="reject-dialog" class="modal" aria-labelledby="reject-title">
+    <form id="reject-form" method="dialog">
+      <h2 id="reject-title">Reject application</h2>
+      <p class="muted" id="reject-who"></p>
+      <div class="field">
+        <label for="reject-reason">Reason</label>
+        <textarea class="text-field" id="reject-reason" name="reason" minlength="5" maxlength="255" required aria-describedby="reject-hint"></textarea>
+        <p class="field-hint" id="reject-hint">The applicant sees this when they log in. Be clear and polite.</p>
+      </div>
+      <p class="form-error" id="reject-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="reject-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Reject application</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

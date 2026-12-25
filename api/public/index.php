@@ -18,10 +18,13 @@ $routes = [
     'POST /api/location' => 'location',
     'POST /api/applications/merchant' => 'apply_merchant',
     'GET /api/application' => 'application',
+    'GET /api/admin/applications' => 'admin_applications',
 ];
 
 $patternRoutes = [
     'GET #^/api/restaurants/([0-9]+)$#' => 'restaurant',
+    'POST #^/api/admin/applications/([0-9]+)/approve$#' => 'admin_approve',
+    'POST #^/api/admin/applications/([0-9]+)/reject$#' => 'admin_reject',
 ];
 
 $route = $routes["$method $path"] ?? null;
