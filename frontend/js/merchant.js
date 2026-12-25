@@ -1,0 +1,110 @@
+'use strict';
+
+// Merchant dashboard: status, the pause switch (BR-19) and the profile (BR-20).
+$(function () {
+  const $switch = $('#taking-orders');
+  const $form = $('#profile-form');
+  const $error = $form.find('.form-error');
+  const $ok = $form.find('.form-ok');
+  const $save = $form.find('button[type="submit"]');
+
+  function centsToInput(cents) {
+    return (cents / 100).toFixed(2);
+  }
+
+  function showStatus(r) {
+    $('#m-name').text(r.name);
+    let status;
+    let visibility;
+    if (r.status !== 'live') {
+      status = 'Not live';
+      visibility = 'Your restaurant is not visible to customers. Contact support if this is unexpected.';
+    } else if (r.available_dishes === 0) {
+      status = 'Live · hidden';
+      visibility = 'Customers will see your restaurant as soon as you add at least one available dish.';
+    } else {
+      status = r.is_paused ? 'Live · paused' : 'Live';
+      visibility = r.available_dishes + (r.available_dishes === 1 ? ' dish' : ' dishes') + ' on your menu.';
+    }
+    $('#m-status').text(status);
+    $('#m-visibility').text(visibility);
+  }
+
+  function setSwitch(taking) {
+    $switch.attr('aria-checked', String(taking));
+    $('#switch-label').text(taking ? 'Taking orders' : 'Paused');
+  }
+
+  function fillProfile(r, cuisines) {
+    const $cuisine = $('#p-cuisine').empty();
+    cuisines.forEach(function (c) {
+      $('<option>').val(c).text(c).appendTo($cuisine);
+    });
+    $('#p-name').val(r.name);
+    $cuisine.val(r.cuisine);
+    $('#p-phone').val(r.phone || '');
+    $('#p-description').val(r.description || '');
+    $('#p-min-order').val(centsToInput(r.min_order_cents));
+    $('#p-prep').val(r.prep_minutes);
+    $('#p-address').text(r.address);
+  }
+
+  let restaurant = null;
+
+  function load() {
+    return $.getJSON('/api/merchant/restaurant')
+      .done(function (data) {
+        restaurant = data.restaurant;
+        showStatus(restaurant);
+        setSwitch(!restaurant.is_paused);
+        fillProfile(restaurant, data.cuisines);
+      })
+      .fail(function (xhr) {
+        if (xhr.status === 401) {
+          window.location.href = 'login.html';
+        } else if (xhr.status === 403) {
+          window.location.href = 'application-status.html';
+        } else {
+          $('#m-status').text(Gursha.errorMessage(xhr));
+        }
+      });
+  }
+
+  $switch.on('click', function () {
+    const takingNow = $switch.attr('aria-checked') === 'true';
+    $switch.prop('disabled', true);
+    Gursha.post('/api/merchant/restaurant/pause', { paused: takingNow ? '1' : '0' })
+      .done(function (data) {
+        restaurant.is_paused = data.is_paused;
+        setSwitch(!data.is_paused);
+        showStatus(restaurant);
+      })
+      .always(function () {
+        $switch.prop('disabled', false);
+      });
+  });
+
+  $form.on('submit', function (event) {
+    event.preventDefault();
+    $error.prop('hidden', true);
+    $ok.prop('hidden', true);
+    if (!this.checkValidity()) {
+      this.reportValidity();
+      return;
+    }
+    $save.prop('disabled', true);
+    Gursha.post('/api/merchant/restaurant', $form.serialize())
+      .done(function (data) {
+        $ok.text(data.changed.length ? 'Saved. Your changes are live.' : 'Nothing to save: no changes.').prop('hidden', false);
+        load();
+      })
+      .fail(function (xhr) {
+        $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      })
+      .always(function () {
+        $save.prop('disabled', false);
+      });
+  });
+
+  load();
+});

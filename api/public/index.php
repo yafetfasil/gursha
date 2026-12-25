@@ -19,6 +19,9 @@ $routes = [
     'POST /api/applications/merchant' => 'apply_merchant',
     'GET /api/application' => 'application',
     'GET /api/admin/applications' => 'admin_applications',
+    'GET /api/merchant/restaurant' => 'merchant_restaurant',
+    'POST /api/merchant/restaurant' => 'merchant_profile',
+    'POST /api/merchant/restaurant/pause' => 'merchant_pause',
 ];
 
 $patternRoutes = [

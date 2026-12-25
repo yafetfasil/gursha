@@ -476,3 +476,37 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 .modal::backdrop { background: var(--color-backdrop); }
 .modal h2 { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-semibold); }
 .modal-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-6); }
+
+/* Panels in the work areas */
+.area-nav { margin-top: var(--space-6); }
+.panel { margin-top: var(--space-6); padding: var(--space-8); border-radius: var(--radius-panel); background: var(--color-surface); scroll-margin-top: 96px; }
+.panel h2 { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
+.panel h2 + .muted { margin: var(--space-1) 0 0; font-size: var(--text-sm); }
+.panel .btn-lg { margin-top: var(--space-6); }
+.field-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.field .muted { margin: 0; font-size: var(--text-sm); }
+.form-ok {
+  margin: var(--space-6) 0 0; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-field); background: var(--color-bg);
+  font-size: var(--text-sm);
+}
+
+/* On/off switch (role="switch"): black when on, grey when off */
+.switch-panel { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+.switch-panel p { margin: var(--space-1) 0 0; font-size: var(--text-sm); }
+.switch {
+  flex: 0 0 auto; position: relative;
+  width: 64px; height: 36px; padding: 0;
+  border: 0; border-radius: var(--radius-pill);
+  background: var(--color-border); cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+.switch-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--color-bg);
+  transition: transform var(--duration) var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--color-text); }
+.switch[aria-checked="true"] .switch-knob { transform: translateX(28px); }
+.switch:disabled { opacity: 0.6; cursor: progress; }

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your restaurant · Gursha partner</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="merchant.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Partner</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <p class="eyebrow" id="m-status">Loading…</p>
+    <h1 class="page-title" id="m-name">Your restaurant</h1>
+    <p class="muted" id="m-visibility"></p>
+
+    <nav class="chips area-nav" aria-label="Sections">
+      <a class="chip" href="#orders-switch">Orders</a>
+      <a class="chip" href="#profile">Profile</a>
+    </nav>
+
+    <section class="panel switch-panel" id="orders-switch" aria-labelledby="switch-label">
+      <div>
+        <h2 id="switch-label">Taking orders</h2>
+        <p class="muted" id="switch-hint">Pause when the kitchen is overloaded. Customers see “Not taking orders right now”.</p>
+      </div>
+      <button class="switch" id="taking-orders" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label">
+        <span class="switch-knob" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <section class="panel" id="profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <p class="muted">Changes go live straight away.</p>
+      <form id="profile-form" action="#" method="post" novalidate>
+        <div class="field">
+          <label for="p-name">Restaurant name</label>
+          <input class="text-field" id="p-name" name="name" type="text" maxlength="100" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-cuisine">Cuisine</label>
+            <select class="text-field" id="p-cuisine" name="cuisine" required></select>
+          </div>
+          <div class="field">
+            <label for="p-phone">Phone</label>
+            <input class="text-field" id="p-phone" name="phone" type="tel" maxlength="20" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-description">Description</label>
+          <textarea class="text-field" id="p-description" name="description" minlength="10" maxlength="500" required></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="p-min-order">Minimum order (€)</label>
+            <input class="text-field" id="p-min-order" name="min_order" type="text" inputmode="decimal" maxlength="7" pattern="[0-9]{1,3}([.,][0-9]{1,2})?" required aria-describedby="p-min-hint">
+            <p class="field-hint" id="p-min-hint">For example 8.50. Use 0 for no minimum.</p>
+          </div>
+          <div class="field">
+            <label for="p-prep">Preparation time (minutes)</label>
+            <input class="text-field" id="p-prep" name="prep_minutes" type="number" min="5" max="90" step="1" required aria-describedby="p-prep-hint">
+            <p class="field-hint" id="p-prep-hint">Used in the delivery time customers see.</p>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Address</span>
+          <p class="muted" id="p-address"></p>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="form-ok" role="status" hidden>Saved.</p>
+        <button class="btn btn-primary btn-lg" type="submit">Save changes</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/merchant.js"></script>
+</body>
+</html>

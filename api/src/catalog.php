@@ -4,6 +4,8 @@ declare(strict_types=1);
 const PLATFORM_TIMEZONE = 'Europe/Rome';
 const RIDER_METRES_PER_MINUTE = 250;
 const PICKUP_BUFFER_MINUTES = 5;
+// The cuisines a restaurant can choose (an allow-list, so the home page chips stay clean).
+const CUISINES = ['Ethiopian', 'Sicilian', 'Pizza', 'Japanese', 'Desserts', 'Burgers', 'Chinese', 'Indian', 'Mexican', 'Vegetarian', 'Other'];
 
 function platform_now(): DateTimeImmutable
 {

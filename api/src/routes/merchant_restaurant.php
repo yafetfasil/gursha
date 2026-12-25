@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+
+// GET /api/merchant/restaurant: the merchant's own restaurant, for the dashboard.
+
+[$user, $restaurant] = require_merchant();
+
+$stmt = db()->prepare(
+    'SELECT COUNT(*) FROM menu_items WHERE restaurant_id = ? AND is_available = 1 AND is_archived = 0'
+);
+$stmt->execute([$restaurant['id']]);
+
+json_response([
+    'restaurant' => [
+        'name'            => $restaurant['name'],
+        'description'     => $restaurant['description'],
+        'cuisine'         => $restaurant['cuisine'],
+        'image'           => $restaurant['image_path'],
+        'address'         => $restaurant['address'],
+        'phone'           => $restaurant['phone'],
+        'min_order_cents' => (int) $restaurant['min_order_cents'],
+        'prep_minutes'    => (int) $restaurant['prep_minutes'],
+        'status'          => $restaurant['status'],
+        'is_paused'       => (bool) $restaurant['is_paused'],
+        'available_dishes'=> (int) $stmt->fetchColumn(),
+    ],
+    'cuisines' => CUISINES,
+]);

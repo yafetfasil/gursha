@@ -7,7 +7,6 @@ declare(strict_types=1);
 
 const MAX_APPLICATIONS_PER_IP_PER_HOUR = 5;
 const MAX_PIN_FROM_ADDRESS_M = 300;
-const CUISINES = ['Ethiopian', 'Sicilian', 'Pizza', 'Japanese', 'Desserts', 'Burgers', 'Chinese', 'Indian', 'Mexican', 'Vegetarian', 'Other'];
 
 // 1. Spam guard: at most 5 applications per IP address per hour, counted from the activity log.
 $stmt = db()->prepare(
