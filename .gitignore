@@ -9,7 +9,7 @@
 .vscode/
 
 # Downloaded dependencies
-vendor/
+/api/vendor/
 node_modules/
 
 # Uploaded photos and database dumps
