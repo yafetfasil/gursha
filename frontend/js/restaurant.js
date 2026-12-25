@@ -4,6 +4,10 @@ $(function () {
   const $error = $('.form-error');
   const id = new URLSearchParams(window.location.search).get('id');
 
+  $('.address-pill').on('click', function () {
+    window.location.href = 'index.html';
+  });
+
   if (!/^[0-9]+$/.test(id || '')) {
     $error.text('Restaurant not found.').prop('hidden', false);
     return;
@@ -11,20 +15,23 @@ $(function () {
 
   $.getJSON('/api/restaurants/' + id)
     .done(function (data) {
-      render(data.restaurant, data.categories);
+      render(data.restaurant, data.categories, data.location);
     })
     .fail(function (xhr) {
       $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
     });
 
-  function render(restaurant, categories) {
+  function render(restaurant, categories, location) {
     const orderable = Gursha.isOrderable(restaurant);
 
     document.title = restaurant.name + ' · Gursha';
-    Gursha.showLocation(data.location);
+    Gursha.showLocation(location);
     $('.restaurant-title').text(restaurant.name);
     $('.restaurant-sub').text(restaurant.description || restaurant.cuisine);
     $('.restaurant-facts').text(Gursha.statusText(restaurant) + ' · ' + restaurant.address);
+    if (restaurant.image) {
+      $('.cover-img').attr('src', restaurant.image).prop('hidden', false);
+    }
 
     categories.forEach(function (category, index) {
       const sectionId = 'section-' + (index + 1);
@@ -53,7 +60,4 @@ $(function () {
 
     $('#restaurant').prop('hidden', false);
   }
-$('.address-pill').on('click', function () {
-  window.location.href = 'index.html';
-});
 });
