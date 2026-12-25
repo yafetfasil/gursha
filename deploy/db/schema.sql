@@ -96,3 +96,17 @@ CREATE TABLE IF NOT EXISTS menu_items (
   CONSTRAINT fk_items_category FOREIGN KEY (category_id) REFERENCES menu_categories (id),
   CONSTRAINT chk_items_price CHECK (price_cents > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS settings (
+  name VARCHAR(50) PRIMARY KEY,
+  value VARCHAR(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS geocode_cache (
+  query_hash CHAR(64) PRIMARY KEY,
+  query_text VARCHAR(255) NOT NULL,
+  lat DECIMAL(9,6) NOT NULL,
+  lng DECIMAL(9,6) NOT NULL,
+  display_name VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
