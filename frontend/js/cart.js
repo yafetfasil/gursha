@@ -1,7 +1,7 @@
 'use strict';
 
 // Cart state and panel, shared by the restaurant page and the header drawer.
-window.Gursha.cart = (function () {
+Gursha.cart = (function () {
   let current = null;
   let loading = null;
   const panels = [];
