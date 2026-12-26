@@ -30,6 +30,7 @@ $routes = [
     'POST /api/cart/clear' => 'cart_clear',
     'GET /api/checkout' => 'checkout',
     'POST /api/orders' => 'order_place',
+    'GET /api/orders' => 'orders_list',
     'POST /api/merchant/categories' => 'merchant_category_save',
     'POST /api/merchant/items' => 'merchant_item_save',
 ];
@@ -44,6 +45,8 @@ $patternRoutes = [
     'POST #^/api/merchant/items/([0-9]+)/availability$#' => 'merchant_item_availability',
     'POST #^/api/merchant/items/([0-9]+)/archive$#' => 'merchant_item_archive',
     'POST #^/api/merchant/orders/([A-Z0-9]{5})/(accept|reject|ready)$#' => 'merchant_order_action',
+    'GET #^/api/orders/([A-Z0-9]{5})$#' => 'order_view',
+    'POST #^/api/orders/([A-Z0-9]{5})/cancel$#' => 'order_cancel',
 ];
 
 $route = $routes["$method $path"] ?? null;

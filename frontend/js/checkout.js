@@ -105,12 +105,7 @@ $(function () {
 
     Gursha.post('/api/orders', $form.serialize())
       .done(function (order) {
-        $('#back-to-menu').prop('hidden', true);
-        $('#checkout-title').text('Thank you');
-        $('#done-ref').text('Order ' + order.ref);
-        $('#done-text').text(order.restaurant + ' has your order. You paid ' + Gursha.euros(order.total_cents) + '.');
-        show('checkout-done');
-        Gursha.cart.refresh();
+        window.location.href = 'order.html?ref=' + encodeURIComponent(order.ref);
       })
       .fail(function (xhr) {
         $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);

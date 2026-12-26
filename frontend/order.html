@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order A7K2Q · Gursha</title>
+  <title>Your order · Gursha</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -15,40 +15,56 @@
         <span class="brand-name">Gursha</span>
         <span class="brand-amharic" lang="am">ጉርሻ</span>
       </a>
-      <div class="nav-actions">
-        <a class="nav-link" href="orders.html">My orders</a>
-        <a class="nav-link" href="account.html">Account</a>
-      </div>
+      <div class="nav-actions"></div>
     </nav>
   </header>
 
   <main class="container">
     <div class="narrow">
-      <a class="back-link" href="orders.html">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-        My orders
-      </a>
-      <h1 class="page-title">Order A7K2Q</h1>
+      <a class="back-link" href="orders.html">← Your orders</a>
+      <h1 class="page-title" id="order-title">Your order</h1>
+      <p class="muted" id="order-loading">Loading…</p>
+      <p class="form-error" id="order-error" role="alert" hidden></p>
 
-      <p class="eta-label">Arriving around</p>
-      <p class="eta"><time datetime="2026-12-21T20:41">20:41</time></p>
-      <p class="status-line" aria-live="polite">Dawit is on the way with your order.</p>
+      <div id="order-view" hidden>
+        <p class="eta-label" id="eta-label">Arriving around</p>
+        <p class="eta" id="eta"></p>
+        <p class="status-line" id="status-line" aria-live="polite"></p>
 
-      <ol class="timeline" aria-label="Order progress">
-        <li class="is-done"><span>Order placed</span><time datetime="2026-12-21T20:02">20:02</time></li>
-        <li class="is-done"><span>Being prepared</span><time datetime="2026-12-21T20:04">20:04</time></li>
-        <li class="is-done"><span>Ready for pickup</span><time datetime="2026-12-21T20:21">20:21</time></li>
-        <li class="is-current" aria-current="step"><span>On the way</span><time datetime="2026-12-21T20:26">20:26</time></li>
-        <li class="is-upcoming"><span>Delivered</span></li>
-      </ol>
+        <div class="status-box" id="order-ended" hidden>
+          <p class="status-box-label" id="ended-label"></p>
+          <p id="ended-text"></p>
+        </div>
 
-      <div class="summary-box">
-        <div class="summary-row"><span>Habesha Kitchen</span><span>€21.60</span></div>
-        <p>1 × Doro wat, 2 × Extra injera · Paid by card</p>
-        <p>To Via Garibaldi 12 · 1.2 km</p>
+        <ol class="timeline" id="timeline" aria-label="Order progress"></ol>
+
+        <div class="summary-box">
+          <div class="summary-row"><span id="summary-restaurant"></span><span id="summary-total"></span></div>
+          <p id="summary-lines"></p>
+          <p id="summary-address"></p>
+        </div>
+
+        <button class="btn btn-secondary btn-lg btn-block" id="cancel-btn" type="button" hidden>Cancel order</button>
       </div>
-      <a class="help-link" href="help.html">Need help with this order?</a>
     </div>
   </main>
+
+  <dialog class="modal" id="cancel-dialog" aria-labelledby="cancel-title">
+    <form id="cancel-form" method="dialog">
+      <h2 id="cancel-title">Cancel this order?</h2>
+      <p class="muted">The restaurant hasn't started yet. You'll get a full refund.</p>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary js-cancel" type="button">Keep order</button>
+        <button class="btn btn-primary" type="submit">Cancel order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/order.js"></script>
 </body>
 </html>

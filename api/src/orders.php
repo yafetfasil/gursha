@@ -37,3 +37,31 @@ function ledger_move(PDO $pdo, ?int $orderId, string $kind, array $rows, ?int $c
         $stmt->execute([$orderId, $type, $accountId, $amount, $kind, $createdBy]);
     }
 }
+
+const ORDER_STEPS = ['placed', 'preparing', 'ready', 'picked_up', 'delivered'];
+
+// BR-45/76: the held payment goes back to the customer in full.
+function refund_order(PDO $pdo, int $orderId, int $customerId, int $totalCents, ?int $by): void
+{
+    ledger_move($pdo, $orderId, 'refund', [
+        ['platform', null, -$totalCents],
+        ['customer', $customerId, $totalCents],
+    ], $by);
+}
+
+// The logged-in customer's own order by reference; anyone else's is simply not found.
+function customer_order(int $customerId, string $ref): array
+{
+    $stmt = db()->prepare(
+        "SELECT o.*, r.name AS restaurant_name, r.prep_minutes,
+                DATE_FORMAT(o.created_at, '%Y-%m-%dT%H:%i:%sZ') AS created_iso
+         FROM orders o JOIN restaurants r ON r.id = o.restaurant_id
+         WHERE o.ref_code = ? AND o.customer_id = ?"
+    );
+    $stmt->execute([$ref, $customerId]);
+    $order = $stmt->fetch();
+    if ($order === false) {
+        json_response(['error' => 'Order not found.'], 404);
+    }
+    return $order;
+}

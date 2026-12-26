@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your orders · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow">
+      <h1 class="page-title">Your orders</h1>
+      <p class="muted" id="orders-loading">Loading…</p>
+      <p class="form-error" id="orders-error" role="alert" hidden></p>
+      <div class="checkout-message" id="orders-empty" hidden>
+        <p>No orders yet.</p>
+        <a class="btn btn-primary btn-lg" href="index.html">Browse restaurants</a>
+      </div>
+      <ul class="order-history" id="order-history"></ul>
+      <template id="history-template">
+        <li>
+          <a class="history-item">
+            <div>
+              <p class="history-restaurant"></p>
+              <p class="history-meta"></p>
+            </div>
+            <div class="history-side">
+              <span class="history-status"></span>
+              <span class="history-total"></span>
+            </div>
+          </a>
+        </li>
+      </template>
+    </div>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

@@ -44,7 +44,7 @@ $(function () {
         ? [{ label: 'Dashboard', href: user.role + '.html' }]
         : [{ label: 'Application status', href: 'application-status.html' }];
     }
-    return [];
+    return [{ label: 'Your orders', href: 'orders.html' }];
   }
 
   function buildAccountMenu(user) {
