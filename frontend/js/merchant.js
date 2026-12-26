@@ -81,6 +81,14 @@ $(function () {
       });
   }
 
+  // The menu script fires this after a change: only the status line needs refreshing.
+  $(document).on('merchant:menu-changed', function () {
+    $.getJSON('/api/merchant/restaurant').done(function (data) {
+      restaurant = data.restaurant;
+      showStatus(restaurant);
+    });
+  });
+
   $switch.on('click', function () {
     const takingNow = $switch.attr('aria-checked') === 'true';
     $switch.prop('disabled', true);

@@ -5,7 +5,9 @@ GRANT SELECT, INSERT ON gursha.activity_log TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE (status, name, description, cuisine, phone, min_order_cents, prep_minutes, is_paused)
   ON gursha.restaurants TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, DELETE ON gursha.opening_hours TO 'gursha_app'@'%';
-GRANT SELECT ON gursha.menu_categories TO 'gursha_app'@'%';
-GRANT SELECT ON gursha.menu_items TO 'gursha_app'@'%';
+GRANT SELECT, INSERT, UPDATE (name), DELETE ON gursha.menu_categories TO 'gursha_app'@'%';
+-- No DELETE on dishes: they are archived instead (orders will point at them).
+GRANT SELECT, INSERT, UPDATE (category_id, name, description, price_cents, is_available, is_archived)
+  ON gursha.menu_items TO 'gursha_app'@'%';
 GRANT SELECT ON gursha.settings TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.geocode_cache TO 'gursha_app'@'%';

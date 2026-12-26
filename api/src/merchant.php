@@ -30,3 +30,31 @@ function euros_to_cents(string $value): ?int
     }
     return (int) $m[1] * 100 + (int) str_pad($m[2] ?? '0', 2, '0');
 }
+
+// Ids that arrive from the browser (a category, a dish) are only used together with the
+// merchant's own restaurant id. Someone else's id simply isn't found: 404, never their data.
+function own_category(int $restaurantId, int $categoryId): array
+{
+    $stmt = db()->prepare('SELECT id, name FROM menu_categories WHERE id = ? AND restaurant_id = ?');
+    $stmt->execute([$categoryId, $restaurantId]);
+    $row = $stmt->fetch();
+    if ($row === false) {
+        json_response(['error' => 'That menu section was not found.'], 404);
+    }
+    $row['id'] = (int) $row['id'];
+    return $row;
+}
+
+function own_item(int $restaurantId, int $itemId): array
+{
+    $stmt = db()->prepare(
+        'SELECT id, category_id, name, description, price_cents, is_available
+         FROM menu_items WHERE id = ? AND restaurant_id = ? AND is_archived = 0'
+    );
+    $stmt->execute([$itemId, $restaurantId]);
+    $row = $stmt->fetch();
+    if ($row === false) {
+        json_response(['error' => 'That dish was not found.'], 404);
+    }
+    return $row;
+}
