@@ -1,25 +1,22 @@
 <?php
 declare(strict_types=1);
 
-// Reverse geocoding: turn a map pin (lat, lng) into a readable address label.
-// Same rules as the forward lookup in geocode.php: server-side only, one request per second
-// app-wide (nominatim_throttle), an identifying User-Agent, and answers cached in geocode_cache.
+// Reverse geocoding: map pin -> address label and parts. Same throttle, User-Agent and cache as geocode.php.
 
-function nominatim_reverse(float $lat, float $lng): ?string
+function nominatim_reverse(float $lat, float $lng): ?array
 {
     nominatim_throttle();
 
     $url = 'https://nominatim.openstreetmap.org/reverse?' . http_build_query([
-        'format' => 'jsonv2',
-        'lat'    => sprintf('%.6F', $lat),
-        'lon'    => sprintf('%.6F', $lng),
-        'zoom'   => 18,          // 18 = building level
-        'addressdetails' => 0,
+        'format'         => 'jsonv2',
+        'lat'            => sprintf('%.6F', $lat),
+        'lon'            => sprintf('%.6F', $lng),
+        'zoom'           => 18,
+        'addressdetails' => 1,
     ]);
     $context = stream_context_create(['http' => [
         'method'        => 'GET',
-        'header'        => "User-Agent: Gursha/1.0 (student project; +https://github.com/yafetfasil/gursha)\r\n"
-                         . "Accept-Language: en\r\n",
+        'header'        => 'User-Agent: ' . NOMINATIM_AGENT . "\r\nAccept-Language: en\r\n",
         'timeout'       => 5,
         'ignore_errors' => true,
     ]]);
@@ -32,31 +29,39 @@ function nominatim_reverse(float $lat, float $lng): ?string
 
     $data = json_decode($body, true);
     if (!is_array($data) || isset($data['error']) || empty($data['display_name'])) {
-        return null;   // open sea, or nothing mapped there
+        return null;
     }
-    return (string) $data['display_name'];
+    return [
+        'label' => (string) $data['display_name'],
+        'parts' => address_parts($data['address'] ?? []),
+    ];
 }
 
-// Cached wrapper. Pins are rounded to 4 decimals (about 10 m) for the cache key,
-// so dragging the pin a few metres does not cost a new request.
-function reverse_label(float $lat, float $lng): ?string
+// Cached by the pin rounded to 4 decimals (about 10 m).
+function reverse_place(float $lat, float $lng): ?array
 {
     $key = sprintf('reverse:%.4F,%.4F', $lat, $lng);
     $hash = hash('sha256', $key);
 
-    $stmt = db()->prepare('SELECT display_name FROM geocode_cache WHERE query_hash = ?');
+    $stmt = db()->prepare('SELECT display_name, address_json FROM geocode_cache WHERE query_hash = ?');
     $stmt->execute([$hash]);
-    $cached = $stmt->fetchColumn();
+    $cached = $stmt->fetch();
     if ($cached !== false) {
-        return (string) $cached;
+        return [
+            'label' => (string) $cached['display_name'],
+            'parts' => json_decode((string) $cached['address_json'], true) ?: empty_address_parts(),
+        ];
     }
 
-    $label = nominatim_reverse($lat, $lng);
-    if ($label !== null) {
+    $place = nominatim_reverse($lat, $lng);
+    if ($place !== null) {
         $stmt = db()->prepare(
-            'INSERT IGNORE INTO geocode_cache (query_hash, query_text, lat, lng, display_name) VALUES (?, ?, ?, ?, ?)'
+            'INSERT IGNORE INTO geocode_cache (query_hash, query_text, lat, lng, display_name, address_json) VALUES (?, ?, ?, ?, ?, ?)'
         );
-        $stmt->execute([$hash, $key, round($lat, 6), round($lng, 6), mb_substr($label, 0, 255)]);
+        $stmt->execute([
+            $hash, $key, round($lat, 6), round($lng, 6),
+            mb_substr($place['label'], 0, 255), json_encode($place['parts'], JSON_UNESCAPED_UNICODE),
+        ]);
     }
-    return $label;
+    return $place;
 }
