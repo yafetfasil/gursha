@@ -97,6 +97,14 @@ try {
 
 cart_put(null);
 
+save_customer_address($user['id'], $location, [
+    'address_line' => $addressLine,
+    'city'         => $city,
+    'postcode'     => strtoupper($postcode),
+    'rider_notes'  => $notes === '' ? null : $notes,
+]);
+db()->prepare("UPDATE users SET phone = ? WHERE id = ? AND (phone IS NULL OR phone = '')")->execute([$phone, $user['id']]);
+
 json_response([
     'ok'         => true,
     'ref'        => $ref,

@@ -56,6 +56,16 @@ unset($_SESSION['csrf']);
 $_SESSION['user_id'] = (int) $user['id'];
 $_SESSION['last_seen'] = time();
 
+// A guest's freshly chosen address wins; otherwise the saved one is loaded (BR-62).
+if ($user['role'] === 'customer') {
+    $delivery = delivery_location();
+    if ($delivery !== null) {
+        save_customer_address((int) $user['id'], $delivery);
+    } elseif (($saved = saved_address((int) $user['id'])) !== null) {
+        $_SESSION['delivery'] = delivery_from_saved($saved);
+    }
+}
+
 record_attempt($email, $ip, true);
 log_activity((int) $user['id'], $user['role'], 'login', 'user', (int) $user['id']);
 

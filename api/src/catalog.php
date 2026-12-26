@@ -21,6 +21,7 @@ function remember_delivery(array $place): void
         'lng'     => (float) $place['lng'],
         'geo_lat' => (float) $place['lat'],
         'geo_lng' => (float) $place['lng'],
+        'parts'   => $place['parts'] ?? empty_address_parts(),
     ];
 }
 

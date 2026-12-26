@@ -6,8 +6,9 @@ $(function () {
   const newCartDialog = document.getElementById('new-cart-dialog');
   let pendingItem = null;
 
-  $('.address-pill').on('click', function () {
-    window.location.href = 'index.html';
+  // Fees, times and the cart depend on the address: reload after it changes.
+  $(document).on('gursha:location-changed', function () {
+    window.location.reload();
   });
 
   if (!/^[0-9]+$/.test(id || '')) {

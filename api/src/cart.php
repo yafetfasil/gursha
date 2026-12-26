@@ -94,26 +94,27 @@ function cart_view(): array
     $problems = [];
 
     if ($restaurant === null) {
-        $problems[] = ['code' => 'restaurant_unavailable', 'message' => 'This restaurant is not available on Gursha right now.'];
+        $problems[] = ['code' => 'restaurant_unavailable', 'message' => 'This restaurant is not available on Gursha right now.', 'action' => 'Restaurant unavailable'];
     } else {
         if (!isset($restaurant['in_range'])) {
-            $problems[] = ['code' => 'no_address', 'message' => 'Set your delivery address to see the delivery fee.'];
+            $problems[] = ['code' => 'no_address', 'message' => 'Set your delivery address to see the delivery fee.', 'action' => 'Set your delivery address'];
         } elseif (!$restaurant['in_range']) {
-            $problems[] = ['code' => 'too_far', 'message' => "This restaurant doesn't deliver to your address."];
+            $problems[] = ['code' => 'too_far', 'message' => "This restaurant doesn't deliver to your address.", 'action' => 'Too far to deliver'];
         }
         if ($restaurant['is_paused'] || !$restaurant['is_open']) {
-            $problems[] = ['code' => 'closed', 'message' => 'The restaurant is not taking orders right now.'];
+            $problems[] = ['code' => 'closed', 'message' => 'The restaurant is not taking orders right now.', 'action' => 'Not taking orders now'];
         }
         if ($subtotal < $restaurant['min_order_cents']) {
             $problems[] = [
                 'code'    => 'min_order',
                 'message' => 'Add ' . format_euros($restaurant['min_order_cents'] - $subtotal)
                            . ' more to reach the ' . format_euros($restaurant['min_order_cents']) . ' minimum.',
+                'action'  => 'Add ' . format_euros($restaurant['min_order_cents'] - $subtotal) . ' more',
             ];
         }
     }
     if ($soldOut) {
-        $problems[] = ['code' => 'sold_out', 'message' => 'Remove the sold-out dishes to continue.'];
+        $problems[] = ['code' => 'sold_out', 'message' => 'Remove the sold-out dishes to continue.', 'action' => 'Remove sold-out dishes'];
     }
 
     $fee = isset($restaurant['fee_cents']) && $restaurant['in_range'] ? $restaurant['fee_cents'] : null;

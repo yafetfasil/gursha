@@ -108,6 +108,7 @@ CREATE TABLE IF NOT EXISTS geocode_cache (
   lat DECIMAL(9,6) NOT NULL,
   lng DECIMAL(9,6) NOT NULL,
   display_name VARCHAR(255) NOT NULL,
+  address_json JSON NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -185,4 +186,18 @@ CREATE TABLE IF NOT EXISTS ledger_entries (
   KEY idx_ledger_order (order_id),
   CONSTRAINT fk_ledger_order FOREIGN KEY (order_id) REFERENCES orders (id),
   CONSTRAINT fk_ledger_user FOREIGN KEY (created_by) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- One saved delivery address per customer (BR-62).
+CREATE TABLE IF NOT EXISTS customer_addresses (
+  user_id INT UNSIGNED PRIMARY KEY,
+  label VARCHAR(255) NOT NULL,
+  lat DECIMAL(9,6) NOT NULL,
+  lng DECIMAL(9,6) NOT NULL,
+  address_line VARCHAR(120) NOT NULL DEFAULT '',
+  city VARCHAR(80) NOT NULL DEFAULT '',
+  postcode VARCHAR(10) NOT NULL DEFAULT '',
+  rider_notes VARCHAR(200) NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_addresses_user FOREIGN KEY (user_id) REFERENCES users (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout · Gursha</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -52,26 +53,37 @@
     <form class="split" id="checkout-form" action="#" method="post" novalidate hidden>
       <div class="split-main">
         <section class="form-section" aria-labelledby="address-title">
-          <h2 id="address-title">Delivery address</h2>
-          <p>Delivering to the pin: <strong id="pin-label"></strong> · <a href="index.html">Change</a></p>
-          <div class="field">
-            <label for="address_line">Street and number</label>
-            <input class="text-field" id="address_line" name="address_line" type="text" autocomplete="address-line1" maxlength="120" required>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="city">City</label>
-              <input class="text-field" id="city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+          <h2 id="address-title">Deliver to</h2>
+          <div class="deliver-card">
+            <div>
+              <p class="deliver-line" id="deliver-line"></p>
+              <p class="deliver-pin" id="deliver-pin"></p>
             </div>
-            <div class="field">
-              <label for="postcode">Postcode</label>
-              <input class="text-field" id="postcode" name="postcode" type="text" autocomplete="postal-code" maxlength="10" required>
+            <div class="deliver-actions">
+              <button class="link-btn" id="edit-details" type="button" aria-expanded="false" aria-controls="address-fields">Edit details</button>
+              <button class="btn btn-secondary js-open-address" type="button">Change</button>
             </div>
           </div>
+          <p class="deliver-hint" id="deliver-hint" hidden>Add your house number so the rider can find you.</p>
+          <div id="address-fields" hidden>
+            <div class="field">
+              <label for="address_line">Street and number</label>
+              <input class="text-field" id="address_line" name="address_line" type="text" autocomplete="address-line1" maxlength="120" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="city">City</label>
+                <input class="text-field" id="city" name="city" type="text" autocomplete="address-level2" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="postcode">Postcode</label>
+                <input class="text-field" id="postcode" name="postcode" type="text" autocomplete="postal-code" maxlength="10" required>
+              </div>
+            </div>
+          </div>
           <div class="field">
-            <label for="rider_notes">Notes for the rider</label>
-            <textarea class="text-field" id="rider_notes" name="rider_notes" maxlength="200" aria-describedby="notes-hint"></textarea>
-            <p class="field-hint" id="notes-hint">For example: third floor, blue door. Up to 200 characters.</p>
+            <label for="rider_notes">Notes for the rider <span class="muted">(optional)</span></label>
+            <textarea class="text-field" id="rider_notes" name="rider_notes" maxlength="200" placeholder="For example: third floor, blue door"></textarea>
           </div>
         </section>
 
@@ -82,11 +94,6 @@
             <label for="phone">Phone number</label>
             <input class="text-field" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
           </div>
-        </section>
-
-        <section class="form-section" aria-labelledby="payment-title">
-          <h2 id="payment-title">Payment</h2>
-          <p>Card payment is simulated in this demo. No card details are asked for or stored.</p>
         </section>
       </div>
 
@@ -100,10 +107,9 @@
           <div class="cart-total"><dt>Total</dt><dd id="summary-total"></dd></div>
         </dl>
         <p class="cart-note" id="summary-eta"></p>
-        <ul class="cart-problems" id="summary-problems" aria-live="polite" hidden></ul>
+        <div class="cart-alert" id="summary-alert" role="status" hidden><ul class="cart-problems" id="summary-problems"></ul></div>
         <p class="form-error" id="checkout-error" role="alert" hidden></p>
         <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit">Pay</button>
-        <p class="cart-note">The server checks prices, hours and distance again before charging.</p>
       </aside>
     </form>
   </main>
@@ -112,6 +118,8 @@
   <script src="js/api.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/header.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/address.js"></script>
   <script src="js/checkout.js"></script>
 </body>
 </html>

@@ -1,15 +1,30 @@
 'use strict';
 
-// Address panel: search box, map and confirm button are all visible from the start.
-// Two ways to choose the door, which can be mixed:
-//   - type an address and press Look up: the map flies there and moves the pin
-//   - drag the pin, or tap the map, to place it yourself
-// The server turns the final pin into an address label (see api/src/routes/location.php).
+// Address panel: search, map and confirm, available on every page that loads Leaflet and this script.
+// Opens from the address pill, any .js-open-address button, or the "gursha:open-address" event.
 $(function () {
-  const dialog = document.getElementById('address-dialog');
-  if (!dialog) {
+  const DIALOG_HTML =
+    '<dialog id="address-dialog" class="address-dialog" aria-labelledby="address-dialog-title">' +
+      '<h2 id="address-dialog-title">Delivery address</h2>' +
+      '<form id="address-lookup" class="address-lookup" action="#" method="post">' +
+        '<label class="visually-hidden" for="address-input">Street address</label>' +
+        '<input class="text-field" id="address-input" name="address" type="text" placeholder="Street, number and city" autocomplete="street-address" maxlength="200" required>' +
+        '<button class="btn btn-primary" type="submit">Look up</button>' +
+      '</form>' +
+      '<p class="form-error" id="address-dialog-error" role="alert" hidden></p>' +
+      '<div class="address-map" id="address-map" role="region" aria-label="Map of your delivery address"></div>' +
+      '<p class="field-hint address-status" id="address-status" aria-live="polite">Search for your street, or drag the pin to your door.</p>' +
+      '<button class="btn btn-primary btn-lg btn-block" id="address-confirm" type="button" disabled>Use this address</button>' +
+      '<button class="address-dialog-close" id="address-cancel" type="button" aria-label="Close">×</button>' +
+    '</dialog>';
+
+  if (typeof L === 'undefined') {
     return;
   }
+  if (!document.getElementById('address-dialog')) {
+    $('body').append(DIALOG_HTML);
+  }
+  const dialog = document.getElementById('address-dialog');
 
   // Where the map starts: the centre of the launch city (Messina).
   const START_VIEW = { center: [38.1938, 15.5540], zoom: 13 };
@@ -103,7 +118,8 @@ $(function () {
       });
   });
 
-  $('.address-pill, .js-open-address').on('click', openDialog);
+  $(document).on('click', '.address-pill, .js-open-address', openDialog);
+  $(document).on('gursha:open-address', openDialog);
   $('#address-cancel').on('click', function () {
     dialog.close();
   });

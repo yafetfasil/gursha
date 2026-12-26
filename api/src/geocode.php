@@ -26,9 +26,10 @@ function nominatim_search(string $query): ?array
     nominatim_throttle();
 
     $url = NOMINATIM_URL . '?' . http_build_query([
-        'q'      => $query,
-        'format' => 'jsonv2',
-        'limit'  => 1,
+        'q'              => $query,
+        'format'         => 'jsonv2',
+        'limit'          => 1,
+        'addressdetails' => 1,
     ]);
     $context = stream_context_create(['http' => [
         'header'  => 'User-Agent: ' . NOMINATIM_AGENT . "\r\nAccept-Language: en\r\n",
@@ -47,6 +48,7 @@ function nominatim_search(string $query): ?array
         'lat'   => (float) $results[0]['lat'],
         'lng'   => (float) $results[0]['lon'],
         'label' => (string) $results[0]['display_name'],
+        'parts' => address_parts($results[0]['address'] ?? []),
     ];
 }
 
@@ -57,7 +59,7 @@ function geocode_address(string $address): ?array
     $normalized = mb_strtolower(preg_replace('/\s+/u', ' ', $address));
     $hash = hash('sha256', $normalized);
 
-    $stmt = db()->prepare('SELECT lat, lng, display_name FROM geocode_cache WHERE query_hash = ?');
+    $stmt = db()->prepare('SELECT lat, lng, display_name, address_json FROM geocode_cache WHERE query_hash = ?');
     $stmt->execute([$hash]);
     $cached = $stmt->fetch();
     if ($cached !== false) {
@@ -65,6 +67,7 @@ function geocode_address(string $address): ?array
             'lat'    => (float) $cached['lat'],
             'lng'    => (float) $cached['lng'],
             'label'  => $cached['display_name'],
+            'parts'  => json_decode((string) $cached['address_json'], true) ?: empty_address_parts(),
             'cached' => true,
         ];
     }
@@ -74,8 +77,11 @@ function geocode_address(string $address): ?array
         return null;
     }
     $stmt = db()->prepare(
-        'INSERT IGNORE INTO geocode_cache (query_hash, query_text, lat, lng, display_name) VALUES (?, ?, ?, ?, ?)'
+        'INSERT IGNORE INTO geocode_cache (query_hash, query_text, lat, lng, display_name, address_json) VALUES (?, ?, ?, ?, ?, ?)'
     );
-    $stmt->execute([$hash, mb_substr($normalized, 0, 255), $place['lat'], $place['lng'], mb_substr($place['label'], 0, 255)]);
+    $stmt->execute([
+        $hash, mb_substr($normalized, 0, 255), $place['lat'], $place['lng'],
+        mb_substr($place['label'], 0, 255), json_encode($place['parts'], JSON_UNESCAPED_UNICODE),
+    ]);
     return $place + ['cached' => false];
 }

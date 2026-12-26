@@ -16,7 +16,7 @@ Gursha.cart = (function () {
         '<div><dt>Delivery</dt><dd class="js-fee"></dd></div>' +
         '<div class="cart-total"><dt>Total</dt><dd class="js-total"></dd></div>' +
       '</dl>' +
-      '<ul class="cart-problems" aria-live="polite" hidden></ul>' +
+      '<div class="cart-alert" role="status" hidden><ul class="cart-problems"></ul></div>' +
       '<p class="form-error" role="alert" hidden></p>' +
       '<button class="btn btn-primary btn-lg btn-block js-checkout" type="button" disabled>Go to checkout</button>' +
     '</div>';
@@ -58,9 +58,15 @@ Gursha.cart = (function () {
     data.problems.forEach(function (p) {
       $('<li>').text(p.message).appendTo($problems);
     });
-    $problems.prop('hidden', !hasLines || data.problems.length === 0);
+    $panel.find('.cart-alert').prop('hidden', !hasLines || data.problems.length === 0);
 
-    $panel.find('.js-checkout').prop('disabled', !data.can_checkout);
+    // The button names the first thing to fix; a missing address can be fixed from here.
+    const first = data.problems[0];
+    const needsAddress = hasLines && first && first.code === 'no_address';
+    $panel.find('.js-checkout')
+      .text(data.can_checkout || !hasLines || !first ? 'Go to checkout' : first.action)
+      .toggleClass('js-needs-address', needsAddress)
+      .prop('disabled', !data.can_checkout && !needsAddress);
   }
 
   function update(data) {
@@ -121,6 +127,11 @@ Gursha.cart = (function () {
       setQuantity(itemId, quantityOf(itemId) + ($(this).hasClass('js-plus') ? 1 : -1));
     });
     $panel.on('click', '.js-checkout', function () {
+      if ($(this).hasClass('js-needs-address')) {
+        $(this).closest('dialog').each(function () { this.close(); });
+        $(document).trigger('gursha:open-address');
+        return;
+      }
       window.location.href = 'checkout.html';
     });
     panels.push($panel);

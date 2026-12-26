@@ -4,10 +4,23 @@ $(function () {
   const $form = $('#checkout-form');
   const $error = $('#checkout-error');
   const $pay = $('#pay-btn');
+  const $fields = $('#address-fields');
 
   function show(id) {
     $('#checkout-loading').prop('hidden', true);
+    $('.checkout-message, #checkout-form').prop('hidden', true);
     $('#' + id).prop('hidden', false);
+  }
+
+  function showFields(open) {
+    $fields.prop('hidden', !open);
+    $('#edit-details').attr('aria-expanded', String(open)).prop('hidden', open);
+  }
+
+  function deliverLine(address, label) {
+    const place = [address.postcode, address.city].filter(Boolean).join(' ');
+    const line = [address.address_line, place].filter(Boolean).join(', ');
+    return line || (label ? label.split(',').slice(0, 2).join(',') : 'No delivery address yet');
   }
 
   function renderSummary(cart) {
@@ -32,20 +45,15 @@ $(function () {
     cart.problems.forEach(function (p) {
       $('<li>').text(p.message).appendTo($problems);
     });
-    $problems.prop('hidden', cart.problems.length === 0);
+    $('#summary-alert').prop('hidden', cart.problems.length === 0);
 
-    $pay.text('Pay ' + Gursha.euros(cart.total_cents)).prop('disabled', !cart.can_checkout);
-  }
-
-  function fill(prefill) {
-    if (!prefill) {
-      return;
-    }
-    ['address_line', 'city', 'postcode', 'phone', 'rider_notes'].forEach(function (name) {
-      if (prefill[name]) {
-        $('#' + name).val(prefill[name]);
-      }
-    });
+    const first = cart.problems[0];
+    const needsAddress = Boolean(first && first.code === 'no_address');
+    $pay
+      .text(cart.can_checkout ? 'Pay ' + Gursha.euros(cart.total_cents) : first.action)
+      .toggleClass('js-open-address', needsAddress)
+      .attr('type', needsAddress ? 'button' : 'submit')
+      .prop('disabled', !cart.can_checkout && !needsAddress);
   }
 
   function load() {
@@ -62,17 +70,34 @@ $(function () {
         show('checkout-role');
         return;
       }
-      $('#pin-label').text(data.location || 'not set');
+      ['address_line', 'city', 'postcode', 'rider_notes'].forEach(function (name) {
+        $('#' + name).val(data.address[name] || '');
+      });
+      $('#phone').val(data.phone || $('#phone').val());
+      $('#deliver-line').text(deliverLine(data.address, data.location));
+      $('#deliver-pin').text(data.location ? 'Pin: ' + data.location : '');
+      $('#deliver-hint').prop('hidden', data.complete || !data.location);
+      showFields(!data.complete && Boolean(data.location));
       renderSummary(data.cart);
-      fill(data.prefill);
       show('checkout-form');
     });
   }
+
+  $('#edit-details').on('click', function () {
+    showFields(true);
+    $('#address_line').trigger('focus');
+  });
+
+  $(document).on('gursha:location-changed', function () {
+    $error.prop('hidden', true);
+    load();
+  });
 
   $form.on('submit', function (event) {
     event.preventDefault();
     $error.prop('hidden', true);
     if (!this.checkValidity()) {
+      showFields(true);
       this.reportValidity();
       return;
     }
@@ -80,7 +105,6 @@ $(function () {
 
     Gursha.post('/api/orders', $form.serialize())
       .done(function (order) {
-        $form.prop('hidden', true);
         $('#back-to-menu').prop('hidden', true);
         $('#checkout-title').text('Thank you');
         $('#done-ref').text('Order ' + order.ref);
@@ -90,11 +114,7 @@ $(function () {
       })
       .fail(function (xhr) {
         $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
-        if (xhr.status === 409) {
-          load();
-        } else {
-          $pay.prop('disabled', false).text('Pay');
-        }
+        load();
       });
   });
 

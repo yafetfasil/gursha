@@ -9,6 +9,7 @@ require __DIR__ . '/catalog.php';
 require __DIR__ . '/fees.php';
 require __DIR__ . '/geocode.php';
 require __DIR__ . '/reverse_geocode.php';
+require __DIR__ . '/addresses.php';
 require __DIR__ . '/merchant.php';
 require __DIR__ . '/cart.php';
 require __DIR__ . '/orders.php';
