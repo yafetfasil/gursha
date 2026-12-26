@@ -649,6 +649,7 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
   font-variant-numeric: tabular-nums;
 }
 .nav-cart:hover { background: var(--color-hairline); color: var(--color-text); }
+.nav-cart.is-empty { width: 36px; padding: 0; justify-content: center; }
 .account { position: relative; }
 .account-btn {
   width: 36px; height: 36px; padding: 0;

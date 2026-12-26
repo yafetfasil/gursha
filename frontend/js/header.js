@@ -22,16 +22,17 @@ $(function () {
 
   function renderCart(cart) {
     const count = cart.lines.reduce(function (sum, line) { return sum + line.quantity; }, 0);
-    if (!showCart || count === 0 || !cart.restaurant) {
+    if (!showCart) {
       $cart.prop('hidden', true);
       return;
     }
-    $cart
-      .attr('aria-label', 'Cart, ' + count + (count === 1 ? ' item, ' : ' items, ') + Gursha.euros(cart.total_cents))
-      .empty()
-      .append(BAG_ICON)
-      .append($('<span>').text(count))
-      .prop('hidden', false);
+    $cart.empty().append(BAG_ICON).toggleClass('is-empty', count === 0).prop('hidden', false);
+    if (count > 0) {
+      $cart.append($('<span>').text(count))
+        .attr('aria-label', 'Cart, ' + count + (count === 1 ? ' item, ' : ' items, ') + Gursha.euros(cart.total_cents));
+    } else {
+      $cart.attr('aria-label', 'Cart, empty');
+    }
   }
 
   function menuLinks(user) {
