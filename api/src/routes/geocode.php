@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 // POST /api/geocode: look up an address.
-// purpose=restaurant (the partner form) only looks up; otherwise the result also becomes
-// the visitor's delivery address. No hidden side effects for the merchant form.
+// purpose=restaurant (partner form) and purpose=rider (rider position) only look up; otherwise
+// the result also becomes the visitor's delivery address.
 
 $address = input('address');
 if (mb_strlen($address) < 5 || mb_strlen($address) > 200) {
@@ -21,7 +21,7 @@ if ($place === null) {
     json_response(['error' => "We couldn't find that address. Try adding the street number and city."], 404);
 }
 
-if (input('purpose') !== 'restaurant') {
+if (!in_array(input('purpose'), ['restaurant', 'rider'], true)) {
     remember_delivery($place);
 }
 json_response($place);

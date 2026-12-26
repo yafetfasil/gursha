@@ -7,9 +7,10 @@ declare(strict_types=1);
 [$user, $restaurant] = require_merchant();
 
 $stmt = db()->prepare(
-    "SELECT o.id, o.ref_code, o.status, o.subtotal_cents, u.name,
+    "SELECT o.id, o.ref_code, o.status, o.subtotal_cents, u.name, rider.name AS rider_name,
             TIMESTAMPDIFF(MINUTE, o.created_at, NOW()) AS minutes_ago
      FROM orders o JOIN users u ON u.id = o.customer_id
+     LEFT JOIN users rider ON rider.id = o.rider_id
      WHERE o.restaurant_id = ? AND o.status IN ('placed', 'preparing', 'ready')
      ORDER BY o.created_at"
 );
@@ -20,6 +21,7 @@ foreach ($stmt as $row) {
         'ref'            => $row['ref_code'],
         'status'         => $row['status'],
         'first_name'     => explode(' ', trim($row['name']))[0],
+        'rider'          => $row['rider_name'] === null ? null : explode(' ', trim($row['rider_name']))[0],
         'minutes_ago'    => (int) $row['minutes_ago'],
         'subtotal_cents' => (int) $row['subtotal_cents'],
         'lines'          => [],

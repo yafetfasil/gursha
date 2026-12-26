@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rider · Gursha</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -29,17 +30,95 @@
     <section class="panel switch-panel" aria-labelledby="online-label">
       <div>
         <h2 id="online-label">Offline</h2>
-        <p class="muted">Go online to see orders you can deliver.</p>
+        <p class="muted" id="online-hint">Go online to see orders near you.</p>
+        <button class="link-btn" id="move-position" type="button" hidden>Update my position</button>
       </div>
       <button class="switch" id="online-switch" type="button" role="switch" aria-checked="false" aria-labelledby="online-label">
         <span class="switch-knob" aria-hidden="true"></span>
       </button>
     </section>
+
+    <p class="form-ok" id="rider-flash" role="status" hidden></p>
+    <p class="form-error" id="rider-error" role="alert" hidden></p>
+
+    <section class="panel" id="delivery-panel" aria-labelledby="delivery-title" hidden>
+      <div class="area-head">
+        <h2 id="delivery-title">Current delivery</h2>
+        <span class="status-badge is-live" id="d-status"></span>
+      </div>
+      <div class="delivery-stops">
+        <div class="delivery-stop">
+          <p class="stop-label">Pick up</p>
+          <p class="stop-name" id="d-restaurant"></p>
+          <p class="muted" id="d-restaurant-address"></p>
+        </div>
+        <div class="delivery-stop">
+          <p class="stop-label">Deliver to</p>
+          <p class="stop-name" id="d-customer"></p>
+          <p id="d-address"></p>
+          <p class="muted" id="d-notes"></p>
+        </div>
+      </div>
+      <div class="delivery-map" id="delivery-map" role="region" aria-label="Map of the pickup and drop-off"></div>
+      <p class="delivery-summary" id="d-summary"></p>
+      <div class="delivery-actions">
+        <button class="btn btn-secondary" id="d-call" type="button">Call customer</button>
+        <button class="btn btn-primary" id="d-next" type="button"></button>
+      </div>
+      <button class="link-btn" id="d-release" type="button" hidden>Release this order</button>
+    </section>
+
+    <section class="panel" id="available-panel" aria-labelledby="available-title">
+      <h2 id="available-title">Available orders</h2>
+      <p class="muted" id="available-hint">Go online to see orders near you.</p>
+      <div class="available-list" id="available-list"></div>
+      <template id="available-template">
+        <article class="available-card">
+          <div class="available-main">
+            <p class="available-restaurant"></p>
+            <p class="available-meta"></p>
+            <p class="available-status"></p>
+          </div>
+          <div class="available-side">
+            <p class="available-earning"></p>
+            <button class="btn btn-primary js-claim" type="button">Take order</button>
+          </div>
+        </article>
+      </template>
+    </section>
   </main>
+
+  <dialog class="address-dialog" id="position-dialog" aria-labelledby="position-title">
+    <h2 id="position-title">Where are you?</h2>
+    <p class="muted">Orders are sorted by how far the pickup is from you. Only you see this position, and it is deleted when you go offline.</p>
+    <button class="btn btn-secondary" id="use-location" type="button">Use my location</button>
+    <form class="address-lookup position-lookup" id="position-lookup" action="#" method="post">
+      <label class="visually-hidden" for="position-input">Street or place</label>
+      <input class="text-field" id="position-input" type="text" placeholder="Or search a street or place" maxlength="200">
+      <button class="btn btn-primary" type="submit">Look up</button>
+    </form>
+    <p class="form-error" id="position-error" role="alert" hidden></p>
+    <div class="address-map" id="position-map" role="region" aria-label="Map of your position"></div>
+    <p class="field-hint address-status" id="position-status" aria-live="polite">Tap the map or drag the pin to where you are.</p>
+    <button class="btn btn-primary btn-lg btn-block" id="position-confirm" type="button" disabled>Go online here</button>
+    <button class="address-dialog-close" id="position-cancel" type="button" aria-label="Close">×</button>
+  </dialog>
+
+  <dialog class="modal" id="call-dialog" aria-labelledby="call-title">
+    <form method="dialog">
+      <h2 id="call-title">Calling the customer</h2>
+      <p class="muted" id="call-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">Close</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/api.js"></script>
   <script src="js/header.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/rider.js"></script>
+  <script src="js/rider-orders.js"></script>
 </body>
 </html>

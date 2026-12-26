@@ -20,6 +20,7 @@ $routes = [
     'POST /api/applications/rider' => 'apply_rider',
     'GET /api/rider/status' => 'rider_status',
     'POST /api/rider/status' => 'rider_status',
+    'GET /api/rider/orders' => 'rider_orders',
     'GET /api/application' => 'application',
     'GET /api/admin/applications' => 'admin_applications',
     'GET /api/merchant/restaurant' => 'merchant_restaurant',
@@ -50,6 +51,7 @@ $patternRoutes = [
     'POST #^/api/merchant/orders/([A-Z0-9]{5})/(accept|reject|ready)$#' => 'merchant_order_action',
     'GET #^/api/orders/([A-Z0-9]{5})$#' => 'order_view',
     'POST #^/api/orders/([A-Z0-9]{5})/cancel$#' => 'order_cancel',
+    'POST #^/api/rider/orders/([A-Z0-9]{5})/(claim|release|picked-up|delivered)$#' => 'rider_order_action',
 ];
 
 $route = $routes["$method $path"] ?? null;

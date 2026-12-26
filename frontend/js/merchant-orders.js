@@ -24,7 +24,7 @@ $(function () {
     if (order.status === 'preparing') {
       return [$('<button class="btn btn-primary js-ready" type="button">Mark ready</button>')];
     }
-    return [$('<p class="order-waiting">Waiting for the rider</p>')];
+    return [$('<p class="order-waiting"></p>').text(order.rider ? 'Waiting for pickup' : 'Waiting for a rider')];
   }
 
   function render(orders) {
@@ -37,7 +37,7 @@ $(function () {
         .toggleClass('is-late', order.status === 'placed' && order.minutes_ago >= LATE_MINUTES);
       $card.find('.order-ref').text(order.ref);
       $card.find('.order-age').text(age(order.minutes_ago));
-      $card.find('.order-customer').text('For ' + order.first_name);
+      $card.find('.order-customer').text('For ' + order.first_name + (order.rider ? ' · Rider: ' + order.rider : ''));
       const $lines = $card.find('.order-lines');
       order.lines.forEach(function (line) {
         $('<li>').text(line.quantity + ' × ' + line.name).appendTo($lines);
