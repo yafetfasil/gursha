@@ -24,6 +24,7 @@ $routes = [
     'POST /api/merchant/restaurant/pause' => 'merchant_pause',
     'POST /api/merchant/restaurant/hours' => 'merchant_hours',
     'GET /api/merchant/menu' => 'merchant_menu',
+    'GET /api/merchant/orders' => 'merchant_orders',
     'GET /api/cart' => 'cart',
     'POST /api/cart/items' => 'cart_item',
     'POST /api/cart/clear' => 'cart_clear',
@@ -42,6 +43,7 @@ $patternRoutes = [
     'POST #^/api/merchant/items/([0-9]+)$#' => 'merchant_item_save',
     'POST #^/api/merchant/items/([0-9]+)/availability$#' => 'merchant_item_availability',
     'POST #^/api/merchant/items/([0-9]+)/archive$#' => 'merchant_item_archive',
+    'POST #^/api/merchant/orders/([A-Z0-9]{5})/(accept|reject|ready)$#' => 'merchant_order_action',
 ];
 
 $route = $routes["$method $path"] ?? null;

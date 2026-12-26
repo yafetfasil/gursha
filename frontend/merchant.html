@@ -27,7 +27,7 @@
     <p class="muted" id="m-visibility"></p>
 
     <nav class="chips area-nav" aria-label="Sections">
-      <a class="chip" href="#orders-switch">Orders</a>
+      <a class="chip" href="#orders">Orders</a>
       <a class="chip" href="#menu">Menu</a>
       <a class="chip" href="#hours">Hours</a>
       <a class="chip" href="#profile">Profile</a>
@@ -41,6 +41,41 @@
       <button class="switch" id="taking-orders" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label">
         <span class="switch-knob" aria-hidden="true"></span>
       </button>
+    </section>
+
+    <section class="panel" id="orders" aria-labelledby="orders-title">
+      <h2 id="orders-title">Orders</h2>
+      <p class="muted" id="orders-updated">Updates every 15 seconds.</p>
+      <p class="form-error" id="orders-error" role="alert" hidden></p>
+      <div class="order-board">
+        <div class="order-col">
+          <h3 class="order-col-title">New <span class="order-count" data-count="placed">0</span></h3>
+          <div class="order-list" data-status="placed"></div>
+          <p class="order-empty" data-empty="placed">No new orders.</p>
+        </div>
+        <div class="order-col">
+          <h3 class="order-col-title">Preparing <span class="order-count" data-count="preparing">0</span></h3>
+          <div class="order-list" data-status="preparing"></div>
+          <p class="order-empty" data-empty="preparing">Nothing in the kitchen.</p>
+        </div>
+        <div class="order-col">
+          <h3 class="order-col-title">Ready <span class="order-count" data-count="ready">0</span></h3>
+          <div class="order-list" data-status="ready"></div>
+          <p class="order-empty" data-empty="ready">Nothing waiting for pickup.</p>
+        </div>
+      </div>
+      <template id="order-card-template">
+        <article class="order-card">
+          <div class="order-card-head">
+            <span class="order-ref"></span>
+            <span class="order-age"></span>
+          </div>
+          <p class="order-customer"></p>
+          <ul class="order-lines"></ul>
+          <p class="order-total"></p>
+          <div class="order-actions"></div>
+        </article>
+      </template>
     </section>
 
     <section class="panel" id="menu" aria-labelledby="menu-title">
@@ -156,6 +191,24 @@
     </section>
   </main>
 
+  <dialog class="modal" id="reject-order-dialog" aria-labelledby="reject-order-title">
+    <form id="reject-order-form" method="dialog">
+      <h2 id="reject-order-title">Reject order</h2>
+      <p class="muted" id="reject-order-text">The customer gets a full refund and sees the reason.</p>
+      <fieldset class="reason-list">
+        <legend class="visually-hidden">Reason</legend>
+        <label class="reason"><input type="radio" name="reason" value="sold_out" required> A dish is sold out</label>
+        <label class="reason"><input type="radio" name="reason" value="too_busy"> Too busy right now</label>
+        <label class="reason"><input type="radio" name="reason" value="closing_soon"> Closing soon</label>
+      </fieldset>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary js-cancel" type="button">Keep order</button>
+        <button class="btn btn-primary" type="submit">Reject and refund</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog class="modal" id="dish-dialog" aria-labelledby="dish-dialog-title">
     <form id="dish-form" method="dialog" novalidate>
       <h2 id="dish-dialog-title">Add dish</h2>
@@ -215,5 +268,6 @@
   <script src="js/merchant.js"></script>
   <script src="js/merchant-hours.js"></script>
   <script src="js/merchant-menu.js"></script>
+  <script src="js/merchant-orders.js"></script>
 </body>
 </html>
