@@ -11,6 +11,8 @@
   transition: opacity var(--duration) var(--ease);
 }
 .btn-primary { background: var(--color-button); color: var(--color-on-button); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-primary:disabled:hover { opacity: 0.35; }
 .btn-primary:hover { opacity: 0.8; color: var(--color-on-button); }
 .btn-secondary { background: var(--color-surface); color: var(--color-text); }
 .btn-secondary:hover { background: var(--color-hairline); color: var(--color-text); }

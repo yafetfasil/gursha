@@ -64,9 +64,10 @@ Gursha.cart = (function () {
     const first = data.problems[0];
     const needsAddress = Boolean(hasLines && first && first.code === 'no_address');
     $panel.find('.js-checkout')
-      .text(data.can_checkout || !hasLines || !first ? 'Go to checkout' : first.action)
+      .text(!hasLines ? 'Browse restaurants' : (data.can_checkout || !first ? 'Go to checkout' : first.action))
       .toggleClass('js-needs-address', needsAddress)
-      .prop('disabled', !data.can_checkout && !needsAddress);
+      .toggleClass('js-browse', !hasLines)
+      .prop('disabled', hasLines && !data.can_checkout && !needsAddress);
   }
 
   function update(data) {
@@ -127,6 +128,16 @@ Gursha.cart = (function () {
       setQuantity(itemId, quantityOf(itemId) + ($(this).hasClass('js-plus') ? 1 : -1));
     });
     $panel.on('click', '.js-checkout', function () {
+      if ($(this).hasClass('js-browse')) {
+        const onHome = /(^|\/)(index\.html)?$/.test(window.location.pathname);
+        if (onHome) {
+          $(this).closest('dialog').each(function () { this.close(); });
+          $('#near-title').get(0)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.location.href = 'index.html';
+        }
+        return;
+      }
       if ($(this).hasClass('js-needs-address')) {
         $(this).closest('dialog').each(function () { this.close(); });
         $(document).trigger('gursha:open-address');
