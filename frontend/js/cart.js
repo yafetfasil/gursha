@@ -62,7 +62,7 @@ Gursha.cart = (function () {
 
     // The button names the first thing to fix; a missing address can be fixed from here.
     const first = data.problems[0];
-    const needsAddress = hasLines && first && first.code === 'no_address';
+    const needsAddress = Boolean(hasLines && first && first.code === 'no_address');
     $panel.find('.js-checkout')
       .text(data.can_checkout || !hasLines || !first ? 'Go to checkout' : first.action)
       .toggleClass('js-needs-address', needsAddress)
