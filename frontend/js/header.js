@@ -156,7 +156,21 @@ $(function () {
     drawer.showModal();
   });
 
+  // One role per account (BR-1, BR-13): partner, rider and admin accounts stay in their own area.
+  const CUSTOMER_PAGES = ['', 'index.html', 'restaurant.html', 'checkout.html', 'order.html', 'orders.html'];
+  function homeFor(user) {
+    if (user.role === 'admin') {
+      return 'admin.html';
+    }
+    return user.status === 'active' ? user.role + '.html' : 'application-status.html';
+  }
+
   Gursha.me().done(function (user) {
+    const page = window.location.pathname.split('/').pop();
+    if (user && user.role !== 'customer' && CUSTOMER_PAGES.indexOf(page) !== -1) {
+      window.location.replace(homeFor(user));
+      return;
+    }
     if (user) {
       showCart = showCart && user.role === 'customer';
       const $account = buildAccountMenu(user);
