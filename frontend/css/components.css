@@ -804,3 +804,52 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
   .available-card { flex-direction: column; align-items: stretch; }
   .available-side { flex-direction: row; justify-content: space-between; align-items: center; }
 }
+
+/* Earnings icon in the header (merchants and riders) */
+.nav-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--color-border); color: var(--color-text);
+}
+.nav-icon:hover, .nav-icon.is-current { background: var(--color-surface); color: var(--color-text); }
+
+/* Earnings page: segmented tabs, week and month navigation, statement */
+.back-link { display: inline-block; margin-bottom: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+.seg-tabs { display: flex; gap: var(--space-1); max-width: 360px; margin-top: var(--space-6); padding: 3px; border-radius: var(--radius-pill); background: var(--color-surface); }
+.seg-tab {
+  flex: 1; min-height: 36px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-text-muted);
+  font: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); cursor: pointer;
+}
+.seg-tab[aria-selected="true"] { background: var(--color-bg); color: var(--color-text); }
+.period-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.panel h2.period-label { font-size: var(--text-base); font-weight: var(--weight-semibold); letter-spacing: 0; text-align: center; }
+.period-btn {
+  width: var(--touch-min); height: var(--touch-min); border: 0; border-radius: 50%;
+  background: var(--color-bg); color: var(--color-text); font-size: var(--text-xl); cursor: pointer;
+}
+.period-btn:disabled { opacity: 0.3; cursor: default; }
+.earnings-total { margin: var(--space-6) 0 0; font-size: var(--text-3xl); font-weight: var(--weight-semibold); text-align: center; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.earnings-sub, .earnings-split { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; }
+.week-bars { display: flex; gap: var(--space-2); height: 140px; margin-top: var(--space-6); }
+.week-day { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: var(--space-2); }
+.week-bar { width: 100%; max-width: 44px; border-radius: 6px 6px 0 0; background: var(--color-text); }
+.week-bar.is-zero { background: var(--color-hairline); }
+.week-day-name { font-size: var(--text-xs); color: var(--color-text-muted); }
+.day-list { margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.day-row { display: grid; grid-template-columns: 1fr auto auto; gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-top: 1px solid var(--color-hairline); font-size: var(--text-sm); }
+.day-count { color: var(--color-text-muted); }
+.day-amount { min-width: 72px; text-align: right; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.day-row.is-empty .day-name, .day-row.is-empty .day-amount { color: var(--color-text-muted); font-weight: var(--weight-regular); }
+.day-row.is-payout .day-amount { color: var(--color-text-muted); }
+.day-count.is-pending { color: var(--color-text); font-weight: var(--weight-semibold); }
+.statement-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-6); }
+.stat-card { padding: var(--space-4); border-radius: var(--radius-card); background: var(--color-bg); }
+.stat-card p { margin: 0; }
+.stat-card .stat-value, .stat-card .stat-note { margin-top: var(--space-1); }
+.stat-label, .stat-note { font-size: var(--text-xs); color: var(--color-text-muted); }
+.stat-value { font-size: var(--text-2xl); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .statement-cards { grid-template-columns: 1fr; }
+  .week-bars { height: 110px; }
+}

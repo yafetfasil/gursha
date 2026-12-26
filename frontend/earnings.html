@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earnings · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-partner">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" id="brand-link" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" id="brand-area"></span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <a class="back-link" id="back-link" href="index.html">‹ Dashboard</a>
+    <h1 class="page-title">Earnings</h1>
+    <p class="form-error" id="earnings-error" role="alert" hidden></p>
+
+    <div class="seg-tabs" role="tablist" aria-label="Earnings views">
+      <button class="seg-tab" id="tab-week" type="button" role="tab" aria-selected="true" aria-controls="panel-week">Earnings</button>
+      <button class="seg-tab" id="tab-statement" type="button" role="tab" aria-selected="false" aria-controls="panel-statement" tabindex="-1">Statement</button>
+    </div>
+
+    <section class="panel" id="panel-week" role="tabpanel" aria-labelledby="tab-week">
+      <div class="period-nav">
+        <button class="period-btn" id="week-prev" type="button" aria-label="Previous week">‹</button>
+        <h2 class="period-label" id="week-label" aria-live="polite"></h2>
+        <button class="period-btn" id="week-next" type="button" aria-label="Next week">›</button>
+      </div>
+      <p class="earnings-total" id="week-total"></p>
+      <p class="earnings-sub" id="week-count"></p>
+      <p class="earnings-split" id="week-split" hidden></p>
+      <div class="week-bars" id="week-bars" aria-hidden="true"></div>
+      <ul class="day-list" id="day-list"></ul>
+      <template id="day-template">
+        <li class="day-row">
+          <span class="day-name"></span>
+          <span class="day-count"></span>
+          <span class="day-amount"></span>
+        </li>
+      </template>
+    </section>
+
+    <section class="panel" id="panel-statement" role="tabpanel" aria-labelledby="tab-statement" hidden>
+      <div class="statement-cards">
+        <div class="stat-card">
+          <p class="stat-label">Pending payout</p>
+          <p class="stat-value" id="balance"></p>
+          <p class="stat-note">Paid out in the weekly payout</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label" id="paid-label">Paid this month</p>
+          <p class="stat-value" id="paid"></p>
+        </div>
+      </div>
+      <div class="period-nav">
+        <button class="period-btn" id="month-prev" type="button" aria-label="Previous month">‹</button>
+        <h2 class="period-label" id="month-label" aria-live="polite"></h2>
+        <button class="period-btn" id="month-next" type="button" aria-label="Next month">›</button>
+      </div>
+      <p class="muted" id="statement-empty" hidden>Nothing this month yet.</p>
+      <ul class="day-list" id="statement-list"></ul>
+      <template id="statement-template">
+        <li class="day-row">
+          <span class="day-name"></span>
+          <span class="day-count"></span>
+          <span class="day-amount"></span>
+        </li>
+      </template>
+    </section>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/earnings.js"></script>
+</body>
+</html>

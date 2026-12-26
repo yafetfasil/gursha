@@ -4,6 +4,10 @@
 $(function () {
   const $actions = $('.nav-actions');
   const isWorkArea = $('body').hasClass('theme-partner') || $('body').hasClass('theme-admin');
+  const EARNINGS_ICONS = {
+    rider: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><path d="M4 7.5v10A1.5 1.5 0 0 0 5.5 19H19a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><path d="M20 11h-3.5a1.5 1.5 0 0 0 0 3H20"/></svg>',
+    merchant: '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4.5-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg>'
+  };
   const BAG_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
 
   const $cart = $('<button class="nav-cart" type="button" aria-haspopup="dialog" hidden></button>');
@@ -41,7 +45,7 @@ $(function () {
     }
     if (user.role === 'merchant' || user.role === 'rider') {
       return user.status === 'active'
-        ? [{ label: 'Dashboard', href: user.role + '.html' }]
+        ? [{ label: 'Dashboard', href: user.role + '.html' }, { label: 'Earnings', href: 'earnings.html' }]
         : [{ label: 'Application status', href: 'application-status.html' }];
     }
     return [{ label: 'Your orders', href: 'orders.html' }];
@@ -174,7 +178,13 @@ $(function () {
     if (user) {
       showCart = showCart && user.role === 'customer';
       const $account = buildAccountMenu(user);
-      $actions.empty().append($cart, $account);
+      $actions.empty().append($cart);
+      if ((user.role === 'merchant' || user.role === 'rider') && user.status === 'active') {
+        $('<a class="nav-icon" href="earnings.html" aria-label="Earnings"></a>').append(EARNINGS_ICONS[user.role])
+          .toggleClass('is-current', window.location.pathname.split('/').pop() === 'earnings.html')
+          .appendTo($actions);
+      }
+      $actions.append($account);
       wireMenu($account);
     } else {
       $actions.prepend($cart);
