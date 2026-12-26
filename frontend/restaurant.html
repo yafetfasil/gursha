@@ -41,19 +41,7 @@
       <div class="split">
         <div class="split-main" id="menu"></div>
 
-        <aside class="cart" aria-labelledby="cart-title">
-          <h2 id="cart-title">Your order</h2>
-          <p class="cart-from" id="cart-from">Add dishes to start an order.</p>
-          <ul class="cart-lines" id="cart-lines" hidden></ul>
-          <dl class="cart-sums" id="cart-sums" hidden>
-            <div><dt>Subtotal</dt><dd id="cart-subtotal"></dd></div>
-            <div><dt>Delivery</dt><dd id="cart-fee"></dd></div>
-            <div class="cart-total"><dt>Total</dt><dd id="cart-total"></dd></div>
-          </dl>
-          <ul class="cart-problems" id="cart-problems" aria-live="polite" hidden></ul>
-          <p class="form-error" id="cart-error" role="alert" hidden></p>
-          <button class="btn btn-primary btn-lg btn-block" id="checkout-btn" type="button" disabled>Go to checkout</button>
-        </aside>
+        <aside class="cart" id="restaurant-cart" aria-labelledby="cart-title"></aside>
       </div>
     </div>
   </main>
@@ -76,21 +64,6 @@
     </li>
   </template>
 
-  <template id="cart-line-template">
-    <li class="cart-line">
-      <div class="cart-line-info">
-        <span class="cart-line-name"></span>
-        <span class="cart-line-note">Sold out</span>
-      </div>
-      <div class="qty">
-        <button class="qty-btn js-minus" type="button">−</button>
-        <span class="qty-value"></span>
-        <button class="qty-btn js-plus" type="button">+</button>
-      </div>
-      <span class="cart-line-price"></span>
-    </li>
-  </template>
-
   <dialog class="modal" id="new-cart-dialog" aria-labelledby="new-cart-title">
     <form id="new-cart-form" method="dialog">
       <h2 id="new-cart-title">Start a new cart?</h2>
@@ -104,6 +77,7 @@
 
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
   <script src="js/header.js"></script>
   <script src="js/restaurant.js"></script>
 </body>

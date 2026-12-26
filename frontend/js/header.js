@@ -6,8 +6,9 @@ $(function () {
   const isWorkArea = $('body').hasClass('theme-partner') || $('body').hasClass('theme-admin');
   const BAG_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
 
-  const $cart = $('<a class="nav-cart" hidden></a>');
-  let showCart = !isWorkArea;
+  const $cart = $('<button class="nav-cart" type="button" aria-haspopup="dialog" hidden></button>');
+  let showCart = !isWorkArea && Boolean(Gursha.cart);
+  let drawer = null;
 
   function initials(name) {
     const words = String(name).trim().split(/\s+/).filter(Boolean);
@@ -26,7 +27,6 @@ $(function () {
       return;
     }
     $cart
-      .attr('href', 'restaurant.html?id=' + cart.restaurant.id)
       .attr('aria-label', 'Cart, ' + count + (count === 1 ? ' item, ' : ' items, ') + Gursha.euros(cart.total_cents))
       .empty()
       .append(BAG_ICON)
@@ -131,9 +131,33 @@ $(function () {
     });
   }
 
+  // Cart drawer: a modal <dialog> sliding in from the right.
+  function buildDrawer() {
+    const $dialog = $('<dialog class="cart-drawer" aria-labelledby="drawer-cart-title"></dialog>');
+    $('<button class="drawer-close" type="button" aria-label="Close cart">×</button>')
+      .on('click', function () { $dialog[0].close(); })
+      .appendTo($dialog);
+    $dialog.append(Gursha.cart.panel('drawer-cart-title'));
+    // A click on the dimmed backdrop lands on the dialog element itself.
+    $dialog.on('click', function (event) {
+      if (event.target === this) {
+        this.close();
+      }
+    });
+    $('body').append($dialog);
+    return $dialog[0];
+  }
+
+  $cart.on('click', function () {
+    if (drawer === null) {
+      drawer = buildDrawer();
+    }
+    drawer.showModal();
+  });
+
   Gursha.me().done(function (user) {
     if (user) {
-      showCart = !isWorkArea && user.role === 'customer';
+      showCart = showCart && user.role === 'customer';
       const $account = buildAccountMenu(user);
       $actions.empty().append($cart, $account);
       wireMenu($account);
@@ -141,7 +165,7 @@ $(function () {
       $actions.prepend($cart);
     }
     if (showCart) {
-      $.getJSON('/api/cart').done(renderCart);
+      Gursha.cart.load();
     }
   });
 
