@@ -24,6 +24,9 @@ $routes = [
     'POST /api/merchant/restaurant/pause' => 'merchant_pause',
     'POST /api/merchant/restaurant/hours' => 'merchant_hours',
     'GET /api/merchant/menu' => 'merchant_menu',
+    'GET /api/cart' => 'cart',
+    'POST /api/cart/items' => 'cart_item',
+    'POST /api/cart/clear' => 'cart_clear',
     'POST /api/merchant/categories' => 'merchant_category_save',
     'POST /api/merchant/items' => 'merchant_item_save',
 ];

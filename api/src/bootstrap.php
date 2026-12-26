@@ -10,6 +10,7 @@ require __DIR__ . '/fees.php';
 require __DIR__ . '/geocode.php';
 require __DIR__ . '/reverse_geocode.php';
 require __DIR__ . '/merchant.php';
+require __DIR__ . '/cart.php';
 set_exception_handler(function (Throwable $e): void {
     error_log((string) $e);
     json_response(['error' => 'Something went wrong'], 500);
