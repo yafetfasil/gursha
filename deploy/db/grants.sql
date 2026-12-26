@@ -17,3 +17,4 @@ GRANT SELECT, INSERT ON gursha.order_status_history TO 'gursha_app'@'%';
 -- Append-only: no UPDATE or DELETE on money rows.
 GRANT SELECT, INSERT ON gursha.ledger_entries TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gursha.customer_addresses TO 'gursha_app'@'%';
+GRANT SELECT, INSERT, UPDATE (is_online) ON gursha.rider_profiles TO 'gursha_app'@'%';

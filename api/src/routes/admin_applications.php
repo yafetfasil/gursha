@@ -7,9 +7,10 @@ require_user(['admin']);
 
 $stmt = db()->query(
     "SELECT u.id, u.name, u.email, u.phone, u.role, u.created_at,
-            r.name AS restaurant, r.cuisine, r.description, r.address, r.lat, r.lng
+            r.name AS restaurant, r.cuisine, r.description, r.address, r.lat, r.lng, p.vehicle
      FROM users u
      LEFT JOIN restaurants r ON r.owner_id = u.id
+     LEFT JOIN rider_profiles p ON p.user_id = u.id
      WHERE u.status = 'pending' AND u.role IN ('merchant', 'rider')
      ORDER BY u.created_at"
 );
@@ -29,6 +30,7 @@ foreach ($stmt as $row) {
         'address'      => $row['address'],
         'lat'          => $row['lat'] === null ? null : (float) $row['lat'],
         'lng'          => $row['lng'] === null ? null : (float) $row['lng'],
+        'vehicle'      => $row['vehicle'],
     ];
 }
 

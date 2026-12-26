@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rider · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-partner">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="rider.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Rider</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <div class="area-head">
+      <h1 class="page-title" id="r-name">Rider</h1>
+      <span class="status-badge" id="r-status">Loading…</span>
+    </div>
+    <p class="muted" id="r-hint"></p>
+
+    <section class="panel switch-panel" aria-labelledby="online-label">
+      <div>
+        <h2 id="online-label">Offline</h2>
+        <p class="muted">Go online to see orders you can deliver.</p>
+      </div>
+      <button class="switch" id="online-switch" type="button" role="switch" aria-checked="false" aria-labelledby="online-label">
+        <span class="switch-knob" aria-hidden="true"></span>
+      </button>
+    </section>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/rider.js"></script>
+</body>
+</html>

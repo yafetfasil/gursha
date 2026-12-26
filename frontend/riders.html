@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deliver with Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="login.html">Log in</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow">
+      <section class="partner-intro" aria-labelledby="riders-title">
+        <p class="eyebrow">For riders</p>
+        <h1 class="page-title" id="riders-title">Deliver with Gursha.</h1>
+        <p class="auth-sub">Ride when it suits you and earn on every delivery.</p>
+        <ul class="partner-points">
+          <li><strong>Your hours.</strong> Go online when you want to work, offline when you don't.</li>
+          <li><strong>See the pay first.</strong> Every order shows the distance and what you earn before you take it.</li>
+          <li><strong>The whole fee is yours.</strong> You keep the full delivery fee of every order you deliver.</li>
+        </ul>
+      </section>
+
+      <form id="rider-form" action="#" method="post" novalidate>
+        <section class="form-section" aria-labelledby="rider-about">
+          <h2 id="rider-about">About you</h2>
+          <p>You'll use this email and password to log in.</p>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="text-field" id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="text-field" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input class="text-field" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="text-field" id="password" name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="password-hint">
+            <p class="field-hint" id="password-hint">At least 10 characters.</p>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="rider-vehicle">
+          <h2 id="rider-vehicle">How you deliver</h2>
+          <fieldset class="reason-list">
+            <legend class="visually-hidden">Vehicle</legend>
+            <label class="reason"><input type="radio" name="vehicle" value="bicycle" required> Bicycle</label>
+            <label class="reason"><input type="radio" name="vehicle" value="scooter"> Scooter</label>
+            <label class="reason"><input type="radio" name="vehicle" value="car"> Car</label>
+          </fieldset>
+        </section>
+
+        <p class="form-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Send application</button>
+        <p class="cart-note">We review every application by hand. You can log in at any time to see where it stands.</p>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/riders.js"></script>
+</body>
+</html>

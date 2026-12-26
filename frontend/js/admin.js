@@ -37,6 +37,7 @@ $(function () {
       } else {
         $card.find('.app-role').text('Rider');
         $card.find('.app-title').text(app.name);
+        $card.find('.app-sub').text(app.vehicle ? app.vehicle.charAt(0).toUpperCase() + app.vehicle.slice(1) : '');
         $card.find('.app-description, .app-address-row').remove();
       }
       $card.find('.app-owner').text(app.name);
