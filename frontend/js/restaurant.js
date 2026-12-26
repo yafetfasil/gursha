@@ -101,6 +101,7 @@ $(function () {
     $problems.prop('hidden', data.problems.length === 0 || !hasLines);
 
     $('#checkout-btn').prop('disabled', !data.can_checkout);
+    $(document).trigger('gursha:cart-changed', [data]);
   }
 
   function loadCart() {

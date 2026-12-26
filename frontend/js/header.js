@@ -1,19 +1,151 @@
 'use strict';
 
+// Header: cart button (customers and guests) and the account menu (logged-in users).
 $(function () {
-  Gursha.me().done(function (user) {
-    if (!user) {
+  const $actions = $('.nav-actions');
+  const isWorkArea = $('body').hasClass('theme-partner') || $('body').hasClass('theme-admin');
+  const BAG_ICON = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+
+  const $cart = $('<a class="nav-cart" hidden></a>');
+  let showCart = !isWorkArea;
+
+  function initials(name) {
+    const words = String(name).trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      return '?';
+    }
+    const first = words[0].charAt(0);
+    const last = words.length > 1 ? words[words.length - 1].charAt(0) : '';
+    return (first + last).toUpperCase();
+  }
+
+  function renderCart(cart) {
+    const count = cart.lines.reduce(function (sum, line) { return sum + line.quantity; }, 0);
+    if (!showCart || count === 0 || !cart.restaurant) {
+      $cart.prop('hidden', true);
       return;
     }
-    const $actions = $('.nav-actions').empty();
-    $('<span>', { 'class': 'nav-user' }).text(user.name).appendTo($actions);
-    $('<button>', { type: 'button', 'class': 'nav-link nav-logout' })
-      .text('Log out')
-      .appendTo($actions)
-      .on('click', function () {
-        Gursha.post('/api/logout', {}).always(function () {
-          window.location.href = 'index.html';
-        });
+    $cart
+      .attr('href', 'restaurant.html?id=' + cart.restaurant.id)
+      .attr('aria-label', 'Cart, ' + count + (count === 1 ? ' item, ' : ' items, ') + Gursha.euros(cart.total_cents))
+      .empty()
+      .append(BAG_ICON)
+      .append($('<span>').text(count))
+      .prop('hidden', false);
+  }
+
+  function menuLinks(user) {
+    if (user.role === 'admin') {
+      return [{ label: 'Applications', href: 'admin.html' }];
+    }
+    if (user.role === 'merchant' || user.role === 'rider') {
+      return user.status === 'active'
+        ? [{ label: 'Dashboard', href: user.role + '.html' }]
+        : [{ label: 'Application status', href: 'application-status.html' }];
+    }
+    return [];
+  }
+
+  function buildAccountMenu(user) {
+    const $wrap = $('<div class="account"></div>');
+    const $button = $('<button class="account-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu"></button>')
+      .attr('aria-label', 'Account menu for ' + user.name)
+      .text(initials(user.name));
+    const $menu = $('<div class="account-menu" id="account-menu" role="menu" hidden></div>');
+
+    $('<div class="account-menu-head" role="none"></div>')
+      .append($('<p class="account-menu-name"></p>').text(user.name))
+      .append($('<p class="account-menu-email"></p>').text(user.email))
+      .appendTo($menu);
+
+    menuLinks(user).forEach(function (link) {
+      $('<a class="account-menu-item" role="menuitem"></a>').attr('href', link.href).text(link.label).appendTo($menu);
+    });
+    $('<button class="account-menu-item js-logout" type="button" role="menuitem">Log out</button>').appendTo($menu);
+
+    $wrap.append($button, $menu);
+    return $wrap;
+  }
+
+  // Menu button pattern: Enter/Space/ArrowDown opens, arrows move, Escape and outside clicks close.
+  function wireMenu($wrap) {
+    const $button = $wrap.find('.account-btn');
+    const $menu = $wrap.find('.account-menu');
+    const items = function () { return $menu.find('.account-menu-item'); };
+
+    function open(focusFirst) {
+      $menu.prop('hidden', false);
+      $button.attr('aria-expanded', 'true');
+      if (focusFirst) {
+        items().first().trigger('focus');
+      }
+    }
+
+    function close(returnFocus) {
+      $menu.prop('hidden', true);
+      $button.attr('aria-expanded', 'false');
+      if (returnFocus) {
+        $button.trigger('focus');
+      }
+    }
+
+    $button.on('click', function () {
+      if ($menu.prop('hidden')) {
+        open(false);
+      } else {
+        close(false);
+      }
+    });
+
+    $button.on('keydown', function (event) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        open(true);
+      }
+    });
+
+    $menu.on('keydown', function (event) {
+      const $items = items();
+      const index = $items.index(document.activeElement);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        $items.eq((index + step + $items.length) % $items.length).trigger('focus');
+      } else if (event.key === 'Escape') {
+        close(true);
+      } else if (event.key === 'Tab') {
+        close(false);
+      }
+    });
+
+    $(document).on('click', function (event) {
+      if (!$wrap[0].contains(event.target)) {
+        close(false);
+      }
+    });
+
+    $menu.on('click', '.js-logout', function () {
+      Gursha.post('/api/logout', {}).always(function () {
+        window.location.href = 'index.html';
       });
+    });
+  }
+
+  Gursha.me().done(function (user) {
+    if (user) {
+      showCart = !isWorkArea && user.role === 'customer';
+      const $account = buildAccountMenu(user);
+      $actions.empty().append($cart, $account);
+      wireMenu($account);
+    } else {
+      $actions.prepend($cart);
+    }
+    if (showCart) {
+      $.getJSON('/api/cart').done(renderCart);
+    }
+  });
+
+  $(document).on('gursha:cart-changed', function (event, cart) {
+    renderCart(cart);
   });
 });
