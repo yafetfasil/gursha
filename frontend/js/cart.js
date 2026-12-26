@@ -104,6 +104,11 @@ Gursha.cart = (function () {
       });
   }
 
+  function refresh() {
+    loading = null;
+    return load();
+  }
+
   function clear() {
     return Gursha.post('/api/cart/clear', {}).done(update);
   }
@@ -125,5 +130,5 @@ Gursha.cart = (function () {
     return $panel;
   }
 
-  return { load: load, panel: panel, setQuantity: setQuantity, quantityOf: quantityOf, clear: clear };
+  return { load: load, refresh: refresh, panel: panel, setQuantity: setQuantity, quantityOf: quantityOf, clear: clear };
 })();

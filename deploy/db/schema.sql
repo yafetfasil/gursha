@@ -110,3 +110,79 @@ CREATE TABLE IF NOT EXISTS geocode_cache (
   display_name VARCHAR(255) NOT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ref_code CHAR(5) NOT NULL,
+  customer_id INT UNSIGNED NOT NULL,
+  restaurant_id INT UNSIGNED NOT NULL,
+  rider_id INT UNSIGNED NULL,
+  status ENUM('placed','preparing','ready','picked_up','delivered','rejected','cancelled') NOT NULL DEFAULT 'placed',
+  address_line VARCHAR(120) NOT NULL,
+  city VARCHAR(80) NOT NULL,
+  postcode VARCHAR(10) NOT NULL,
+  delivery_lat DECIMAL(9,6) NOT NULL,
+  delivery_lng DECIMAL(9,6) NOT NULL,
+  distance_m INT UNSIGNED NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  rider_notes VARCHAR(200) NULL,
+  subtotal_cents INT UNSIGNED NOT NULL,
+  delivery_fee_cents INT UNSIGNED NOT NULL,
+  commission_rate DECIMAL(5,4) NOT NULL,
+  commission_cents INT UNSIGNED NOT NULL,
+  total_cents INT UNSIGNED NOT NULL,
+  payment_status ENUM('unpaid','paid','refunded','partly_refunded') NOT NULL DEFAULT 'unpaid',
+  reject_reason VARCHAR(255) NULL,
+  cancel_reason VARCHAR(255) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_orders_ref (ref_code),
+  KEY idx_orders_customer (customer_id, created_at),
+  KEY idx_orders_restaurant (restaurant_id, status),
+  KEY idx_orders_rider (rider_id, status),
+  CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id) REFERENCES users (id),
+  CONSTRAINT fk_orders_restaurant FOREIGN KEY (restaurant_id) REFERENCES restaurants (id),
+  CONSTRAINT fk_orders_rider FOREIGN KEY (rider_id) REFERENCES users (id),
+  CONSTRAINT chk_orders_total CHECK (total_cents = subtotal_cents + delivery_fee_cents)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NOT NULL,
+  menu_item_id INT UNSIGNED NOT NULL,
+  name_snapshot VARCHAR(100) NOT NULL,
+  unit_price_cents INT UNSIGNED NOT NULL,
+  quantity TINYINT UNSIGNED NOT NULL,
+  KEY idx_order_items_order (order_id),
+  CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders (id),
+  CONSTRAINT fk_order_items_item FOREIGN KEY (menu_item_id) REFERENCES menu_items (id),
+  CONSTRAINT chk_order_items_quantity CHECK (quantity BETWEEN 1 AND 20)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS order_status_history (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NOT NULL,
+  status ENUM('placed','preparing','ready','picked_up','delivered','rejected','cancelled') NOT NULL,
+  changed_by INT UNSIGNED NULL,
+  changed_by_role VARCHAR(20) NOT NULL,
+  note VARCHAR(255) NULL,
+  changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_history_order (order_id, changed_at),
+  CONSTRAINT fk_history_order FOREIGN KEY (order_id) REFERENCES orders (id),
+  CONSTRAINT fk_history_user FOREIGN KEY (changed_by) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Double-entry: the rows of each money movement sum to zero. Platform rows have no account_id.
+CREATE TABLE IF NOT EXISTS ledger_entries (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NULL,
+  account_type ENUM('customer','merchant','rider','platform') NOT NULL,
+  account_id INT UNSIGNED NULL,
+  amount_cents INT NOT NULL,
+  kind ENUM('payment_held','merchant_share','rider_fee','commission','refund','payout') NOT NULL,
+  created_by INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_ledger_account (account_type, account_id),
+  KEY idx_ledger_order (order_id),
+  CONSTRAINT fk_ledger_order FOREIGN KEY (order_id) REFERENCES orders (id),
+  CONSTRAINT fk_ledger_user FOREIGN KEY (created_by) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

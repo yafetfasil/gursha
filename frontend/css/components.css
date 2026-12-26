@@ -692,3 +692,11 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 @media (prefers-reduced-motion: reduce) {
   .cart-drawer[open] { animation: none; }
 }
+
+/* Checkout */
+.checkout-message { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-8); padding-bottom: var(--space-24); }
+.checkout-message p { flex: 1 1 100%; margin: 0; font-size: var(--text-lg); }
+.checkout-message .eyebrow { font-size: var(--text-sm); }
+.checkout-message .checkout-ref { font-size: var(--text-2xl); font-weight: var(--weight-semibold); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.summary-line { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
+#checkout-form .form-section:first-child { padding-top: 0; }

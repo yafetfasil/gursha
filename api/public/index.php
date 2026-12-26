@@ -27,6 +27,8 @@ $routes = [
     'GET /api/cart' => 'cart',
     'POST /api/cart/items' => 'cart_item',
     'POST /api/cart/clear' => 'cart_clear',
+    'GET /api/checkout' => 'checkout',
+    'POST /api/orders' => 'order_place',
     'POST /api/merchant/categories' => 'merchant_category_save',
     'POST /api/merchant/items' => 'merchant_item_save',
 ];

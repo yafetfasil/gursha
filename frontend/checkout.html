@@ -16,28 +16,47 @@
         <span class="brand-amharic" lang="am">ጉርሻ</span>
       </a>
       <div class="nav-actions">
-        <a class="nav-link" href="orders.html">My orders</a>
-        <a class="nav-link" href="account.html">Account</a>
+        <a class="nav-link" href="login.html?next=checkout.html">Log in</a>
+        <a class="btn btn-primary" href="register.html">Sign up</a>
       </div>
     </nav>
   </header>
 
   <main class="container">
-    <a class="back-link" href="restaurant.html">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      Back to the menu
-    </a>
-    <h1 class="page-title">Checkout</h1>
+    <a class="back-link" id="back-to-menu" href="index.html">← Back to the menu</a>
+    <h1 class="page-title" id="checkout-title">Checkout</h1>
+    <p class="muted" id="checkout-loading">Loading…</p>
 
-    <form class="split" action="#" method="post">
+    <div class="checkout-message" id="checkout-guest" hidden>
+      <p>Log in to place your order. Your cart stays as it is.</p>
+      <a class="btn btn-primary btn-lg" href="login.html?next=checkout.html">Log in</a>
+      <a class="btn btn-secondary btn-lg" href="register.html">Create an account</a>
+    </div>
+
+    <div class="checkout-message" id="checkout-role" hidden>
+      <p>Only customer accounts can order. Use a separate customer account to order food.</p>
+    </div>
+
+    <div class="checkout-message" id="checkout-empty" hidden>
+      <p>Your cart is empty.</p>
+      <a class="btn btn-primary btn-lg" href="index.html">Browse restaurants</a>
+    </div>
+
+    <div class="checkout-message" id="checkout-done" hidden>
+      <p class="eyebrow">Order placed</p>
+      <p class="checkout-ref" id="done-ref"></p>
+      <p id="done-text"></p>
+      <a class="btn btn-primary btn-lg" href="index.html">Back to restaurants</a>
+    </div>
+
+    <form class="split" id="checkout-form" action="#" method="post" novalidate hidden>
       <div class="split-main">
-
         <section class="form-section" aria-labelledby="address-title">
           <h2 id="address-title">Delivery address</h2>
-          <p>Check the pin: the delivery fee is worked out from it.</p>
+          <p>Delivering to the pin: <strong id="pin-label"></strong> · <a href="index.html">Change</a></p>
           <div class="field">
-            <label for="street">Street and number</label>
-            <input class="text-field" id="street" name="street" type="text" autocomplete="address-line1" maxlength="120" required>
+            <label for="address_line">Street and number</label>
+            <input class="text-field" id="address_line" name="address_line" type="text" autocomplete="address-line1" maxlength="120" required>
           </div>
           <div class="field-row">
             <div class="field">
@@ -46,14 +65,13 @@
             </div>
             <div class="field">
               <label for="postcode">Postcode</label>
-              <input class="text-field" id="postcode" name="postcode" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10" required>
+              <input class="text-field" id="postcode" name="postcode" type="text" autocomplete="postal-code" maxlength="10" required>
             </div>
           </div>
-          <div class="map-box">Map with your pin appears here</div>
           <div class="field">
-            <label for="notes">Notes for the rider</label>
-            <textarea class="text-field" id="notes" name="notes" maxlength="200" aria-describedby="notes-hint"></textarea>
-            <p class="field-hint" id="notes-hint">For example: third floor, the blue door. Up to 200 characters.</p>
+            <label for="rider_notes">Notes for the rider</label>
+            <textarea class="text-field" id="rider_notes" name="rider_notes" maxlength="200" aria-describedby="notes-hint"></textarea>
+            <p class="field-hint" id="notes-hint">For example: third floor, blue door. Up to 200 characters.</p>
           </div>
         </section>
 
@@ -74,20 +92,26 @@
 
       <aside class="cart" aria-labelledby="summary-title">
         <h2 id="summary-title">Order summary</h2>
-        <p class="cart-from">From Habesha Kitchen</p>
-        <ul class="cart-lines">
-          <li class="cart-line"><span>1 × Doro wat</span><span>€13.50</span></li>
-          <li class="cart-line"><span>2 × Extra injera</span><span>€6.00</span></li>
-        </ul>
+        <p class="cart-from" id="summary-from"></p>
+        <ul class="cart-lines" id="summary-lines"></ul>
         <dl class="cart-sums">
-          <div><dt>Subtotal</dt><dd>€19.50</dd></div>
-          <div><dt>Delivery · 1.2 km</dt><dd>€2.10</dd></div>
-          <div class="cart-total"><dt>Total</dt><dd>€21.60</dd></div>
+          <div><dt>Subtotal</dt><dd id="summary-subtotal"></dd></div>
+          <div><dt id="summary-fee-label">Delivery</dt><dd id="summary-fee"></dd></div>
+          <div class="cart-total"><dt>Total</dt><dd id="summary-total"></dd></div>
         </dl>
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Pay €21.60</button>
-        <p class="cart-note">The total is checked again by the server before you pay.</p>
+        <p class="cart-note" id="summary-eta"></p>
+        <ul class="cart-problems" id="summary-problems" aria-live="polite" hidden></ul>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit">Pay</button>
+        <p class="cart-note">The server checks prices, hours and distance again before charging.</p>
       </aside>
     </form>
   </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/checkout.js"></script>
 </body>
 </html>

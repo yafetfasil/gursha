@@ -12,7 +12,9 @@ $(function () {
 
     Gursha.post('/api/login', $form.serialize())
       .done(function (data) {
-        window.location.href = Gursha.safePage(data.redirect);
+        const next = new URLSearchParams(window.location.search).get('next');
+        const page = next && data.redirect === 'index.html' ? next : data.redirect;
+        window.location.href = Gursha.safePage(page);
       })
       .fail(function (xhr) {
         $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);

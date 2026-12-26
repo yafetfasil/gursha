@@ -124,6 +124,7 @@ function cart_view(): array
             'name'            => $restaurant['name'],
             'min_order_cents' => $restaurant['min_order_cents'],
             'eta_minutes'     => $restaurant['eta_minutes'] ?? null,
+            'distance_m'      => $restaurant['distance_m'] ?? null,
         ],
         'lines'          => $lines,
         'subtotal_cents' => $subtotal,

@@ -11,3 +11,8 @@ GRANT SELECT, INSERT, UPDATE (category_id, name, description, price_cents, is_av
   ON gursha.menu_items TO 'gursha_app'@'%';
 GRANT SELECT ON gursha.settings TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.geocode_cache TO 'gursha_app'@'%';
+GRANT SELECT, INSERT ON gursha.orders TO 'gursha_app'@'%';
+GRANT SELECT, INSERT ON gursha.order_items TO 'gursha_app'@'%';
+GRANT SELECT, INSERT ON gursha.order_status_history TO 'gursha_app'@'%';
+-- Append-only: no UPDATE or DELETE on money rows.
+GRANT SELECT, INSERT ON gursha.ledger_entries TO 'gursha_app'@'%';
