@@ -1,9 +1,11 @@
 'use strict';
 
 // Earnings page for merchants and riders (BR-79): weekly earnings and the monthly statement.
+// The admin Money page reuses the weekly view with its own endpoint (data-endpoint) and no statement.
 $(function () {
   const AREAS = { merchant: 'Partner', rider: 'Rider' };
-  const COUNT_WORDS = { merchant: ['order', 'orders'], rider: ['delivery', 'deliveries'] };
+  const COUNT_WORDS = { merchant: ['order', 'orders'], rider: ['delivery', 'deliveries'], platform: ['order', 'orders'] };
+  const WEEK_ENDPOINT = $('#panel-week').attr('data-endpoint') || '/api/earnings';
   const ENTRY_LABELS = {
     merchant_share: 'Delivered',
     rider_fee: 'Delivered',
@@ -150,7 +152,8 @@ $(function () {
       const $row = Gursha.fromTemplate('statement-template');
       if (entry.type === 'payout') {
         $row.addClass('is-payout');
-        $row.find('.day-name').text('Payout · ' + dayMonth.format(parseDate(entry.date)));
+        $row.find('.day-name').text('Payout · ' + dayMonth.format(parseDate(entry.date))
+          + (entry.week_start ? ' for ' + weekLabel(entry.week_start, addDays(entry.week_start, 6)) : ''));
         $row.find('.day-count').text('Paid');
       } else {
         $row.find('.day-name').text('Week ' + weekLabel(entry.week_start, addDays(entry.week_start, 6)));
@@ -163,7 +166,7 @@ $(function () {
 
   function loadWeek(start) {
     $error.prop('hidden', true);
-    return $.getJSON('/api/earnings', start ? { week: start } : {}).done(renderWeek).fail(showError);
+    return $.getJSON(WEEK_ENDPOINT, start ? { week: start } : {}).done(renderWeek).fail(showError);
   }
 
   function loadStatement(value) {
@@ -174,6 +177,14 @@ $(function () {
         renderStatement(data);
       })
       .fail(showError);
+  }
+
+  $('#week-prev').on('click', function () { loadWeek(addDays(week, -7)); });
+  $('#week-next').on('click', function () { loadWeek(addDays(week, 7)); });
+  loadWeek(null);
+
+  if (!document.getElementById('tab-statement')) {
+    return;
   }
 
   // Tabs (WAI-ARIA tabs pattern); the hash keeps the open tab on reload.
@@ -203,12 +214,9 @@ $(function () {
     }
   });
 
-  $('#week-prev').on('click', function () { loadWeek(addDays(week, -7)); });
-  $('#week-next').on('click', function () { loadWeek(addDays(week, 7)); });
   $('#month-prev').on('click', function () { loadStatement(addMonths(month, -1)); });
   $('#month-next').on('click', function () { loadStatement(addMonths(month, 1)); });
 
-  loadWeek(null);
   if (window.location.hash === '#statement') {
     selectTab('tab-statement', false);
   }

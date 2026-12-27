@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Money · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-admin">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <h1 class="page-title">Money</h1>
+    <p class="form-error" id="admin-error" role="alert" hidden></p>
+    <p class="form-error" id="earnings-error" role="alert" hidden></p>
+    <p class="form-ok" id="admin-ok" role="status" hidden></p>
+
+    <div class="seg-tabs" role="tablist" aria-label="Money views">
+      <button class="seg-tab" id="tab-payouts" type="button" role="tab" aria-selected="true" aria-controls="panel-payouts">Payouts</button>
+      <button class="seg-tab" id="tab-earnings" type="button" role="tab" aria-selected="false" aria-controls="panel-week" tabindex="-1">Earnings</button>
+    </div>
+
+    <section id="panel-payouts" role="tabpanel" aria-labelledby="tab-payouts">
+      <div class="dash-cards">
+        <div class="stat-card">
+          <p class="stat-label">Held for orders in progress</p>
+          <p class="stat-value" id="m-held"></p>
+          <p class="stat-note">Paid by customers, not delivered yet</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Owed to restaurants</p>
+          <p class="stat-value" id="m-merchants"></p>
+          <p class="stat-note">Their balances, waiting for a payout</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Owed to riders</p>
+          <p class="stat-value" id="m-riders"></p>
+          <p class="stat-note">Their balances, waiting for a payout</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Commission earned</p>
+          <p class="stat-value" id="m-commission"></p>
+          <p class="stat-note" id="m-paid-out"></p>
+        </div>
+      </div>
+
+      <section class="panel dash-panel" aria-labelledby="due-title">
+        <div class="area-head">
+          <h2 id="due-title">Payout</h2>
+          <span class="status-badge" id="due-badge"></span>
+        </div>
+        <p class="muted" id="due-hint"></p>
+        <ul class="day-list" id="due-list"></ul>
+        <div class="delivery-actions">
+          <button class="btn btn-primary" id="run-payout" type="button" hidden></button>
+        </div>
+      </section>
+
+      <section class="panel dash-panel" aria-labelledby="runs-title">
+        <h2 id="runs-title">Past payouts</h2>
+        <p class="muted" id="runs-empty" hidden>No payouts yet.</p>
+        <ul class="day-list" id="runs-list"></ul>
+      </section>
+    </section>
+
+    <section class="panel" id="panel-week" role="tabpanel" aria-labelledby="tab-earnings" data-endpoint="/api/admin/money/earnings" hidden>
+      <div class="period-nav">
+        <button class="period-btn" id="week-prev" type="button" aria-label="Previous week">‹</button>
+        <h2 class="period-label" id="week-label" aria-live="polite"></h2>
+        <button class="period-btn" id="week-next" type="button" aria-label="Next week">›</button>
+      </div>
+      <p class="earnings-total" id="week-total"></p>
+      <p class="earnings-sub" id="week-count"></p>
+      <p class="earnings-split" id="week-split" hidden></p>
+      <div class="week-bars" id="week-bars" aria-hidden="true"></div>
+      <ul class="day-list" id="day-list"></ul>
+    </section>
+  </main>
+
+  <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" id="confirm-form">
+      <h2 id="confirm-title"></h2>
+      <p class="muted" id="confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" id="confirm-cancel">Back</button>
+        <button class="btn btn-primary" type="submit">Run payout</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/earnings.js"></script>
+  <script src="js/admin-money.js"></script>
+</body>
+</html>

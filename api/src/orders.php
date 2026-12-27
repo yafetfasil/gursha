@@ -25,16 +25,17 @@ function record_status(PDO $pdo, int $orderId, string $status, ?int $userId, str
 }
 
 // One money movement = rows that sum to zero. $rows: [[account_type, account_id, amount_cents], ...]
-function ledger_move(PDO $pdo, ?int $orderId, string $kind, array $rows, ?int $createdBy): void
+function ledger_move(PDO $pdo, ?int $orderId, string $kind, array $rows, ?int $createdBy, ?int $payoutRunId = null): void
 {
     if (array_sum(array_column($rows, 2)) !== 0) {
         throw new LogicException('Ledger movement does not balance');
     }
     $stmt = $pdo->prepare(
-        'INSERT INTO ledger_entries (order_id, account_type, account_id, amount_cents, kind, created_by) VALUES (?, ?, ?, ?, ?, ?)'
+        'INSERT INTO ledger_entries (order_id, account_type, account_id, amount_cents, kind, payout_run_id, created_by)
+         VALUES (?, ?, ?, ?, ?, ?, ?)'
     );
     foreach ($rows as [$type, $accountId, $amount]) {
-        $stmt->execute([$orderId, $type, $accountId, $amount, $kind, $createdBy]);
+        $stmt->execute([$orderId, $type, $accountId, $amount, $kind, $payoutRunId, $createdBy]);
     }
 }
 

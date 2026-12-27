@@ -173,18 +173,33 @@ CREATE TABLE IF NOT EXISTS order_status_history (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Double-entry: the rows of each money movement sum to zero. Platform rows have no account_id.
+-- Weekly payouts (BR-80): one run per week; the cut-off is Monday 00:00 local time, stored in UTC.
+CREATE TABLE IF NOT EXISTS payout_runs (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  week_start DATE NOT NULL,
+  cutoff_at DATETIME NOT NULL,
+  accounts_paid SMALLINT UNSIGNED NOT NULL,
+  total_cents INT UNSIGNED NOT NULL,
+  created_by INT UNSIGNED NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_payout_runs_week (week_start),
+  CONSTRAINT fk_payout_runs_user FOREIGN KEY (created_by) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 CREATE TABLE IF NOT EXISTS ledger_entries (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   order_id INT UNSIGNED NULL,
-  account_type ENUM('customer','merchant','rider','platform') NOT NULL,
+  account_type ENUM('customer','merchant','rider','platform','bank') NOT NULL,
   account_id INT UNSIGNED NULL,
   amount_cents INT NOT NULL,
   kind ENUM('payment_held','merchant_share','rider_fee','commission','refund','payout') NOT NULL,
+  payout_run_id INT UNSIGNED NULL,
   created_by INT UNSIGNED NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_ledger_account (account_type, account_id),
   KEY idx_ledger_order (order_id),
   CONSTRAINT fk_ledger_order FOREIGN KEY (order_id) REFERENCES orders (id),
+  CONSTRAINT fk_ledger_payout_run FOREIGN KEY (payout_run_id) REFERENCES payout_runs (id),
   CONSTRAINT fk_ledger_user FOREIGN KEY (created_by) REFERENCES users (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 

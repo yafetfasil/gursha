@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 // GET /api/statement?month=YYYY-MM: balance waiting for the weekly payout (BR-80), what was paid
-// in the month, and the month's weeks and payouts. Payouts pay the whole balance, so everything
-// earned before the latest payout is paid and everything after it is pending.
+// in the month, and the month's weeks and payouts. A run pays everything earned before its cut-off
+// (Monday 00:00), so earnings before the latest cut-off are paid out and later ones are pending.
 
 $user = require_user(['merchant', 'rider']);
 [$type, $accountId] = earnings_account($user);
@@ -15,14 +15,13 @@ $stmt = db()->prepare('SELECT COALESCE(SUM(amount_cents), 0) FROM ledger_entries
 $stmt->execute([$type, $accountId]);
 $balance = (int) $stmt->fetchColumn();
 
-$stmt = db()->prepare("SELECT MAX(created_at) FROM ledger_entries WHERE account_type = ? AND account_id = ? AND kind = 'payout'");
-$stmt->execute([$type, $accountId]);
-$lastPayout = $stmt->fetchColumn() ?: null;
+$lastCutoff = latest_payout_cutoff();
 
 $stmt = db()->prepare(
-    'SELECT amount_cents, kind, created_at FROM ledger_entries
-     WHERE account_type = ? AND account_id = ? AND created_at >= ? AND created_at < ?
-     ORDER BY created_at, id'
+    'SELECT l.amount_cents, l.kind, l.created_at, p.week_start AS paid_week
+     FROM ledger_entries l LEFT JOIN payout_runs p ON p.id = l.payout_run_id
+     WHERE l.account_type = ? AND l.account_id = ? AND l.created_at >= ? AND l.created_at < ?
+     ORDER BY l.created_at, l.id'
 );
 $stmt->execute([$type, $accountId, utc_string($monthStart), utc_string($monthEnd)]);
 
@@ -34,13 +33,19 @@ foreach ($stmt as $row) {
     $local = to_local($row['created_at']);
     if ($row['kind'] === 'payout') {
         $paidInMonth -= $amount;
-        $payouts[] = ['type' => 'payout', 'date' => $local->format('Y-m-d'), 'cents' => $amount, 'sort' => $local->format('c')];
+        $payouts[] = [
+            'type'       => 'payout',
+            'date'       => $local->format('Y-m-d'),
+            'week_start' => $row['paid_week'],
+            'cents'      => $amount,
+            'sort'       => $local->format('c'),
+        ];
         continue;
     }
     $key = week_start($local)->format('Y-m-d');
     $weeks[$key] ??= ['type' => 'week', 'week_start' => $key, 'cents' => 0, 'pending' => false, 'sort' => $key . 'T00:00:00'];
     $weeks[$key]['cents'] += $amount;
-    if ($lastPayout === null || $row['created_at'] > $lastPayout) {
+    if ($lastCutoff === null || $row['created_at'] >= $lastCutoff) {
         $weeks[$key]['pending'] = true;
     }
 }

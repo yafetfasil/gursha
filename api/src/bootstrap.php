@@ -14,7 +14,7 @@ require __DIR__ . '/merchant.php';
 require __DIR__ . '/cart.php';
 require __DIR__ . '/orders.php';
 require __DIR__ . '/earnings.php';
-require __DIR__ . '/admin.php';
+require __DIR__ . '/payouts.php';
 set_exception_handler(function (Throwable $e): void {
     error_log((string) $e);
     json_response(['error' => 'Something went wrong'], 500);
