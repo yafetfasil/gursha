@@ -1,0 +1,18 @@
+'use strict';
+
+// Admin section links, shared by every admin page. The current page is marked with aria-current.
+$(function () {
+  const SECTIONS = [
+    { label: 'Dashboard', href: 'admin.html' },
+    { label: 'Applications', href: 'admin-applications.html' }
+  ];
+  const page = window.location.pathname.split('/').pop() || 'admin.html';
+  const $nav = $('#admin-nav');
+  SECTIONS.forEach(function (section) {
+    const $link = $('<a class="admin-nav-link"></a>').attr('href', section.href).text(section.label);
+    if (section.href === page) {
+      $link.attr('aria-current', 'page');
+    }
+    $nav.append($link);
+  });
+});

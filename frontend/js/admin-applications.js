@@ -1,10 +1,10 @@
 'use strict';
 
-// Admin: applications queue (BR-8). This page is only a view: every action is checked again by
-// the API (require_user(['admin'])), so loading admin.html without being an admin shows nothing.
+// Admin: applications queue (BR-8), split into Restaurants and Riders tabs. Every action is
+// checked again by the API (require_user(['admin'])).
 $(function () {
-  const $list = $('#app-list');
-  const $count = $('#app-count');
+  const ROLES = ['merchant', 'rider'];
+  const NOUNS = { merchant: ['restaurant application', 'restaurant applications'], rider: ['rider application', 'rider applications'] };
   const $error = $('#admin-error');
   const dialog = document.getElementById('reject-dialog');
   const $reason = $('#reject-reason');
@@ -12,9 +12,19 @@ $(function () {
   const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   let rejecting = null;   // { id, $card } of the application being rejected
 
-  function updateCount() {
-    const n = $list.children().length;
-    $count.text(n === 0 ? 'No applications waiting. All caught up.' : n + (n === 1 ? ' application' : ' applications') + ' waiting, oldest first.');
+  function $panel(role) {
+    return $('#panel-' + role);
+  }
+
+  function updateCounts() {
+    ROLES.forEach(function (role) {
+      const n = $panel(role).find('.app-card').length;
+      const nouns = NOUNS[role];
+      $panel(role).find('.app-count').text(n === 0
+        ? 'No ' + nouns[1] + ' waiting. All caught up.'
+        : n + ' ' + (n === 1 ? nouns[0] : nouns[1]) + ' waiting, oldest first.');
+      $('#tab-' + role).text((role === 'merchant' ? 'Restaurants' : 'Riders') + (n > 0 ? ' (' + n + ')' : ''));
+    });
   }
 
   function showError(message) {
@@ -22,7 +32,7 @@ $(function () {
   }
 
   function render(applications) {
-    $list.empty();
+    $('.app-list').empty();
     applications.forEach(function (app) {
       const $card = Gursha.fromTemplate('app-template');
       $card.attr('data-id', app.id);
@@ -44,10 +54,34 @@ $(function () {
       $card.find('.app-email').text(app.email);
       $card.find('.app-phone').text(app.phone || '—');
       $card.find('.app-date').text(dateFormat.format(new Date(app.submitted_at.replace(' ', 'T'))));
-      $list.append($card);
+      $panel(app.role).find('.app-list').append($card);
     });
-    updateCount();
+    updateCounts();
   }
+
+  // Tabs (WAI-ARIA tabs pattern); the hash keeps the open tab on reload.
+  const $tabs = $('.seg-tab');
+  function selectTab(role, focus) {
+    ROLES.forEach(function (each) {
+      const selected = each === role;
+      $('#tab-' + each).attr({ 'aria-selected': String(selected), tabindex: selected ? '0' : '-1' });
+      $panel(each).prop('hidden', !selected);
+    });
+    if (focus) {
+      document.getElementById('tab-' + role).focus();
+    }
+    history.replaceState(null, '', role === 'rider' ? '#riders' : '#restaurants');
+  }
+
+  $tabs.on('click', function () {
+    selectTab(this.id.replace('tab-', ''), false);
+  });
+  $tabs.on('keydown', function (event) {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectTab(this.id === 'tab-merchant' ? 'rider' : 'merchant', true);
+    }
+  });
 
   function load() {
     $.getJSON('/api/admin/applications')
@@ -59,17 +93,17 @@ $(function () {
           window.location.href = 'login.html';
           return;
         }
-        $count.text('');
+        $('.app-count').text('');
         showError(Gursha.errorMessage(xhr));
       });
   }
 
   function removeCard($card) {
     $card.remove();
-    updateCount();
+    updateCounts();
   }
 
-  $list.on('click', '.js-approve', function () {
+  $('.app-list').on('click', '.js-approve', function () {
     const $card = $(this).closest('.app-card');
     const $buttons = $card.find('button').prop('disabled', true);
     $error.prop('hidden', true);
@@ -83,7 +117,7 @@ $(function () {
       });
   });
 
-  $list.on('click', '.js-reject', function () {
+  $('.app-list').on('click', '.js-reject', function () {
     const $card = $(this).closest('.app-card');
     rejecting = { id: $card.attr('data-id'), $card: $card };
     $('#reject-who').text($card.find('.app-title').text());
@@ -113,5 +147,8 @@ $(function () {
       });
   });
 
+  if (window.location.hash === '#riders') {
+    selectTab('rider', false);
+  }
   load();
 });

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Applications · Gursha admin</title>
+  <title>Dashboard · Gursha admin</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
-<body>
+<body class="theme-admin">
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="admin.html">
@@ -17,59 +17,65 @@
       </a>
       <div class="nav-actions"></div>
     </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
   </header>
 
   <main class="container area">
-    <h1 class="page-title">Applications</h1>
-    <p class="muted" id="app-count" aria-live="polite">Loading…</p>
+    <h1 class="page-title">Today</h1>
+    <p class="muted" id="dash-updated" aria-live="polite">Loading…</p>
     <p class="form-error" id="admin-error" role="alert" hidden></p>
-    <div class="app-list" id="app-list"></div>
 
-    <template id="app-template">
-      <article class="app-card">
-        <div class="app-head">
-          <div>
-            <p class="app-role"></p>
-            <h2 class="app-title"></h2>
-            <p class="app-sub muted"></p>
-          </div>
-          <div class="app-actions">
-            <button class="btn btn-secondary js-reject" type="button">Reject</button>
-            <button class="btn btn-primary js-approve" type="button">Approve</button>
-          </div>
-        </div>
-        <p class="app-description"></p>
-        <dl class="app-facts">
-          <div><dt>Owner</dt><dd class="app-owner"></dd></div>
-          <div><dt>Email</dt><dd class="app-email"></dd></div>
-          <div><dt>Phone</dt><dd class="app-phone"></dd></div>
-          <div><dt>Submitted</dt><dd class="app-date"></dd></div>
-          <div class="app-address-row"><dt>Address</dt><dd><span class="app-address"></span> <a class="app-map-link" href="#" target="_blank" rel="noopener noreferrer">View on map</a></dd></div>
-        </dl>
-      </article>
-    </template>
+    <div class="dash-cards">
+      <div class="stat-card">
+        <p class="stat-label">Orders today</p>
+        <p class="stat-value" id="d-orders"></p>
+        <p class="stat-note" id="d-orders-note"></p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Sales today</p>
+        <p class="stat-value" id="d-sales"></p>
+        <p class="stat-note">Paid by customers, declined and cancelled orders left out</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Commission today</p>
+        <p class="stat-value" id="d-commission"></p>
+        <p class="stat-note">From orders delivered today</p>
+      </div>
+      <a class="stat-card stat-link" href="admin-applications.html">
+        <span class="stat-label">Applications waiting</span>
+        <span class="stat-value" id="d-apps"></span>
+        <span class="stat-note" id="d-apps-note"></span>
+      </a>
+    </div>
+
+    <section class="panel dash-panel" aria-labelledby="late-title">
+      <div class="area-head">
+        <h2 id="late-title">Waiting over 10 minutes</h2>
+        <span class="status-badge" id="late-badge"></span>
+      </div>
+      <p class="muted" id="late-hint"></p>
+      <ul class="day-list" id="late-list"></ul>
+      <template id="late-template">
+        <li class="day-row">
+          <span class="day-name"></span>
+          <span class="day-count"></span>
+          <span class="day-amount"></span>
+        </li>
+      </template>
+    </section>
+
+    <section class="panel dash-panel" aria-labelledby="status-title">
+      <h2 id="status-title">Today’s orders by status</h2>
+      <ul class="day-list" id="status-list"></ul>
+    </section>
   </main>
-
-  <dialog id="reject-dialog" class="modal" aria-labelledby="reject-title">
-    <form id="reject-form" method="dialog">
-      <h2 id="reject-title">Reject application</h2>
-      <p class="muted" id="reject-who"></p>
-      <div class="field">
-        <label for="reject-reason">Reason</label>
-        <textarea class="text-field" id="reject-reason" name="reason" minlength="5" maxlength="255" required aria-describedby="reject-hint"></textarea>
-        <p class="field-hint" id="reject-hint">The applicant sees this when they log in. Be clear and polite.</p>
-      </div>
-      <p class="form-error" id="reject-error" role="alert" hidden></p>
-      <div class="modal-actions">
-        <button class="btn btn-secondary" id="reject-cancel" type="button">Cancel</button>
-        <button class="btn btn-primary" type="submit">Reject application</button>
-      </div>
-    </form>
-  </dialog>
 
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/api.js"></script>
   <script src="js/header.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/admin-dashboard.js"></script>
 </body>
 </html>

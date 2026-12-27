@@ -4,6 +4,13 @@
 $(function () {
   const AREAS = { merchant: 'Partner', rider: 'Rider' };
   const COUNT_WORDS = { merchant: ['order', 'orders'], rider: ['delivery', 'deliveries'] };
+  const ENTRY_LABELS = {
+    merchant_share: 'Delivered',
+    rider_fee: 'Delivered',
+    refund: 'Refund',
+    rejected: 'Declined',
+    cancelled: 'Cancelled by customer'
+  };
   const dayName = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric' });
   const dayMonth = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
   const monthName = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' });
@@ -90,13 +97,41 @@ $(function () {
         .append($('<span class="week-day-name"></span>').text(shortDay.format(parseDate(day.date))))
         .appendTo($bars);
 
-      const $row = Gursha.fromTemplate('day-template').toggleClass('is-empty', day.count === 0 && day.cents === 0);
-      $row.find('.day-name').text(dayName.format(parseDate(day.date)));
-      $row.find('.day-count').text(day.count > 0 ? countText(day.count) : '');
-      $row.find('.day-amount').text(Gursha.euros(day.cents));
-      $list.append($row);
+      $list.append(dayItem(day, $list.children().length));
     });
   }
+
+  // A day with ledger rows (or declined orders) opens to show each of them (BR-79).
+  function dayItem(day, index) {
+    const $item = $('<li class="day-item"></li>');
+    const hasEntries = day.entries.length > 0;
+    const $row = $(hasEntries ? '<button class="day-row day-toggle" type="button" aria-expanded="false"></button>' : '<div class="day-row"></div>')
+      .toggleClass('is-empty', day.count === 0 && day.cents === 0)
+      .append($('<span class="day-name"></span>').text(dayName.format(parseDate(day.date))))
+      .append($('<span class="day-count"></span>').text(day.count > 0 ? countText(day.count) : ''))
+      .append($('<span class="day-amount"></span>').text(Gursha.euros(day.cents)));
+    $item.append($row);
+    if (hasEntries) {
+      const id = 'day-entries-' + index;
+      $row.attr('aria-controls', id);
+      const $entries = $('<ul class="day-entries" hidden></ul>').attr('id', id);
+      day.entries.forEach(function (entry) {
+        $('<li class="day-entry"></li>')
+          .append($('<span></span>').text(entry.time + (entry.ref ? ' · ' + entry.ref : '')))
+          .append($('<span class="day-count"></span>').text(ENTRY_LABELS[entry.kind] || entry.kind))
+          .append($('<span class="day-amount"></span>').text(entry.cents === 0 ? '—' : Gursha.euros(entry.cents)))
+          .appendTo($entries);
+      });
+      $item.append($entries);
+    }
+    return $item;
+  }
+
+  $('#day-list').on('click', '.day-toggle', function () {
+    const open = $(this).attr('aria-expanded') !== 'true';
+    $(this).attr('aria-expanded', String(open));
+    $('#' + $(this).attr('aria-controls')).prop('hidden', !open);
+  });
 
   function renderStatement(data) {
     setRole(data.role);

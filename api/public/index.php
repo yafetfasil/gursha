@@ -25,6 +25,7 @@ $routes = [
     'GET /api/statement' => 'statement',
     'GET /api/application' => 'application',
     'GET /api/admin/applications' => 'admin_applications',
+    'GET /api/admin/dashboard' => 'admin_dashboard',
     'GET /api/merchant/restaurant' => 'merchant_restaurant',
     'POST /api/merchant/restaurant' => 'merchant_profile',
     'POST /api/merchant/restaurant/pause' => 'merchant_pause',

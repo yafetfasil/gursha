@@ -41,7 +41,7 @@ $(function () {
 
   function menuLinks(user) {
     if (user.role === 'admin') {
-      return [{ label: 'Applications', href: 'admin.html' }];
+      return [{ label: 'Dashboard', href: 'admin.html' }, { label: 'Applications', href: 'admin-applications.html' }];
     }
     if (user.role === 'merchant' || user.role === 'rider') {
       return user.status === 'active'
