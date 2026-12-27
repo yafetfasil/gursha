@@ -27,6 +27,10 @@ $(function () {
         $item.find('.history-status').text(LABELS[order.status] || order.status)
           .toggleClass('is-active', ACTIVE.indexOf(order.status) !== -1);
         $item.find('.history-total').text(Gursha.euros(order.total_cents));
+        if (order.can_report) {
+          $('<a class="history-report"></a>').attr('href', 'order.html?ref=' + encodeURIComponent(order.ref) + '#report')
+            .text('Report a problem').appendTo($item);
+        }
         $list.append($item);
       });
     })

@@ -63,7 +63,7 @@ $(function () {
       .append($('<p class="account-menu-email"></p>').text(user.email))
       .appendTo($menu);
 
-    menuLinks(user).forEach(function (link) {
+    menuLinks(user).concat([{ label: 'Change password', href: 'change-password.html' }]).forEach(function (link) {
       $('<a class="account-menu-item" role="menuitem"></a>').attr('href', link.href).text(link.label).appendTo($menu);
     });
     $('<button class="account-menu-item js-logout" type="button" role="menuitem">Log out</button>').appendTo($menu);
@@ -171,6 +171,11 @@ $(function () {
 
   Gursha.me().done(function (user) {
     const page = window.location.pathname.split('/').pop();
+    // BR-94: after a password reset, the new password comes first (the API refuses everything else).
+    if (user && user.must_change_password && page !== 'change-password.html') {
+      window.location.replace('change-password.html');
+      return;
+    }
     if (user && user.role !== 'customer' && CUSTOMER_PAGES.indexOf(page) !== -1) {
       window.location.replace(homeFor(user));
       return;

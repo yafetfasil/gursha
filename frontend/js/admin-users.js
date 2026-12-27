@@ -57,6 +57,9 @@ $(function () {
       $row.find('.user-info').text(infoText(user));
       $row.find('.user-status').append($('<span class="status-badge"></span>').addClass(STATUS_CLASS[user.status]).text(STATUS_TEXT[user.status]));
       const $action = $row.find('.user-action');
+      if (user.role !== 'admin' && user.status !== 'suspended') {
+        $action.append('<button class="link-btn js-reset" type="button">Reset password</button>');
+      }
       if (user.role !== 'admin' && user.status === 'active') {
         $action.append('<button class="link-btn js-suspend" type="button">Suspend</button>');
       } else if (user.status === 'suspended') {
@@ -147,6 +150,59 @@ $(function () {
       .fail(function (xhr) {
         $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
       });
+  });
+
+  // BR-92 to BR-94: confirm who is asking first, then show the temporary password once.
+  const resetDialog = document.getElementById('reset-dialog');
+  let resetting = null;
+  $rows.on('click', '.js-reset', function () {
+    resetting = users[$(this).closest('.user-row').attr('data-id')];
+    $('#reset-title').text('Reset the password of ' + resetting.name + '?');
+    $('#reset-phone').text(resetting.phone || 'no phone number on file');
+    $('#reset-step-confirm').prop('hidden', false);
+    $('#reset-step-done').prop('hidden', true);
+    $('#reset-error').prop('hidden', true);
+    $('#reset-checked').prop('checked', false);
+    resetDialog.showModal();
+  });
+  $('#reset-back, #reset-close').on('click', function () {
+    $('#reset-password').val('');
+    resetDialog.close();
+  });
+  $('#reset-go').on('click', function () {
+    if (!$('#reset-checked').prop('checked')) {
+      $('#reset-error').text('Confirm that you checked who is asking first.').prop('hidden', false);
+      return;
+    }
+    const $button = $(this).prop('disabled', true);
+    Gursha.post('/api/admin/users/' + resetting.id + '/reset-password', {})
+      .done(function (data) {
+        $('#reset-password').val(data.temporary_password);
+        $('#reset-step-confirm').prop('hidden', true);
+        $('#reset-step-done').prop('hidden', false);
+        $('#reset-password').trigger('focus').trigger('select');
+      })
+      .fail(function (xhr) {
+        $('#reset-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      })
+      .always(function () {
+        $button.prop('disabled', false);
+      });
+  });
+  $('#reset-copy').on('click', function () {
+    const value = $('#reset-password').val();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(value).then(function () {
+        $('#reset-copy').text('Copied');
+      });
+    } else {
+      $('#reset-password').trigger('select');
+    }
+  });
+  // The password leaves the page when the dialog closes, however it is closed.
+  resetDialog.addEventListener('close', function () {
+    $('#reset-password').val('');
+    $('#reset-copy').text('Copy');
   });
 
   load();

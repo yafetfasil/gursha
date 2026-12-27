@@ -33,7 +33,9 @@ if ((int) $recent['by_email'] >= MAX_FAILS_PER_EMAIL || (int) $recent['by_ip'] >
 }
 
 $stmt = db()->prepare(
-    'SELECT id, name, role, status, password_hash, must_change_password FROM users WHERE email = ?'
+    'SELECT id, name, role, status, password_hash, must_change_password, session_epoch,
+            temp_password_expires_at IS NOT NULL AND temp_password_expires_at < NOW() AS temp_expired
+     FROM users WHERE email = ?'
 );
 $stmt->execute([$email]);
 $user = $stmt->fetch();
@@ -50,11 +52,13 @@ if ($user['status'] === 'suspended') {
     json_response(['error' => 'This account is not active. Please contact support.'], 403);
 }
 
-start_session();
-session_regenerate_id(true);
-unset($_SESSION['csrf']);
-$_SESSION['user_id'] = (int) $user['id'];
-$_SESSION['last_seen'] = time();
+// BR-93: a temporary password from a reset works for 24 hours only.
+if ((bool) $user['must_change_password'] && (bool) $user['temp_expired']) {
+    log_activity((int) $user['id'], $user['role'], 'login_temp_password_expired', 'user', (int) $user['id']);
+    json_response(['error' => 'This temporary password has expired. Contact support for a new one.'], 403);
+}
+
+begin_user_session((int) $user['id'], (int) $user['session_epoch']);
 
 // A guest's freshly chosen address wins; otherwise the saved one is loaded (BR-62).
 if ($user['role'] === 'customer') {
@@ -73,5 +77,5 @@ json_response([
     'ok' => true,
     'user' => ['name' => $user['name'], 'role' => $user['role'], 'status' => $user['status']],
     'must_change_password' => (bool) $user['must_change_password'],
-    'redirect' => home_page_for($user['role'], $user['status']),
+    'redirect' => (bool) $user['must_change_password'] ? 'change-password.html' : home_page_for($user['role'], $user['status']),
 ]);

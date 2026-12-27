@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
   status_reason VARCHAR(255) NULL,
   must_change_password BOOLEAN NOT NULL DEFAULT FALSE,
   temp_password_expires_at DATETIME NULL,
+  session_epoch INT UNSIGNED NOT NULL DEFAULT 0,
   reviewed_by INT UNSIGNED NULL,
   reviewed_at DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

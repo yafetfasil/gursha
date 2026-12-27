@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-admin">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <h1 class="page-title">Settings</h1>
+    <p class="form-error" id="admin-error" role="alert" hidden></p>
+    <p class="form-ok" id="admin-ok" role="status" hidden></p>
+
+    <form class="panel" id="settings-form" action="#" method="post" novalidate>
+      <h2>Delivery fee</h2>
+      <p class="muted">Fee = base fee + price per km × road distance, rounded to 10 cents. Road distance = straight-line distance × road factor.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="s-base">Base fee (€)</label>
+          <input class="text-field" id="s-base" name="base_fee" inputmode="decimal" required>
+          <p class="field-hint">0 to 10</p>
+        </div>
+        <div class="field">
+          <label for="s-km">Price per km (€)</label>
+          <input class="text-field" id="s-km" name="per_km" inputmode="decimal" required>
+          <p class="field-hint">0 to 5</p>
+        </div>
+        <div class="field">
+          <label for="s-road">Road factor</label>
+          <input class="text-field" id="s-road" name="road_factor" inputmode="decimal" required>
+          <p class="field-hint">1 to 2. Streets are rarely straight; 1.3 means 30% longer.</p>
+        </div>
+        <div class="field">
+          <label for="s-max">Maximum delivery distance (km)</label>
+          <input class="text-field" id="s-max" name="max_distance_km" inputmode="decimal" required>
+          <p class="field-hint">1 to 30, by road</p>
+        </div>
+      </div>
+      <p class="settings-example" id="s-example" aria-live="polite"></p>
+
+      <h2 class="settings-gap">Commission</h2>
+      <p class="muted">The platform's share of each order's food total. The rest goes to the restaurant; the delivery fee goes to the rider.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="s-commission">Commission (%)</label>
+          <input class="text-field" id="s-commission" name="commission_percent" inputmode="decimal" required>
+          <p class="field-hint">0 to 50</p>
+        </div>
+      </div>
+
+      <p class="muted settings-note">New values apply to new orders only. Orders already placed keep the fee and commission they were placed with. Every change is recorded in the activity log.</p>
+      <button class="btn btn-primary" type="submit">Save settings</button>
+    </form>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/admin-settings.js"></script>
+</body>
+</html>

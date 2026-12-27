@@ -9,7 +9,9 @@ $(function () {
     { label: 'Money', href: 'admin-money.html' },
     { label: 'Applications', href: 'admin-applications.html' },
     { label: 'Restaurants', href: 'admin-restaurants.html', also: ['admin-restaurant.html'] },
-    { label: 'Users', href: 'admin-users.html' }
+    { label: 'Users', href: 'admin-users.html' },
+    { label: 'Activity', href: 'admin-activity.html' },
+    { label: 'Settings', href: 'admin-settings.html' }
   ];
   const page = window.location.pathname.split('/').pop() || 'admin.html';
   const $nav = $('#admin-nav');

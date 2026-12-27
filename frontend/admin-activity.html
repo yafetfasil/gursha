@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-admin">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <h1 class="page-title">Activity log</h1>
+    <p class="muted">Every logged action, newest first. Entries can't be changed or deleted, not even by an admin.</p>
+    <form class="order-filters activity-filters" id="activity-filters" action="#" method="get">
+      <div class="field">
+        <label for="f-q">Person (name or email)</label>
+        <input class="text-field" id="f-q" type="search" maxlength="100" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="f-role">Role</label>
+        <select class="text-field" id="f-role">
+          <option value="">Everyone</option>
+          <option value="customer">Customers</option>
+          <option value="merchant">Restaurants</option>
+          <option value="rider">Riders</option>
+          <option value="admin">Admins</option>
+          <option value="system">System</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-action">Action</label>
+        <select class="text-field" id="f-action">
+          <option value="">All actions</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-from">From</label>
+        <input class="text-field" id="f-from" type="date">
+      </div>
+      <div class="field">
+        <label for="f-to">To</label>
+        <input class="text-field" id="f-to" type="date">
+      </div>
+    </form>
+    <p class="form-error" id="admin-error" role="alert" hidden></p>
+    <ul class="activity-list" id="activity-list"></ul>
+    <p class="muted" id="activity-empty" hidden>Nothing matches these filters.</p>
+    <button class="btn btn-secondary" id="activity-more" type="button" hidden>Show older</button>
+
+    <template id="activity-template">
+      <li class="activity-row">
+        <span class="activity-time"></span>
+        <span class="activity-main">
+          <span class="activity-action"></span>
+          <span class="activity-actor"></span>
+          <span class="activity-details"></span>
+        </span>
+        <span class="activity-target"></span>
+      </li>
+    </template>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/admin-activity.js"></script>
+</body>
+</html>
