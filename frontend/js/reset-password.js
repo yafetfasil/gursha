@@ -17,6 +17,7 @@ $(function () {
     $error.text(message).prop('hidden', false);
     $form.prop('hidden', true);
     $('#reset-sub').prop('hidden', true);
+    $('#new-link').prop('hidden', false);
   }
 
   if (!token) {
@@ -41,7 +42,7 @@ $(function () {
       .done(function () {
         $('h1').text('Password changed');
         $form.prop('hidden', true);
-        $('#reset-sub, #new-link').prop('hidden', true);
+        $('#reset-sub').prop('hidden', true);
         $('.form-success').prop('hidden', false);
       })
       .fail(function (xhr) {
