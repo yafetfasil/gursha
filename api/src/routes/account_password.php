@@ -33,5 +33,6 @@ db()->prepare(
 )->execute([password_hash($new, PASSWORD_ARGON2ID), $epoch, $user['id']]);
 begin_user_session($user['id'], $epoch);
 log_activity($user['id'], $user['role'], 'password_changed', 'user', $user['id']);
+notify_password_changed($user['email'], $user['name']);
 
 json_response(['ok' => true, 'redirect' => home_page_for($user['role'], $user['status'])]);

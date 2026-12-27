@@ -1,6 +1,9 @@
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gursha.users TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.login_attempts TO 'gursha_app'@'%';
+-- Reset links are only ever marked used; old rows are deleted after a day.
+GRANT SELECT, INSERT, UPDATE (used_at), DELETE ON gursha.password_resets TO 'gursha_app'@'%';
+GRANT SELECT, INSERT, DELETE ON gursha.password_reset_requests TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.activity_log TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE (status, name, description, cuisine, phone, image_path, min_order_cents, prep_minutes, is_paused)
   ON gursha.restaurants TO 'gursha_app'@'%';

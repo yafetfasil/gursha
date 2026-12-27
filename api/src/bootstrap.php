@@ -17,6 +17,7 @@ require __DIR__ . '/earnings.php';
 require __DIR__ . '/admin.php';
 require __DIR__ . '/payouts.php';
 require __DIR__ . '/uploads.php';
+require __DIR__ . '/mailer.php';
 set_exception_handler(function (Throwable $e): void {
     error_log((string) $e);
     json_response(['error' => 'Something went wrong'], 500);

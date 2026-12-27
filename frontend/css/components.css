@@ -320,6 +320,14 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
   background: var(--color-danger-surface); color: var(--color-danger);
   font-size: var(--text-sm);
 }
+.form-success {
+  margin: var(--space-6) 0 0; padding: var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+}
+.form-success p { margin: 0; }
+.form-success p + p { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+.form-success a:not(.btn) { color: var(--color-text); font-weight: var(--weight-semibold); }
 .auth .btn-block { margin-top: var(--space-8); }
 .auth-switch {
   margin: var(--space-6) 0 0; padding-top: var(--space-6);

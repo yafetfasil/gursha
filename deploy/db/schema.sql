@@ -260,3 +260,27 @@ CREATE TABLE IF NOT EXISTS problem_photos (
   KEY idx_problem_photos_report (report_id),
   CONSTRAINT fk_problem_photos_report FOREIGN KEY (report_id) REFERENCES problem_reports (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- One-time password reset links. Only the SHA-256 of the token is stored, so a copy of the
+-- database can't be used to reset anyone's password. used_at is set when the link is used or replaced.
+CREATE TABLE IF NOT EXISTS password_resets (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_password_resets_token (token_hash),
+  KEY idx_password_resets_user (user_id, used_at),
+  CONSTRAINT fk_password_resets_user FOREIGN KEY (user_id) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Reset requests, for rate limiting only (kept one day). The email is stored as a hash.
+CREATE TABLE IF NOT EXISTS password_reset_requests (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email_hash CHAR(64) NOT NULL,
+  ip VARCHAR(45) NOT NULL,
+  requested_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_reset_requests_email (email_hash, requested_at),
+  KEY idx_reset_requests_ip (ip, requested_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
