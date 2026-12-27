@@ -70,23 +70,18 @@
             <label for="cuisine">Cuisine</label>
             <select class="text-field" id="cuisine" name="cuisine" required>
               <option value="">Choose a cuisine</option>
-              <option>Ethiopian</option>
-              <option>Sicilian</option>
-              <option>Pizza</option>
-              <option>Japanese</option>
-              <option>Desserts</option>
-              <option>Burgers</option>
-              <option>Chinese</option>
-              <option>Indian</option>
-              <option>Mexican</option>
-              <option>Vegetarian</option>
-              <option>Other</option>
             </select>
           </div>
           <div class="field">
             <label for="description">Short description</label>
             <textarea class="text-field" id="description" name="description" minlength="10" maxlength="500" required aria-describedby="description-hint"></textarea>
             <p class="field-hint" id="description-hint">What you cook and what you're known for. Customers see this on your page.</p>
+          </div>
+          <div class="field">
+            <label for="photo">Cover photo (optional)</label>
+            <input class="file-field" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+            <p class="field-hint" id="photo-hint">A wide photo of your food, JPEG, PNG or WebP up to 5 MB. You can change it later. Location data is removed.</p>
+            <div class="photo-row" id="photo-preview"></div>
           </div>
         </section>
 

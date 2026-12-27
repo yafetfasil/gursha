@@ -978,3 +978,4 @@ a.user-row:hover { background: var(--color-surface); color: var(--color-text); }
 .panel .file-field::file-selector-button { background: var(--color-bg); }
 /* Long dialogs (the report form with photos) scroll inside instead of running off small screens. */
 .modal { max-height: calc(100dvh - 2 * var(--space-4)); overflow-y: auto; }
+.app-cover { display: block; width: 100%; max-width: 360px; aspect-ratio: 16 / 9; object-fit: cover; margin-top: var(--space-4); border-radius: var(--radius-card); }

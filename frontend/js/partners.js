@@ -21,6 +21,27 @@ $(function () {
   let marker = null;
   let found = null;   // the looked-up point the pin must stay near
 
+  // The cuisine list comes from the server, the same allow-list the server checks against.
+  $.getJSON('/api/cuisines').done(function (data) {
+    const $select = $('#cuisine');
+    data.cuisines.forEach(function (name) {
+      $('<option></option>').val(name).text(name).appendTo($select);
+    });
+  });
+
+  $('#photo').on('change', function () {
+    const $preview = $('#photo-preview').empty();
+    const problem = Gursha.photoProblem(this.files, 1);
+    if (problem) {
+      showError(problem);
+      return;
+    }
+    $error.prop('hidden', true);
+    if (this.files.length === 1) {
+      Gursha.previewPhoto(this.files[0], $preview, 'Your cover photo');
+    }
+  });
+
   function showError(message) {
     $error.text(message).prop('hidden', false);
     $error[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -71,11 +92,19 @@ $(function () {
       return;
     }
 
-    const data = $form.serializeArray();
-    data.push({ name: 'lat', value: pin.lat }, { name: 'lng', value: pin.lng });
+    const photoProblem = Gursha.photoProblem($('#photo')[0].files, 1);
+    if (photoProblem) {
+      showError(photoProblem);
+      return;
+    }
+
+    // FormData takes every named field of the form, the photo included.
+    const data = new FormData($form[0]);
+    data.append('lat', pin.lat);
+    data.append('lng', pin.lng);
     $submit.prop('disabled', true).text('Sending…');
 
-    Gursha.post('/api/applications/merchant', $.param(data))
+    Gursha.upload('/api/applications/merchant', data)
       .then(function () {
         return Gursha.post('/api/login', {
           email: $('#email').val(),

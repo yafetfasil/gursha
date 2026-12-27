@@ -4,8 +4,15 @@ declare(strict_types=1);
 const PLATFORM_TIMEZONE = 'Europe/Rome';
 const RIDER_METRES_PER_MINUTE = 250;
 const PICKUP_BUFFER_MINUTES = 5;
-// The cuisines a restaurant can choose (an allow-list, so the home page chips stay clean).
-const CUISINES = ['Ethiopian', 'Sicilian', 'Pizza', 'Japanese', 'Desserts', 'Burgers', 'Chinese', 'Indian', 'Mexican', 'Vegetarian', 'Other'];
+// The cuisines a restaurant can choose: an allow-list, the one source for every form (GET /api/cuisines).
+// The home page only shows chips for cuisines that restaurants near the customer actually have.
+const CUISINES = [
+    'African', 'American', 'Bakery', 'Breakfast & brunch', 'Burgers', 'Chicken', 'Chinese', 'Coffee & tea',
+    'Desserts', 'Ethiopian', 'Gelato', 'Greek', 'Healthy', 'Indian', 'Italian', 'Japanese',
+    'Kebab', 'Korean', 'Lebanese', 'Mexican', 'Middle Eastern', 'Pasta', 'Pizza', 'Poke', 'Salads',
+    'Sandwiches', 'Seafood', 'Sicilian', 'Street food', 'Sushi', 'Thai', 'Turkish', 'Vegan', 'Vegetarian',
+    'Vietnamese', 'Other',
+];
 
 function platform_now(): DateTimeImmutable
 {

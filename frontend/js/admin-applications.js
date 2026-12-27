@@ -41,6 +41,9 @@ $(function () {
         $card.find('.app-title').text(app.restaurant);
         $card.find('.app-sub').text(app.cuisine);
         $card.find('.app-description').text(app.description);
+        if (app.image) {
+          $card.find('.app-cover').attr({ src: app.image, alt: 'Cover photo of ' + app.restaurant }).prop('hidden', false);
+        }
         $card.find('.app-address').text(app.address);
         $card.find('.app-map-link').attr('href',
           'https://www.openstreetmap.org/?mlat=' + app.lat + '&mlon=' + app.lng + '#map=18/' + app.lat + '/' + app.lng);

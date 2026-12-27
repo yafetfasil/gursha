@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 // POST /api/applications/merchant: a restaurant applies to join Gursha (BR-5, BR-61).
-// Creates the owner's account and the restaurant together, both Pending, in one transaction.
+// Creates the owner's account and the restaurant together, both Pending, in one transaction,
+// with an optional cover photo (multipart "photo", checked and re-encoded like every upload).
 // Pending restaurants are invisible to customers: the catalog only shows status 'live'.
 
 const MAX_APPLICATIONS_PER_IP_PER_HOUR = 5;
@@ -72,7 +73,21 @@ if (haversine_m($place['lat'], $place['lng'], $lat, $lng) > MAX_PIN_FROM_ADDRESS
     json_response(['error' => 'The pin is more than 300 m from the address. Move it onto your entrance, or fix the address.'], 422);
 }
 
-// 4. Account + restaurant + log entry: all or nothing.
+// 4. The cover photo, last of the checks: only an otherwise valid application stores a file.
+$photos = uploaded_files('photo');
+if (count($photos) > 1) {
+    json_response(['error' => 'Choose one cover photo.'], 422);
+}
+$cover = null;
+if ($photos !== []) {
+    try {
+        $cover = store_photo($photos[0], 'covers', 1600);
+    } catch (UploadError $e) {
+        json_response(['error' => $e->getMessage()], 422);
+    }
+}
+
+// 5. Account + restaurant + log entry: all or nothing.
 $hash = password_hash($password, PASSWORD_ARGON2ID);
 
 $pdo = db();
@@ -86,16 +101,22 @@ try {
     $userId = (int) $pdo->lastInsertId();
 
     $stmt = $pdo->prepare(
-        "INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, phone, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')"
+        "INSERT INTO restaurants (owner_id, name, description, cuisine, image_path, address, lat, lng, phone, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')"
     );
-    $stmt->execute([$userId, $restaurantName, $description, $cuisine, $address, round($lat, 6), round($lng, 6), $phone]);
+    $stmt->execute([
+        $userId, $restaurantName, $description, $cuisine, $cover === null ? null : '/api/covers/' . $cover,
+        $address, round($lat, 6), round($lng, 6), $phone,
+    ]);
     $restaurantId = (int) $pdo->lastInsertId();
 
     log_activity($userId, 'merchant', 'application_submitted', 'restaurant', $restaurantId, ['restaurant' => $restaurantName]);
     $pdo->commit();
 } catch (PDOException $e) {
     $pdo->rollBack();
+    if ($cover !== null) {
+        delete_photo('covers', $cover);
+    }
     if ((int) $e->errorInfo[1] === 1062) {
         json_response(['error' => "This email can't be used. Try another, or log in."], 409);
     }

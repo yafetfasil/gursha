@@ -11,6 +11,7 @@ $routes = [
     'GET /api/csrf'        => 'csrf',
     'GET /api/me'          => 'me',
     'GET /api/restaurants' => 'restaurants',
+    'GET /api/cuisines'    => 'cuisines',
     'POST /api/register'   => 'register',
     'POST /api/login'      => 'login',
     'POST /api/logout'     => 'logout',
