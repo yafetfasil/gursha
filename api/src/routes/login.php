@@ -21,6 +21,9 @@ $email    = mb_strtolower(input('email'));
 $password = input('password', false);
 $ip       = client_ip();
 
+// Security records are kept 30 days (privacy page).
+db()->exec('DELETE FROM login_attempts WHERE attempted_at < NOW() - INTERVAL 30 DAY');
+
 $stmt = db()->prepare(
     'SELECT COALESCE(SUM(email = ?), 0) AS by_email, COALESCE(SUM(ip = ?), 0) AS by_ip
      FROM login_attempts

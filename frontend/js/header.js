@@ -63,7 +63,7 @@ $(function () {
       .append($('<p class="account-menu-email"></p>').text(user.email))
       .appendTo($menu);
 
-    menuLinks(user).concat([{ label: 'Change password', href: 'change-password.html' }]).forEach(function (link) {
+    menuLinks(user).concat([{ label: 'Account', href: 'account.html' }]).forEach(function (link) {
       $('<a class="account-menu-item" role="menuitem"></a>').attr('href', link.href).text(link.label).appendTo($menu);
     });
     $('<button class="account-menu-item js-logout" type="button" role="menuitem">Log out</button>').appendTo($menu);

@@ -1,6 +1,7 @@
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gursha.users TO 'gursha_app'@'%';
-GRANT SELECT, INSERT ON gursha.login_attempts TO 'gursha_app'@'%';
+-- Login attempts older than 30 days are deleted (privacy page).
+GRANT SELECT, INSERT, DELETE ON gursha.login_attempts TO 'gursha_app'@'%';
 -- Reset links are only ever marked used; old rows are deleted after a day.
 GRANT SELECT, INSERT, UPDATE (used_at), DELETE ON gursha.password_resets TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, DELETE ON gursha.password_reset_requests TO 'gursha_app'@'%';
@@ -26,5 +27,5 @@ GRANT SELECT, INSERT ON gursha.payout_runs TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE (status, refund_cents, paid_by, decision_note, resolved_by, resolved_at)
   ON gursha.problem_reports TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.problem_photos TO 'gursha_app'@'%';
-GRANT SELECT, INSERT, UPDATE ON gursha.customer_addresses TO 'gursha_app'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON gursha.customer_addresses TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE (is_online, lat, lng) ON gursha.rider_profiles TO 'gursha_app'@'%';

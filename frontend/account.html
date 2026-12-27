@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow">
+      <h1 class="page-title">Account</h1>
+      <p class="auth-sub" id="member-since"></p>
+      <p class="form-error" id="load-error" role="alert" hidden></p>
+
+      <section class="form-section" aria-labelledby="details-title">
+        <h2 id="details-title">Your details</h2>
+        <p class="form-error" id="details-error" role="alert" hidden></p>
+        <p class="form-success" id="details-done" role="status" hidden></p>
+        <form id="details-form" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input class="text-field" id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="text-field" id="email" type="email" readonly aria-describedby="email-hint">
+            <p class="field-hint" id="email-hint">Your email is how you log in. To change it, <a href="help.html#contact">contact support</a>.</p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span class="muted" id="phone-optional">(optional)</span></label>
+            <input class="text-field" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-hint">
+            <p class="field-hint" id="phone-hint">Only support sees it. Restaurants and riders never do.</p>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <section class="form-section" aria-labelledby="password-title">
+        <h2 id="password-title">Password</h2>
+        <p>Changing it logs out every other device.</p>
+        <a class="btn btn-secondary account-action" href="change-password.html">Change password</a>
+      </section>
+
+      <section class="form-section" id="address-section" aria-labelledby="address-title" hidden>
+        <h2 id="address-title">Saved address</h2>
+        <p id="saved-address"></p>
+        <p class="form-success" id="address-done" role="status" hidden>Saved address removed.</p>
+        <button class="btn btn-secondary account-action" id="remove-address" type="button">Remove saved address</button>
+        <p class="field-hint account-note">Past orders keep the address they were delivered to.</p>
+      </section>
+
+      <section class="form-section" aria-labelledby="data-title">
+        <h2 id="data-title">Your data</h2>
+        <p>What Gursha keeps about you, who sees it and your rights are on the <a href="privacy.html">privacy page</a>. For a copy of your data or to close your account, <a href="help.html#contact">contact support</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

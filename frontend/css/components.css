@@ -329,6 +329,8 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 .form-success p + p { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
 .form-success a:not(.btn) { color: var(--color-text); font-weight: var(--weight-semibold); }
 .auth .btn-block { margin-top: var(--space-8); }
+.auth-privacy { margin-top: var(--space-3); text-align: center; }
+.auth-privacy a, .field-hint a { color: var(--color-text); text-decoration: underline; }
 .auth-switch {
   margin: var(--space-6) 0 0; padding-top: var(--space-6);
   border-top: 1px solid var(--color-hairline);
@@ -1011,3 +1013,32 @@ a.user-row:hover { background: var(--color-surface); color: var(--color-text); }
   .activity-row { grid-template-columns: 1fr; gap: var(--space-1); }
   .activity-target { text-align: left; }
 }
+
+/* Account page */
+.text-field[readonly] { background: var(--color-surface); color: var(--color-text-muted); }
+#details-form .btn { margin-top: var(--space-6); }
+.account-action { margin-top: var(--space-4); }
+.account-note { margin-top: var(--space-3); }
+.form-section a:not(.btn) { color: var(--color-text); text-decoration: underline; }
+
+/* Help and privacy */
+.doc h2 { margin: var(--space-12) 0 var(--space-2); font-size: var(--text-xl); font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
+.doc p, .doc li { line-height: var(--leading-body); }
+.doc ul { margin: var(--space-3) 0 0; padding-left: 1.25em; }
+.doc li + li { margin-top: var(--space-3); }
+.doc a { color: var(--color-text); text-decoration: underline; }
+.doc code { font-size: 0.9em; }
+.doc-meta { margin-top: var(--space-8); font-size: var(--text-sm); color: var(--color-text-muted); }
+.faq { border-bottom: 1px solid var(--color-hairline); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: var(--touch-min); padding-block: var(--space-3);
+  font-weight: var(--weight-semibold); cursor: pointer; list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: var(--text-lg); font-weight: var(--weight-regular); color: var(--color-text-muted); }
+.faq[open] summary::after { content: "\2212"; }
+.faq p { margin: 0 0 var(--space-4); color: var(--color-text-muted); }
+.form-section > .form-error, .form-section > .form-success { margin-top: var(--space-4); font-size: var(--text-sm); }
+.form-section > .form-error { color: var(--color-danger); }
+.form-section > .form-success { color: var(--color-text); }

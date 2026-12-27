@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Gursha</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic" lang="am">ጉርሻ</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="narrow doc">
+      <h1 class="page-title">Privacy</h1>
+      <p class="auth-sub">What Gursha keeps about you, why, who sees it and for how long. Last updated 27 December 2026.</p>
+
+      <h2>Who we are</h2>
+      <p>Gursha is a student project by Yafet Fasil for the Web Programming course at the University of Messina. It is a working demo: orders and payments are simulated. For anything on this page, <a href="help.html#contact">contact support</a>.</p>
+
+      <h2>What we keep and why</h2>
+      <ul>
+        <li><strong>Your account:</strong> name, email and password, to log you in. The password is stored only as an Argon2id hash, so nobody, not even support, can read it. A phone number is optional for customers; restaurants and riders give one so support can reach them.</li>
+        <li><strong>Your delivery address:</strong> the address you enter, its position on the map and your notes for the rider, so we can work out the fee and deliver. It is saved to your account so you don't retype it, and you can remove it on your <a href="account.html">Account</a> page.</li>
+        <li><strong>Your orders:</strong> what you ordered, the delivery address, prices, each step of the order and the money records behind it.</li>
+        <li><strong>Problem reports:</strong> what you write and up to 3 photos. Photos are saved again without their hidden details (camera, time and GPS location), and only you and support can see them.</li>
+        <li><strong>Restaurants:</strong> the restaurant's details and cover photo, which everyone can see. <strong>Riders:</strong> the vehicle, and the position you set while online, used to show orders near you.</li>
+        <li><strong>Security records:</strong> failed and successful logins (email and IP address), kept 30 days, to stop password guessing. Password-reset requests (the email only as a hash, and the IP address), kept one day; reset links expire after 30 minutes. A log of account actions (such as logins, password changes and support decisions) with the IP address, so misuse can be traced.</li>
+      </ul>
+      <p>We never ask for card details, and we don't sell or share your data for advertising.</p>
+
+      <h2>Who sees what</h2>
+      <ul>
+        <li><strong>The restaurant</strong> sees your first name and what you ordered. Never your address or phone.</li>
+        <li><strong>The rider</strong> sees your first name, address and notes, only for a delivery they have taken. Riders looking for orders see only the area. No rider ever sees your phone number.</li>
+        <li><strong>Support</strong> (the platform's admins) sees what it needs to run Gursha and help you: accounts, orders, reports and the logs above.</li>
+      </ul>
+
+      <h2>Services we use</h2>
+      <ul>
+        <li><strong>Microsoft Azure</strong> runs our servers, in Austria (inside the EU).</li>
+        <li><strong>OpenStreetMap Nominatim</strong> turns the address you type into a map position. Only the address text is sent, and results are kept so the same address isn't looked up twice.</li>
+        <li><strong>OpenStreetMap map tiles</strong> draw the maps. Your browser loads the map pictures straight from OpenStreetMap, which therefore sees your IP address.</li>
+        <li><strong>Gmail</strong> sends password-reset and password-changed emails, so your email address and those messages pass through Google.</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>One cookie, <code>gursha_session</code>, keeps you logged in, holds your basket and the address you're browsing with, and protects forms against forgery. It is needed for the site to work, ends when you close the browser and expires after 2 hours without activity. There are no analytics, advertising or tracking cookies, so there is nothing to accept or refuse.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Account details stay while your account exists. Orders and their money records are kept for accounting. Security records are kept for the times listed above.</p>
+
+      <h2>How it is protected</h2>
+      <p>Every connection is encrypted (HTTPS). The database sits on a private network that the internet can't reach, and the app's database account may only do what each feature needs. Every support action is logged.</p>
+
+      <h2>Your rights</h2>
+      <p>Under the GDPR you can ask to see your data, correct it, delete it, limit or object to how it is used, and receive it in a portable format. You can correct your name and phone yourself on your <a href="account.html">Account</a> page; for everything else, <a href="help.html#contact">contact support</a>. You can also complain to Italy's data protection authority, the <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="muted">© 2027 Gursha</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="partners.html">Add your restaurant</a>
+        <a href="riders.html">Deliver with us</a>
+        <a href="help.html">Help</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+</body>
+</html>
