@@ -39,6 +39,7 @@ $(function () {
     const $late = $('#late-list').empty();
     late.forEach(function (order) {
       const $row = Gursha.fromTemplate('late-template');
+      $row.find('.late-link').attr('href', 'admin-order.html?ref=' + encodeURIComponent(order.ref));
       $row.find('.day-name').text(order.ref + ' · ' + order.restaurant);
       $row.find('.day-count').text('waiting');
       $row.find('.day-amount').text(order.minutes + ' min');

@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 // POST /api/rider/orders/{ref}/claim|release|picked-up|delivered
 // BR-53: claiming is one atomic update. BR-54: one active delivery per rider. BR-55: release before pickup.
-// BR-42: picked up only once Ready, then delivered. BR-75/78: on delivery the held payment is split in
-// the same transaction: merchant gets food total minus commission, rider gets the fee, platform keeps
-// the commission.
+// BR-42: picked up only once Ready, then delivered; delivery splits the payment (settle_delivery).
 
 $user = require_user(['rider']);
 [$ref, $action] = $params;
@@ -76,7 +74,7 @@ $steps = [
 $step = $steps[$action];
 
 $stmt = db()->prepare(
-    'SELECT o.id, o.subtotal_cents, o.commission_cents, o.delivery_fee_cents, r.owner_id
+    'SELECT o.id, o.rider_id, o.subtotal_cents, o.commission_cents, o.delivery_fee_cents, r.owner_id
      FROM orders o JOIN restaurants r ON r.id = o.restaurant_id
      WHERE o.ref_code = ? AND o.rider_id = ?'
 );
@@ -98,19 +96,7 @@ try {
     }
     record_status($pdo, $orderId, $step['to'], $riderId, 'rider');
 
-    $earning = null;
-    if ($action === 'delivered') {
-        $merchantShare = (int) $order['subtotal_cents'] - (int) $order['commission_cents'];
-        $earning = (int) $order['delivery_fee_cents'];
-        ledger_move($pdo, $orderId, 'merchant_share', [
-            ['platform', null, -$merchantShare],
-            ['merchant', (int) $order['owner_id'], $merchantShare],
-        ], $riderId);
-        ledger_move($pdo, $orderId, 'rider_fee', [
-            ['platform', null, -$earning],
-            ['rider', $riderId, $earning],
-        ], $riderId);
-    }
+    $earning = $action === 'delivered' ? settle_delivery($pdo, $order, $riderId) : null;
 
     log_activity($riderId, 'rider', $step['log'], 'order', $orderId);
     $pdo->commit();

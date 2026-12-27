@@ -49,6 +49,23 @@ function refund_order(PDO $pdo, int $orderId, int $customerId, int $totalCents, 
     ], $by);
 }
 
+// BR-75/78: on delivery the held payment is split in the caller's transaction: the merchant gets
+// the food total minus commission, the rider the delivery fee, the platform keeps the commission.
+function settle_delivery(PDO $pdo, array $order, ?int $by): int
+{
+    $merchantShare = (int) $order['subtotal_cents'] - (int) $order['commission_cents'];
+    $fee = (int) $order['delivery_fee_cents'];
+    ledger_move($pdo, (int) $order['id'], 'merchant_share', [
+        ['platform', null, -$merchantShare],
+        ['merchant', (int) $order['owner_id'], $merchantShare],
+    ], $by);
+    ledger_move($pdo, (int) $order['id'], 'rider_fee', [
+        ['platform', null, -$fee],
+        ['rider', (int) $order['rider_id'], $fee],
+    ], $by);
+    return $fee;
+}
+
 // The logged-in customer's own order by reference; anyone else's is simply not found.
 function customer_order(int $customerId, string $ref): array
 {

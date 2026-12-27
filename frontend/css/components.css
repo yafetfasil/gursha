@@ -888,3 +888,36 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 .dash-panel { margin-top: var(--space-6); }
 .dash-panel h2 { margin: 0; font-size: var(--text-lg); }
 .dash-panel .area-head + .muted { margin-top: var(--space-2); }
+
+/* Admin orders: filters, rows and the order page */
+.order-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); margin: var(--space-6) 0 var(--space-4); }
+.order-filters .field { margin: 0; }
+.order-rows { margin-top: var(--space-4); border-bottom: 1px solid var(--color-hairline); }
+.order-row {
+  display: grid; grid-template-columns: 72px 1fr 180px 90px 80px; gap: var(--space-4); align-items: center;
+  padding: var(--space-4) var(--space-2); border-top: 1px solid var(--color-hairline);
+  color: var(--color-text); font-size: var(--text-sm);
+}
+.order-row:hover { background: var(--color-surface); color: var(--color-text); }
+.order-row > span { min-width: 0; }
+.order-row-ref { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.order-row-main span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.order-row-customer, .order-row-age { color: var(--color-text-muted); }
+.order-row-total { text-align: right; font-variant-numeric: tabular-nums; }
+.order-row-age { text-align: right; }
+.order-row.is-late .order-row-status { color: var(--color-danger); font-weight: var(--weight-semibold); }
+.late-link { color: var(--color-text); }
+.late-link:hover { color: var(--color-text); text-decoration: underline; }
+.order-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 var(--space-6); }
+.panel .app-facts { margin-top: var(--space-4); }
+.totals-list { margin-top: var(--space-2); }
+.totals-list .day-row:nth-child(3) .day-amount { font-size: var(--text-base); }
+.panel .btn-secondary { background: var(--color-bg); }
+@media (max-width: 700px) {
+  .order-row { grid-template-columns: 64px 1fr auto; grid-template-areas: "ref main total" "ref status age"; row-gap: var(--space-1); }
+  .order-row-ref { grid-area: ref; align-self: start; }
+  .order-row-main { grid-area: main; }
+  .order-row-total { grid-area: total; }
+  .order-row-status { grid-area: status; color: var(--color-text-muted); }
+  .order-row-age { grid-area: age; }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-admin">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <a class="back-link" id="back-link" href="admin-orders.html">‹ Orders</a>
+    <div class="area-head">
+      <h1 class="page-title" id="o-title">Order</h1>
+      <span class="status-badge" id="o-status"></span>
+    </div>
+    <p class="muted" id="o-placed"></p>
+    <p class="form-error" id="admin-error" role="alert" hidden></p>
+    <p class="form-ok" id="admin-ok" role="status" hidden></p>
+
+    <section class="panel" id="o-actions" aria-labelledby="actions-title" hidden>
+      <h2 id="actions-title">Support actions</h2>
+      <p class="muted" id="o-actions-hint"></p>
+      <div class="delivery-actions">
+        <button class="btn btn-primary" id="o-advance" type="button" hidden></button>
+        <button class="btn btn-secondary" id="o-release" type="button" hidden>Release the rider</button>
+        <button class="btn btn-secondary" id="o-cancel" type="button" hidden>Cancel and refund</button>
+      </div>
+    </section>
+
+    <div class="order-detail-grid">
+      <section class="panel" aria-labelledby="people-title">
+        <h2 id="people-title">People</h2>
+        <dl class="app-facts">
+          <div><dt>Customer</dt><dd id="o-customer"></dd></div>
+          <div><dt>Customer email</dt><dd id="o-customer-email"></dd></div>
+          <div><dt>Customer phone</dt><dd id="o-customer-phone"></dd></div>
+          <div><dt>Restaurant</dt><dd id="o-restaurant"></dd></div>
+          <div><dt>Restaurant phone</dt><dd id="o-restaurant-phone"></dd></div>
+          <div><dt>Rider</dt><dd id="o-rider"></dd></div>
+          <div class="app-address-row"><dt>Deliver to</dt><dd id="o-address"></dd></div>
+          <div class="app-address-row"><dt>Note for the rider</dt><dd id="o-notes"></dd></div>
+        </dl>
+      </section>
+
+      <section class="panel" aria-labelledby="items-title">
+        <h2 id="items-title">Items and money</h2>
+        <ul class="day-list" id="o-lines"></ul>
+        <ul class="day-list totals-list">
+          <li class="day-row"><span class="day-name">Food</span><span class="day-count"></span><span class="day-amount" id="o-subtotal"></span></li>
+          <li class="day-row"><span class="day-name">Delivery fee (rider)</span><span class="day-count"></span><span class="day-amount" id="o-fee"></span></li>
+          <li class="day-row"><span class="day-name">Paid by the customer</span><span class="day-count" id="o-payment"></span><span class="day-amount" id="o-total"></span></li>
+          <li class="day-row is-empty"><span class="day-name">Commission (platform)</span><span class="day-count"></span><span class="day-amount" id="o-commission"></span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Timeline</h2>
+      <ul class="day-list" id="o-history"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">Ledger rows</h2>
+      <p class="muted">Every money movement for this order. Each movement sums to zero.</p>
+      <ul class="day-list" id="o-ledger"></ul>
+    </section>
+  </main>
+
+  <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" id="confirm-form">
+      <h2 id="confirm-title"></h2>
+      <p class="muted" id="confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" id="confirm-cancel">Back</button>
+        <button class="btn btn-primary" type="submit" id="confirm-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="cancel-dialog" aria-labelledby="cancel-title">
+    <form id="cancel-form" method="dialog">
+      <h2 id="cancel-title">Cancel this order</h2>
+      <p class="muted">The customer is refunded in full and sees your reason on their tracking page.</p>
+      <div class="field">
+        <label for="cancel-reason">Reason</label>
+        <textarea class="text-field" id="cancel-reason" minlength="5" maxlength="255" required></textarea>
+      </div>
+      <p class="form-error" id="cancel-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancel-back" type="button">Back</button>
+        <button class="btn btn-primary" type="submit">Cancel and refund</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/admin-order.js"></script>
+</body>
+</html>

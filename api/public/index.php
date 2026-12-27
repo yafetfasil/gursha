@@ -26,6 +26,7 @@ $routes = [
     'GET /api/application' => 'application',
     'GET /api/admin/applications' => 'admin_applications',
     'GET /api/admin/dashboard' => 'admin_dashboard',
+    'GET /api/admin/orders' => 'admin_orders',
     'GET /api/merchant/restaurant' => 'merchant_restaurant',
     'POST /api/merchant/restaurant' => 'merchant_profile',
     'POST /api/merchant/restaurant/pause' => 'merchant_pause',
@@ -54,6 +55,8 @@ $patternRoutes = [
     'POST #^/api/merchant/orders/([A-Z0-9]{5})/(accept|reject|ready)$#' => 'merchant_order_action',
     'GET #^/api/orders/([A-Z0-9]{5})$#' => 'order_view',
     'POST #^/api/orders/([A-Z0-9]{5})/cancel$#' => 'order_cancel',
+    'GET #^/api/admin/orders/([A-Z0-9]{5})$#' => 'admin_order_view',
+    'POST #^/api/admin/orders/([A-Z0-9]{5})/(advance|cancel|release)$#' => 'admin_order_action',
     'POST #^/api/rider/orders/([A-Z0-9]{5})/(claim|release|picked-up|delivered)$#' => 'rider_order_action',
 ];
 
