@@ -5,7 +5,9 @@ $(function () {
   const SECTIONS = [
     { label: 'Dashboard', href: 'admin.html' },
     { label: 'Orders', href: 'admin-orders.html', also: ['admin-order.html'] },
-    { label: 'Applications', href: 'admin-applications.html' }
+    { label: 'Applications', href: 'admin-applications.html' },
+    { label: 'Restaurants', href: 'admin-restaurants.html', also: ['admin-restaurant.html'] },
+    { label: 'Users', href: 'admin-users.html' }
   ];
   const page = window.location.pathname.split('/').pop() || 'admin.html';
   const $nav = $('#admin-nav');

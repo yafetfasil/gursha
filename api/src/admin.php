@@ -30,3 +30,27 @@ function admin_next_status(string $status): ?string
     $index = array_search($status, ORDER_STEPS, true);
     return ($index === false || $index === count(ORDER_STEPS) - 1) ? null : ORDER_STEPS[$index + 1];
 }
+// One restaurant by id with its owner; 404 if it does not exist.
+function admin_restaurant(int $id): array
+{
+    $stmt = db()->prepare(
+        'SELECT r.*, u.name AS owner_name, u.email AS owner_email, u.status AS owner_status
+         FROM restaurants r JOIN users u ON u.id = r.owner_id WHERE r.id = ?'
+    );
+    $stmt->execute([$id]);
+    $restaurant = $stmt->fetch();
+    if ($restaurant === false) {
+        json_response(['error' => 'Restaurant not found.'], 404);
+    }
+    return $restaurant;
+}
+
+// A suspension or other admin decision needs a reason the account holder could be told.
+function admin_reason(): string
+{
+    $reason = trim(input('reason'));
+    if (mb_strlen($reason) < 5 || mb_strlen($reason) > 255) {
+        json_response(['error' => 'Give a reason (5 to 255 characters).'], 422);
+    }
+    return $reason;
+}

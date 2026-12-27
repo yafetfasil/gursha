@@ -921,3 +921,29 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
   .order-row-status { grid-area: status; color: var(--color-text-muted); }
   .order-row-age { grid-area: age; }
 }
+
+/* Admin users and restaurants */
+.user-row {
+  display: grid; grid-template-columns: 1fr 110px 150px 170px 90px; gap: var(--space-4); align-items: center;
+  padding: var(--space-4) var(--space-2); border-top: 1px solid var(--color-hairline);
+  color: var(--color-text); font-size: var(--text-sm);
+}
+.restaurant-row { grid-template-columns: 1fr 110px 150px 200px; }
+a.user-row:hover { background: var(--color-surface); color: var(--color-text); }
+.user-row > span { min-width: 0; }
+.user-main span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.user-name { font-weight: var(--weight-semibold); }
+.user-email, .user-info, .user-role { color: var(--color-text-muted); }
+.user-reason { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-xs); white-space: normal; }
+.user-action { text-align: right; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 var(--space-4); }
+.form-grid .field-wide { grid-column: 1 / -1; }
+.form-grid .field-wide .btn { align-self: flex-start; }
+.menu-admin-section { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-base); font-weight: var(--weight-semibold); }
+.menu-admin-actions { display: flex; gap: var(--space-4); justify-content: flex-end; font-weight: var(--weight-regular); }
+@media (max-width: 760px) {
+  .user-row, .restaurant-row { grid-template-columns: 1fr auto; row-gap: var(--space-1); }
+  .user-role, .user-info { grid-column: 1; }
+  .user-status { grid-column: 2; grid-row: 1; }
+  .user-action { grid-column: 2; }
+}

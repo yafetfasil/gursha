@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-admin">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <a class="back-link" id="back-link" href="admin-restaurants.html">‹ Restaurants</a>
+    <div class="area-head">
+      <h1 class="page-title" id="r-title">Restaurant</h1>
+      <span class="status-badge" id="r-status"></span>
+    </div>
+    <p class="muted" id="r-sub"></p>
+    <p class="form-error" id="admin-error" role="alert" hidden></p>
+    <p class="form-ok" id="admin-ok" role="status" hidden></p>
+
+    <section class="panel" aria-labelledby="visibility-title">
+      <h2 id="visibility-title">Visibility</h2>
+      <p class="muted" id="r-visibility"></p>
+      <div class="delivery-actions">
+        <button class="btn btn-secondary" id="r-suspend" type="button" hidden>Suspend restaurant</button>
+        <button class="btn btn-primary" id="r-reactivate" type="button" hidden>Reactivate restaurant</button>
+        <a class="btn btn-secondary" id="r-owner-link" href="admin-users.html">Owner’s account</a>
+        <a class="btn btn-secondary" id="r-orders-link" href="admin-orders.html">Orders</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <p class="muted">Changes go live at once and are recorded in the activity log with the old and new values.</p>
+      <form class="form-grid" id="profile-form" action="#" method="post" novalidate>
+        <div class="field">
+          <label for="p-name">Name</label>
+          <input class="text-field" id="p-name" name="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="p-cuisine">Cuisine</label>
+          <select class="text-field" id="p-cuisine" name="cuisine"></select>
+        </div>
+        <div class="field field-wide">
+          <label for="p-description">Description</label>
+          <textarea class="text-field" id="p-description" name="description" minlength="10" maxlength="500" required></textarea>
+        </div>
+        <div class="field">
+          <label for="p-phone">Phone</label>
+          <input class="text-field" id="p-phone" name="phone" type="tel" maxlength="20" required>
+        </div>
+        <div class="field">
+          <label for="p-min">Minimum order (€)</label>
+          <input class="text-field" id="p-min" name="min_order" inputmode="decimal" maxlength="7" required>
+        </div>
+        <div class="field">
+          <label for="p-prep">Preparation time (minutes)</label>
+          <input class="text-field" id="p-prep" name="prep_minutes" type="number" min="5" max="90" step="1" required>
+        </div>
+        <div class="field field-wide">
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="menu-title">
+      <h2 id="menu-title">Menu</h2>
+      <p class="muted">Hide a dish that breaks the rules; the merchant’s own edits stay theirs. Hidden dishes can be restored.</p>
+      <div id="r-menu"></div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="reason-dialog" aria-labelledby="reason-title">
+    <form id="reason-form" method="dialog">
+      <h2 id="reason-title"></h2>
+      <p class="muted" id="reason-text"></p>
+      <div class="field">
+        <label for="reason-input">Reason</label>
+        <textarea class="text-field" id="reason-input" minlength="5" maxlength="255" required></textarea>
+      </div>
+      <p class="form-error" id="reason-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="reason-back" type="button">Back</button>
+        <button class="btn btn-primary" id="reason-ok" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/admin-restaurant.js"></script>
+</body>
+</html>
