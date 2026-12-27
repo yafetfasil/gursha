@@ -44,7 +44,14 @@
           <p id="summary-address"></p>
         </div>
 
+        <div class="status-box" id="report-box" hidden>
+          <p class="status-box-label" id="report-label"></p>
+          <p id="report-text"></p>
+          <div class="photo-row" id="report-photos-view"></div>
+        </div>
+
         <button class="btn btn-secondary btn-lg btn-block" id="cancel-btn" type="button" hidden>Cancel order</button>
+        <button class="btn btn-secondary btn-lg btn-block" id="report-btn" type="button" hidden>Report a problem</button>
       </div>
     </div>
   </main>
@@ -57,6 +64,35 @@
       <div class="modal-actions">
         <button class="btn btn-secondary js-cancel" type="button">Keep order</button>
         <button class="btn btn-primary" type="submit">Cancel order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="report-dialog" aria-labelledby="report-title">
+    <form id="report-form" method="dialog" novalidate>
+      <h2 id="report-title">Report a problem</h2>
+      <p class="muted">Tell us what went wrong. Support looks at every report and refunds you if something was not right.</p>
+      <fieldset class="reason-list" id="report-kinds">
+        <legend class="field-label">What went wrong?</legend>
+      </fieldset>
+      <fieldset class="reason-list" id="report-items-box" hidden>
+        <legend class="field-label">Which items?</legend>
+        <div id="report-items"></div>
+      </fieldset>
+      <div class="field">
+        <label for="report-description">What happened</label>
+        <textarea class="text-field" id="report-description" minlength="10" maxlength="1000" required></textarea>
+      </div>
+      <div class="field">
+        <label for="report-photos">Photos (optional, up to 3)</label>
+        <input class="file-field" id="report-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="report-photos-hint">
+        <p class="field-hint" id="report-photos-hint">A photo helps support decide faster. Location data is removed from every photo.</p>
+        <div class="photo-row" id="report-previews"></div>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary js-cancel" type="button">Back</button>
+        <button class="btn btn-primary" type="submit">Send report</button>
       </div>
     </form>
   </dialog>

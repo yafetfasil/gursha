@@ -25,6 +25,7 @@ $(function () {
     $('#d-orders').text(data.orders_total);
     $('#d-orders-note').text(active + ' active · ' + data.orders.delivered + ' delivered');
     $('#d-sales').text(Gursha.euros(data.sales_cents));
+    $('#d-problems').text(data.open_problems);
     $('#d-commission').text(Gursha.euros(data.commission_cents));
     const apps = data.applications.merchant + data.applications.rider;
     $('#d-apps').text(apps);

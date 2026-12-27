@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// GET /api/admin/users?q=&role=&status=: search accounts by name or email (admin only).
+// GET /api/admin/users?q=&role=&status=: search accounts by name or email (admin only), with each
+// merchant's and rider's problem report count (BR-86, shown only, no automatic penalty).
 
 require_user(['admin']);
 
@@ -38,7 +39,9 @@ $stmt = db()->prepare(
             DATE_FORMAT(u.created_at, '%Y-%m-%dT%H:%i:%sZ') AS created_iso,
             r.name AS restaurant,
             (SELECT COUNT(*) FROM orders o WHERE o.customer_id = u.id) AS orders_placed,
-            (SELECT COUNT(*) FROM orders o WHERE o.rider_id = u.id AND o.status = 'delivered') AS deliveries
+            (SELECT COUNT(*) FROM orders o WHERE o.rider_id = u.id AND o.status = 'delivered') AS deliveries,
+            (SELECT COUNT(*) FROM problem_reports p JOIN orders o ON o.id = p.order_id
+              WHERE (u.role = 'merchant' AND o.restaurant_id = r.id) OR (u.role = 'rider' AND o.rider_id = u.id)) AS reports
      FROM users u LEFT JOIN restaurants r ON r.owner_id = u.id"
     . ($where === [] ? '' : ' WHERE ' . implode(' AND ', $where)) .
     ' ORDER BY u.id DESC LIMIT ' . USER_LIST_LIMIT
@@ -58,6 +61,7 @@ json_response([
         'restaurant'    => $row['restaurant'],
         'orders_placed' => (int) $row['orders_placed'],
         'deliveries'    => (int) $row['deliveries'],
+        'reports'       => (int) $row['reports'],
     ], $stmt->fetchAll()),
     'limit' => USER_LIST_LIMIT,
 ]);

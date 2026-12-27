@@ -23,6 +23,50 @@ const Gursha = (function () {
     return csrfToken ? send() : fetchToken().then(send);
   }
 
+  // Files go as multipart form data; jQuery must not turn them into text or set its own type.
+  function upload(path, formData) {
+    function send() {
+      return $.ajax({
+        url: path,
+        method: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        dataType: 'json',
+        headers: { 'X-CSRF-Token': csrfToken }
+      });
+    }
+    return csrfToken ? send() : fetchToken().then(send);
+  }
+
+  // Shows a chosen photo before it is sent. A data: URL is allowed by the CSP (img-src data:).
+  function previewPhoto(file, $into, alt) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      $('<img class="photo-thumb">').attr({ src: reader.result, alt: alt }).appendTo($into);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+  const PHOTO_MAX_BYTES = 5 * 1024 * 1024;
+
+  // The same limits as the server, checked early so the customer is not left waiting for a refusal.
+  function photoProblem(files, max) {
+    if (files.length > max) {
+      return max === 1 ? 'Choose one photo.' : 'Add up to ' + max + ' photos.';
+    }
+    for (let i = 0; i < files.length; i++) {
+      if (PHOTO_TYPES.indexOf(files[i].type) === -1) {
+        return 'Photos must be JPEG, PNG or WebP images.';
+      }
+      if (files[i].size > PHOTO_MAX_BYTES) {
+        return 'Each photo can be up to 5 MB.';
+      }
+    }
+    return '';
+  }
+
   function me() {
     return $.getJSON('/api/me').then(function (data) {
       return data.user;
@@ -83,6 +127,9 @@ const Gursha = (function () {
 
   return {
     post: post,
+    upload: upload,
+    previewPhoto: previewPhoto,
+    photoProblem: photoProblem,
     me: me,
     errorMessage: errorMessage,
     fromTemplate: fromTemplate,

@@ -2,7 +2,7 @@ REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gursha.users TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.login_attempts TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.activity_log TO 'gursha_app'@'%';
-GRANT SELECT, INSERT, UPDATE (status, name, description, cuisine, phone, min_order_cents, prep_minutes, is_paused)
+GRANT SELECT, INSERT, UPDATE (status, name, description, cuisine, phone, image_path, min_order_cents, prep_minutes, is_paused)
   ON gursha.restaurants TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, DELETE ON gursha.opening_hours TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE (name), DELETE ON gursha.menu_categories TO 'gursha_app'@'%';
@@ -18,5 +18,9 @@ GRANT SELECT, INSERT ON gursha.order_status_history TO 'gursha_app'@'%';
 GRANT SELECT, INSERT ON gursha.ledger_entries TO 'gursha_app'@'%';
 -- A payout run is written once; the unique week stops a second run for the same week.
 GRANT SELECT, INSERT ON gursha.payout_runs TO 'gursha_app'@'%';
+-- The customer's report itself never changes; only the admin's decision is written later.
+GRANT SELECT, INSERT, UPDATE (status, refund_cents, paid_by, decision_note, resolved_by, resolved_at)
+  ON gursha.problem_reports TO 'gursha_app'@'%';
+GRANT SELECT, INSERT ON gursha.problem_photos TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gursha.customer_addresses TO 'gursha_app'@'%';
 GRANT SELECT, INSERT, UPDATE (is_online, lat, lng) ON gursha.rider_profiles TO 'gursha_app'@'%';

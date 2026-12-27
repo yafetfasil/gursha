@@ -30,6 +30,10 @@ $(function () {
     refund: 'Refund',
     payout: 'Payout'
   };
+  const PAYER_HINT = {
+    merchant: 'Missing or wrong items are the restaurant\'s mistake, so the refund comes out of its balance (BR-84).',
+    platform: 'Damage or loss after pickup is carried by Gursha; the restaurant and the rider keep their earnings (BR-83).'
+  };
   const ROLE_TEXT = { customer: 'customer', merchant: 'restaurant', rider: 'rider', admin: 'support', system: 'system' };
   const timeFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const ref = (new URLSearchParams(window.location.search).get('ref') || '').toUpperCase();
@@ -94,7 +98,7 @@ $(function () {
     $('#o-subtotal').text(Gursha.euros(data.subtotal_cents));
     $('#o-fee').text(Gursha.euros(data.fee_cents));
     $('#o-total').text(Gursha.euros(data.total_cents));
-    $('#o-payment').text(data.payment_status === 'refunded' ? 'Refunded' : 'Paid');
+    $('#o-payment').text({ refunded: 'Refunded', partly_refunded: 'Partly refunded' }[data.payment_status] || 'Paid');
     $('#o-commission').text(Gursha.euros(data.commission_cents));
 
     const $history = $('#o-history').empty();
@@ -103,11 +107,121 @@ $(function () {
       $history.append(row(STATUS_TEXT[step.status] + (step.note ? ' · ' + step.note : ''), who, timeFormat.format(new Date(step.at))));
     });
 
+    const $activity = $('#o-activity').empty();
+    data.activity.forEach(function (entry) {
+      const details = entry.details ? Object.keys(entry.details).map(function (key) {
+        return key + ': ' + entry.details[key];
+      }).join(', ') : '';
+      $activity.append(row(entry.action.replace(/_/g, ' ') + (details ? ' · ' + details : ''),
+        (ROLE_TEXT[entry.role] || entry.role || '') + (entry.name ? ' · ' + entry.name : ''), timeFormat.format(new Date(entry.at))));
+    });
+    if (data.activity.length === 0) {
+      $activity.append(row('Nothing logged yet', '', ''));
+    }
+
+    renderProblem(data);
+
     const $ledger = $('#o-ledger').empty();
     data.ledger.forEach(function (entry) {
       $ledger.append(row(KIND_TEXT[entry.kind] || entry.kind, entry.account, Gursha.euros(entry.cents)));
     });
   }
+
+  // BR-82 to BR-85: the report beside the timeline and log, and the decision form while it is open.
+  function renderProblem(data) {
+    const report = data.report;
+    $('#problem').prop('hidden', report === null);
+    if (report === null) {
+      return;
+    }
+    const states = { open: ['Open', 'is-paused'], refunded: ['Refunded', 'is-live'], declined: ['Declined', 'is-off'] };
+    $('#pr-status').text(states[report.status][0]).removeClass('is-paused is-live is-off').addClass(states[report.status][1]);
+    $('#pr-kind').text(report.kind_text + ' · reported ' + timeFormat.format(new Date(report.created_at)));
+    $('#pr-description').text('“' + report.description + '”');
+    const affected = data.lines.filter(function (line) { return report.affected_items.indexOf(line.id) !== -1; });
+    const $photos = $('#pr-photos').empty();
+    report.photos.forEach(function (url, i) {
+      $('<a target="_blank" rel="noopener"></a>').attr('href', url)
+        .append($('<img class="photo-thumb">').attr({ src: url, alt: 'Customer photo ' + (i + 1) + ', opens full size' }))
+        .appendTo($photos);
+    });
+    $('#pr-items').text(affected.length ? 'Items: ' + affected.map(function (line) { return line.quantity + ' × ' + line.name; }).join(', ') : 'The whole order.');
+
+    const open = report.status === 'open';
+    $('#decide-form').prop('hidden', !open);
+    $('#pr-decision').prop('hidden', open);
+    if (!open) {
+      $('#pr-decision').text(report.status === 'refunded'
+        ? 'Refunded ' + Gursha.euros(report.refund_cents) + ', paid by ' + (report.paid_by === 'merchant' ? 'the restaurant' : 'Gursha') + (report.decision_note ? ' · ' + report.decision_note : '')
+        : 'Declined · ' + report.decision_note);
+      return;
+    }
+    $('#pr-full-label').text('Full refund · ' + Gursha.euros(data.refundable_cents));
+    const $lines = $('#pr-lines').empty();
+    data.lines.forEach(function (line) {
+      $('<label class="reason"></label>')
+        .append($('<input type="checkbox" name="lines">').val(String(line.id)).prop('checked', report.affected_items.indexOf(line.id) !== -1))
+        .append(document.createTextNode(' ' + line.quantity + ' × ' + line.name + ' · ' + Gursha.euros(line.line_cents)))
+        .appendTo($lines);
+    });
+    $('#pr-fee-label').text('Delivery fee · ' + Gursha.euros(data.fee_cents));
+    $('#pr-payer').val(data.report_payer);
+    $('#pr-payer-hint').text(PAYER_HINT[data.report_payer]);
+  }
+
+  $('#decide-form').on('change', 'input[name=decision]', function () {
+    const value = $('#decide-form input[name=decision]:checked').val();
+    $('#pr-partial').prop('hidden', value !== 'partial');
+    $('#pr-payer-field').prop('hidden', value === 'decline');
+    $('#pr-note-label').text(value === 'decline' ? 'Reason the customer will see' : 'Note for the customer (optional)');
+    $('#decide-btn').text(value === 'decline' ? 'Decline report' : 'Refund');
+  });
+  $('#pr-payer').on('change', function () {
+    $('#pr-payer-hint').text(PAYER_HINT[this.value]);
+  });
+
+  $('#decide-form').on('submit', function (event) {
+    event.preventDefault();
+    const $err = $('#decide-error').prop('hidden', true);
+    const value = $('#decide-form input[name=decision]:checked').val();
+    if (!value) {
+      $err.text('Choose a decision.').prop('hidden', false);
+      return;
+    }
+    const data = { note: $('#pr-note').val().trim() };
+    if (value === 'decline') {
+      if (data.note.length < 5) {
+        $err.text('Give the customer a reason for declining.').prop('hidden', false);
+        return;
+      }
+      data.decision = 'decline';
+    } else {
+      data.decision = 'refund';
+      data.mode = value;
+      data.paid_by = $('#pr-payer').val();
+      if (value === 'partial') {
+        data.items = $('#pr-lines input:checked').map(function () { return this.value; }).get().join(',');
+        data.include_fee = $('#pr-fee').prop('checked') ? '1' : '0';
+        if (!data.items && data.include_fee === '0') {
+          $err.text('Choose the items and/or the delivery fee to refund.').prop('hidden', false);
+          return;
+        }
+      }
+    }
+    $('#decide-btn').prop('disabled', true);
+    Gursha.post('/api/admin/orders/' + encodeURIComponent(ref) + '/problem', data)
+      .done(function (result) {
+        $error.prop('hidden', true);
+        $ok.text(data.decision === 'refund' ? 'Refunded ' + Gursha.euros(result.refund_cents) + ' to the customer.' : 'Report declined.').prop('hidden', false);
+        load();
+      })
+      .fail(function (xhr) {
+        $err.text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      })
+      .always(function () {
+        $('#decide-btn').prop('disabled', false);
+      });
+  });
 
   function load() {
     return $.getJSON('/api/admin/orders/' + encodeURIComponent(ref))

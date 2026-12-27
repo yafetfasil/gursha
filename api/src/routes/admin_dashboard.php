@@ -55,7 +55,10 @@ $late = array_map(fn(array $row): array => [
     'minutes'    => (int) $row['minutes'],
 ], $stmt->fetchAll());
 
+$openProblems = (int) db()->query("SELECT COUNT(*) FROM problem_reports WHERE status = 'open'")->fetchColumn();
+
 json_response([
+    'open_problems'    => $openProblems,
     'orders'           => $statuses,
     'orders_total'     => array_sum($statuses),
     'sales_cents'      => $sales,

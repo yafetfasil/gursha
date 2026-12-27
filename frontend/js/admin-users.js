@@ -29,11 +29,13 @@ $(function () {
   }
 
   function infoText(user) {
+    // BR-86: report counts are shown for judgement only; nothing happens automatically.
+    const reports = user.reports > 0 ? ' · ' + user.reports + (user.reports === 1 ? ' report' : ' reports') : '';
     if (user.role === 'merchant') {
-      return user.restaurant || '';
+      return (user.restaurant || '') + reports;
     }
     if (user.role === 'rider') {
-      return user.deliveries + (user.deliveries === 1 ? ' delivery' : ' deliveries');
+      return user.deliveries + (user.deliveries === 1 ? ' delivery' : ' deliveries') + reports;
     }
     if (user.role === 'customer') {
       return user.orders_placed + (user.orders_placed === 1 ? ' order' : ' orders');

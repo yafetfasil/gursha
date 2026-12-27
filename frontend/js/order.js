@@ -14,6 +14,7 @@ $(function () {
   const ref = new URLSearchParams(window.location.search).get('ref');
   const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
   const cancelDialog = document.getElementById('cancel-dialog');
+  const reportDialog = document.getElementById('report-dialog');
   let timer = null;
   let current = null;
 
@@ -90,12 +91,36 @@ $(function () {
     $('#summary-lines').text(order.lines.map(function (l) { return l.quantity + ' × ' + l.name; }).join(', '));
     $('#summary-address').text('To ' + order.address_line + ' · ' + Gursha.km(order.distance_m));
     $('#cancel-btn').prop('hidden', !order.can_cancel);
+    $('#report-btn').prop('hidden', !order.can_report);
+    renderReport(order.report);
 
     $('#order-loading').prop('hidden', true);
     $('#order-view').prop('hidden', false);
 
     clearTimeout(timer);
     timer = active && !document.hidden ? setTimeout(load, POLL_MS) : null;
+  }
+
+  // BR-81/82: the customer sees their report and the decision, never who carried the cost.
+  function renderReport(report) {
+    $('#report-box').prop('hidden', report === null);
+    if (report === null) {
+      return;
+    }
+    if (report.status === 'open') {
+      $('#report-label').text('Problem reported: ' + report.kind_text);
+      $('#report-text').text('Support is looking at it. Check back here for the answer.');
+    } else if (report.status === 'refunded') {
+      $('#report-label').text('Problem solved: ' + report.kind_text);
+      $('#report-text').text(Gursha.euros(report.refund_cents) + ' was refunded to your card.' + (report.decision_note ? ' ' + report.decision_note : ''));
+    } else {
+      $('#report-label').text('Report declined: ' + report.kind_text);
+      $('#report-text').text(report.decision_note || '');
+    }
+    const $photos = $('#report-photos-view').empty();
+    report.photos.forEach(function (url, i) {
+      $('<img class="photo-thumb">').attr({ src: url, alt: 'Your photo ' + (i + 1) }).appendTo($photos);
+    });
   }
 
   function load() {
@@ -136,6 +161,93 @@ $(function () {
       .fail(function (xhr) {
         $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
         load();
+      });
+  });
+
+  $('#report-btn').on('click', function () {
+    const $kinds = $('#report-kinds');
+    $kinds.find('label').remove();
+    $.each(current.problem_kinds, function (value, text) {
+      $('<label class="reason"></label>')
+        .append($('<input type="radio" name="kind" required>').val(value))
+        .append(document.createTextNode(' ' + text))
+        .appendTo($kinds);
+    });
+    const $items = $('#report-items').empty();
+    current.lines.forEach(function (line) {
+      $('<label class="reason"></label>')
+        .append($('<input type="checkbox" name="items">').val(String(line.id)))
+        .append(document.createTextNode(' ' + line.quantity + ' × ' + line.name))
+        .appendTo($items);
+    });
+    $('#report-items-box').prop('hidden', true);
+    $('#report-description').val('');
+    $('#report-photos').val('');
+    $('#report-previews').empty();
+    $('#report-form .form-error').prop('hidden', true);
+    reportDialog.showModal();
+  });
+
+  // "Never arrived" concerns the whole order, so no items are asked for.
+  $('#report-kinds').on('change', 'input', function () {
+    $('#report-items-box').prop('hidden', this.value === 'not_arrived');
+  });
+
+  $('#report-photos').on('change', function () {
+    const $previews = $('#report-previews').empty();
+    const problem = Gursha.photoProblem(this.files, 3);
+    $('#report-form .form-error').text(problem).prop('hidden', !problem);
+    if (problem) {
+      return;
+    }
+    Array.prototype.forEach.call(this.files, function (file, i) {
+      Gursha.previewPhoto(file, $previews, 'Photo ' + (i + 1) + ' to send');
+    });
+  });
+
+  $('#report-dialog .js-cancel').on('click', function () {
+    reportDialog.close();
+  });
+
+  $('#report-form').on('submit', function (event) {
+    event.preventDefault();
+    const $error = $(this).find('.form-error');
+    const kind = $('#report-kinds input:checked').val();
+    const items = $('#report-items input:checked').map(function () { return this.value; }).get();
+    const description = $('#report-description').val().trim();
+    let problem = '';
+    const photos = $('#report-photos')[0].files;
+    if (!kind) {
+      problem = 'Choose what went wrong.';
+    } else if (kind !== 'not_arrived' && items.length === 0) {
+      problem = 'Choose the items that had a problem.';
+    } else if (description.length < 10) {
+      problem = 'Tell us what happened in at least 10 characters.';
+    } else {
+      problem = Gursha.photoProblem(photos, 3);
+    }
+    if (problem) {
+      $error.text(problem).prop('hidden', false);
+      return;
+    }
+    const form = new FormData();
+    form.append('kind', kind);
+    form.append('items', items.join(','));
+    form.append('description', description);
+    Array.prototype.forEach.call(photos, function (file) {
+      form.append('photos[]', file);
+    });
+    const $send = $(this).find('button[type=submit]').prop('disabled', true).text(photos.length ? 'Sending photos…' : 'Sending…');
+    Gursha.upload('/api/orders/' + ref + '/report', form)
+      .always(function () {
+        $send.prop('disabled', false).text('Send report');
+      })
+      .done(function () {
+        reportDialog.close();
+        load();
+      })
+      .fail(function (xhr) {
+        $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
       });
   });
 

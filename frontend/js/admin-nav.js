@@ -5,6 +5,7 @@ $(function () {
   const SECTIONS = [
     { label: 'Dashboard', href: 'admin.html' },
     { label: 'Orders', href: 'admin-orders.html', also: ['admin-order.html'] },
+    { label: 'Problems', href: 'admin-problems.html' },
     { label: 'Money', href: 'admin-money.html' },
     { label: 'Applications', href: 'admin-applications.html' },
     { label: 'Restaurants', href: 'admin-restaurants.html', also: ['admin-restaurant.html'] },

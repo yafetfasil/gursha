@@ -7,9 +7,10 @@ require_user(['admin']);
 $order = admin_order($params[0]);
 $orderId = (int) $order['id'];
 
-$stmt = db()->prepare('SELECT name_snapshot, unit_price_cents, quantity FROM order_items WHERE order_id = ? ORDER BY id');
+$stmt = db()->prepare('SELECT id, name_snapshot, unit_price_cents, quantity FROM order_items WHERE order_id = ? ORDER BY id');
 $stmt->execute([$orderId]);
 $lines = array_map(fn(array $row): array => [
+    'id'         => (int) $row['id'],
     'name'       => $row['name_snapshot'],
     'quantity'   => (int) $row['quantity'],
     'line_cents' => (int) $row['unit_price_cents'] * (int) $row['quantity'],
@@ -41,6 +42,23 @@ $ledger = array_map(fn(array $row): array => [
     'at'      => $row['at'],
 ], $stmt->fetchAll());
 
+// The order's entries in the activity log, so a report can be judged against what really happened.
+$stmt = db()->prepare(
+    "SELECT a.action, a.actor_role, u.name, a.details, DATE_FORMAT(a.created_at, '%Y-%m-%dT%H:%i:%sZ') AS at
+     FROM activity_log a LEFT JOIN users u ON u.id = a.actor_id
+     WHERE a.target_type = 'order' AND a.target_id = ? ORDER BY a.id"
+);
+$stmt->execute([$orderId]);
+$activity = array_map(fn(array $row): array => [
+    'action'  => $row['action'],
+    'role'    => $row['actor_role'],
+    'name'    => $row['name'],
+    'details' => $row['details'] === null ? null : json_decode($row['details'], true),
+    'at'      => $row['at'],
+], $stmt->fetchAll());
+
+$report = problem_report($orderId);
+
 $status = $order['status'];
 $next = admin_next_status($status);
 // Picked up needs a rider who has the order; an admin never invents one.
@@ -67,6 +85,10 @@ json_response([
     'cancel_reason'    => $order['cancel_reason'],
     'history'          => $history,
     'ledger'           => $ledger,
+    'activity'         => $activity,
+    'report'           => $report,
+    'report_payer'     => $report === null ? null : problem_default_payer($report['kind']),
+    'refundable_cents' => refundable_cents(db(), $orderId, (int) $order['total_cents']),
     'actions'          => [
         'next'         => $next,
         'needs_rider'  => $status === 'ready' && $order['rider_id'] === null,

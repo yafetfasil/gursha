@@ -67,6 +67,62 @@ function settle_delivery(PDO $pdo, array $order, ?int $by): int
     return $fee;
 }
 
+// Problems after delivery (BR-81 to BR-86).
+const PROBLEM_KINDS = [
+    'missing'     => 'Something was missing',
+    'wrong'       => 'Wrong item',
+    'damaged'     => 'Damaged or spilled',
+    'not_arrived' => 'Never arrived',
+];
+const PROBLEM_WINDOW_HOURS = 24;
+
+// BR-83/84: missing or wrong items were the restaurant's mistake; damage or loss after pickup is
+// carried by the platform, never by the rider.
+function problem_default_payer(string $kind): string
+{
+    return in_array($kind, ['missing', 'wrong'], true) ? 'merchant' : 'platform';
+}
+
+// BR-85: what can still be refunded on an order (paid minus every refund so far).
+function refundable_cents(PDO $pdo, int $orderId, int $totalCents): int
+{
+    $stmt = $pdo->prepare("SELECT COALESCE(SUM(amount_cents), 0) FROM ledger_entries WHERE order_id = ? AND account_type = 'customer' AND kind = 'refund'");
+    $stmt->execute([$orderId]);
+    return max(0, $totalCents - (int) $stmt->fetchColumn());
+}
+
+function problem_report(int $orderId): ?array
+{
+    $stmt = db()->prepare(
+        "SELECT kind, description, affected_items, status, refund_cents, paid_by, decision_note,
+                DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%sZ') AS created_iso,
+                DATE_FORMAT(resolved_at, '%Y-%m-%dT%H:%i:%sZ') AS resolved_iso
+         FROM problem_reports WHERE order_id = ?"
+    );
+    $stmt->execute([$orderId]);
+    $row = $stmt->fetch();
+    if ($row === false) {
+        return null;
+    }
+    $photos = db()->prepare(
+        'SELECT p.file_name FROM problem_photos p JOIN problem_reports r ON r.id = p.report_id WHERE r.order_id = ? ORDER BY p.id'
+    );
+    $photos->execute([$orderId]);
+    return [
+        'photos'         => array_map(fn(string $name): string => '/api/problem-photos/' . $name, $photos->fetchAll(PDO::FETCH_COLUMN)),
+        'kind'           => $row['kind'],
+        'kind_text'      => PROBLEM_KINDS[$row['kind']],
+        'description'    => $row['description'],
+        'affected_items' => array_map('intval', json_decode((string) ($row['affected_items'] ?? '[]'), true) ?: []),
+        'status'         => $row['status'],
+        'refund_cents'   => $row['refund_cents'] === null ? null : (int) $row['refund_cents'],
+        'paid_by'        => $row['paid_by'],
+        'decision_note'  => $row['decision_note'],
+        'created_at'     => $row['created_iso'],
+        'resolved_at'    => $row['resolved_iso'],
+    ];
+}
+
 // The logged-in customer's own order by reference; anyone else's is simply not found.
 function customer_order(int $customerId, string $ref): array
 {

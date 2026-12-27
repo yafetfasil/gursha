@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problems · Gursha admin</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="theme-admin">
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="admin.html">
+        <span class="brand-name">Gursha</span>
+        <span class="brand-amharic">Admin</span>
+      </a>
+      <div class="nav-actions"></div>
+    </nav>
+    <nav class="admin-nav" aria-label="Admin sections">
+      <div class="container admin-nav-list" id="admin-nav"></div>
+    </nav>
+  </header>
+
+  <main class="container area">
+    <h1 class="page-title">Problem reports</h1>
+    <div class="seg-tabs" role="tablist" aria-label="Report status">
+      <button class="seg-tab" id="tab-open" type="button" role="tab" aria-selected="true" aria-controls="problem-panel">Open</button>
+      <button class="seg-tab" id="tab-resolved" type="button" role="tab" aria-selected="false" aria-controls="problem-panel" tabindex="-1">Resolved</button>
+    </div>
+    <section id="problem-panel" role="tabpanel">
+      <p class="muted" id="list-count" aria-live="polite">Loading…</p>
+      <p class="form-error" id="admin-error" role="alert" hidden></p>
+      <div class="order-rows" id="problem-rows"></div>
+    </section>
+
+    <template id="problem-row-template">
+      <a class="order-row">
+        <span class="order-row-ref"></span>
+        <span class="order-row-main">
+          <span class="order-row-restaurant"></span>
+          <span class="order-row-customer"></span>
+        </span>
+        <span class="order-row-status"></span>
+        <span class="order-row-total"></span>
+        <span class="order-row-age"></span>
+      </a>
+    </template>
+  </main>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/admin-nav.js"></script>
+  <script src="js/admin-problems.js"></script>
+</body>
+</html>

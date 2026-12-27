@@ -42,6 +42,46 @@
       </div>
     </section>
 
+    <section class="panel problem-panel" id="problem" aria-labelledby="problem-title" hidden>
+      <div class="area-head">
+        <h2 id="problem-title">Problem report</h2>
+        <span class="status-badge" id="pr-status"></span>
+      </div>
+      <p class="problem-kind" id="pr-kind"></p>
+      <p class="problem-description" id="pr-description"></p>
+      <p class="muted" id="pr-items"></p>
+      <div class="photo-row" id="pr-photos"></div>
+      <p class="muted" id="pr-decision" hidden></p>
+
+      <form id="decide-form" action="#" method="post" novalidate hidden>
+        <fieldset class="reason-list">
+          <legend class="field-label">Decision</legend>
+          <label class="reason"><input type="radio" name="decision" value="full" required> <span id="pr-full-label">Full refund</span></label>
+          <label class="reason"><input type="radio" name="decision" value="partial"> Partial refund</label>
+          <label class="reason"><input type="radio" name="decision" value="decline"> Decline</label>
+        </fieldset>
+        <fieldset class="reason-list" id="pr-partial" hidden>
+          <legend class="field-label">Refund these</legend>
+          <div id="pr-lines"></div>
+          <label class="reason"><input type="checkbox" id="pr-fee"> <span id="pr-fee-label">Delivery fee</span></label>
+        </fieldset>
+        <div class="field" id="pr-payer-field" hidden>
+          <label for="pr-payer">Who pays</label>
+          <select class="text-field" id="pr-payer">
+            <option value="merchant">The restaurant (from its balance)</option>
+            <option value="platform">Gursha (the restaurant and rider keep their earnings)</option>
+          </select>
+          <p class="field-hint" id="pr-payer-hint"></p>
+        </div>
+        <div class="field">
+          <label for="pr-note" id="pr-note-label">Note for the customer</label>
+          <textarea class="text-field" id="pr-note" maxlength="255"></textarea>
+        </div>
+        <p class="form-error" id="decide-error" role="alert" hidden></p>
+        <button class="btn btn-primary" id="decide-btn" type="submit">Decide</button>
+      </form>
+    </section>
+
     <div class="order-detail-grid">
       <section class="panel" aria-labelledby="people-title">
         <h2 id="people-title">People</h2>
@@ -72,6 +112,12 @@
     <section class="panel" aria-labelledby="timeline-title">
       <h2 id="timeline-title">Timeline</h2>
       <ul class="day-list" id="o-history"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="activity-title">
+      <h2 id="activity-title">Activity log</h2>
+      <p class="muted">Everything logged about this order, by whom and when.</p>
+      <ul class="day-list" id="o-activity"></ul>
     </section>
 
     <section class="panel" aria-labelledby="ledger-title">

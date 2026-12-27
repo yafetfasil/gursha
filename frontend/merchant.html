@@ -149,6 +149,19 @@
     <section class="panel" id="profile" aria-labelledby="profile-title">
       <h2 id="profile-title">Profile</h2>
       <p class="muted">Changes go live straight away.</p>
+      <form class="cover-form" id="cover-form" action="#" method="post" enctype="multipart/form-data" novalidate>
+        <span class="field-label">Cover photo</span>
+        <img class="cover-preview" id="cover-preview" alt="Your current cover photo" hidden>
+        <p class="muted" id="cover-empty" hidden>No cover photo yet. Restaurants with a photo get more orders.</p>
+        <div class="cover-controls">
+          <label class="visually-hidden" for="cover-input">Choose a cover photo</label>
+          <input class="file-field" id="cover-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-hint">
+          <button class="btn btn-secondary" id="cover-upload" type="submit">Upload photo</button>
+        </div>
+        <p class="field-hint" id="cover-hint">JPEG, PNG or WebP up to 5 MB. A wide photo of your food looks best. Location data is removed.</p>
+        <p class="form-error" id="cover-error" role="alert" hidden></p>
+        <p class="form-ok" id="cover-ok" role="status" hidden></p>
+      </form>
       <form id="profile-form" action="#" method="post" novalidate>
         <div class="field">
           <label for="p-name">Restaurant name</label>

@@ -56,7 +56,46 @@ $(function () {
     $('#p-min-order').val(centsToInput(r.min_order_cents));
     $('#p-prep').val(r.prep_minutes);
     $('#p-address').text(r.address);
+    showCover(r.image);
   }
+
+  function showCover(image) {
+    $('#cover-preview').attr('src', image || '').prop('hidden', !image);
+    $('#cover-empty').prop('hidden', Boolean(image));
+  }
+
+  $('#cover-input').on('change', function () {
+    const problem = Gursha.photoProblem(this.files, 1);
+    $('#cover-ok').prop('hidden', true);
+    $('#cover-error').text(problem).prop('hidden', !problem);
+  });
+
+  $('#cover-form').on('submit', function (event) {
+    event.preventDefault();
+    const files = $('#cover-input')[0].files;
+    const problem = files.length === 0 ? 'Choose a photo first.' : Gursha.photoProblem(files, 1);
+    $('#cover-ok').prop('hidden', true);
+    if (problem) {
+      $('#cover-error').text(problem).prop('hidden', false);
+      return;
+    }
+    const form = new FormData();
+    form.append('photo', files[0]);
+    const $button = $('#cover-upload').prop('disabled', true).text('Uploading…');
+    Gursha.upload('/api/merchant/restaurant/photo', form)
+      .done(function (data) {
+        $('#cover-error').prop('hidden', true);
+        $('#cover-ok').text('New cover photo saved. Customers see it now.').prop('hidden', false);
+        $('#cover-input').val('');
+        showCover(data.image);
+      })
+      .fail(function (xhr) {
+        $('#cover-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      })
+      .always(function () {
+        $button.prop('disabled', false).text('Upload photo');
+      });
+  });
 
   let restaurant = null;
 

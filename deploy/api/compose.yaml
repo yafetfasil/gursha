@@ -7,3 +7,7 @@ services:
       - "10.0.2.4:8080:80"
     volumes:
       - ../../api:/var/www/api:ro
+      - uploads:/var/www/uploads
+
+volumes:
+  uploads:
