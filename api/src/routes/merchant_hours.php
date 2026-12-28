@@ -48,7 +48,7 @@ foreach ($byDay as $day => &$list) {
 unset($list);
 ksort($byDay);
 
-// A short readable summary for the activity log, e.g. "Mon 11:00-15:00 19:00-23:00; Tue closed".
+// A short summary, e.g. "Mon 11:00-15:00 19:00-23:00; Tue closed", to tell whether anything changed.
 function hours_summary(array $byDay): string
 {
     $parts = [];
@@ -59,7 +59,7 @@ function hours_summary(array $byDay): string
     return implode('; ', $parts);
 }
 
-// 3. The current hours, for the log.
+// 3. The current hours, to compare with the new ones.
 $stmt = db()->prepare(
     "SELECT weekday, TIME_FORMAT(opens_at, '%H:%i') AS opens, TIME_FORMAT(closes_at, '%H:%i') AS closes
      FROM opening_hours WHERE restaurant_id = ? ORDER BY weekday, opens_at"
@@ -86,7 +86,6 @@ foreach ($byDay as $day => $list) {
         $insert->execute([$restaurant['id'], $day, $period['opens'], $period['closes']]);
     }
 }
-log_activity($user['id'], 'merchant', 'hours_updated', 'restaurant', $restaurant['id'], ['from' => $before, 'to' => $after]);
 $pdo->commit();
 
 json_response(['ok' => true, 'changed' => true]);

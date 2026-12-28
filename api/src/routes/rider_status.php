@@ -17,8 +17,6 @@ $riderProfile = function (int $userId): array {
     return $profile;
 };
 
-$before = $riderProfile($user['id']);
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $online = input('online');
     if ($online === '1') {
@@ -29,9 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         db()->prepare('UPDATE rider_profiles SET is_online = 1, lat = ?, lng = ? WHERE user_id = ?')
             ->execute([round($lat, 6), round($lng, 6), $user['id']]);
-        if (!(bool) $before['is_online']) {
-            log_activity($user['id'], 'rider', 'rider_online', 'user', $user['id']);
-        }
     } elseif ($online === '0') {
         $stmt = db()->prepare("SELECT COUNT(*) FROM orders WHERE rider_id = ? AND status IN ('preparing', 'ready', 'picked_up')");
         $stmt->execute([$user['id']]);
@@ -39,9 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             json_response(['error' => 'Finish or release your current delivery before going offline.'], 409);
         }
         db()->prepare('UPDATE rider_profiles SET is_online = 0, lat = NULL, lng = NULL WHERE user_id = ?')->execute([$user['id']]);
-        if ((bool) $before['is_online']) {
-            log_activity($user['id'], 'rider', 'rider_offline', 'user', $user['id']);
-        }
     } else {
         json_response(['error' => 'Invalid value.'], 422);
     }

@@ -18,7 +18,6 @@ try {
 
 $path = '/api/covers/' . $name;
 db()->prepare('UPDATE restaurants SET image_path = ? WHERE id = ?')->execute([$path, $restaurant['id']]);
-log_activity($user['id'], 'merchant', 'cover_photo_changed', 'restaurant', $restaurant['id']);
 
 $old = (string) $restaurant['image_path'];
 if (str_starts_with($old, '/api/covers/')) {

@@ -48,25 +48,13 @@ $(function () {
     $rows.empty();
     data.users.forEach(function (user) {
       users[user.id] = user;
-      const $row = Gursha.fromTemplate('user-row-template').attr('data-id', user.id);
+      const $row = Gursha.fromTemplate('user-row-template').attr('data-id', user.id)
+        .attr('aria-label', user.name + ', ' + ROLE_TEXT[user.role] + ', ' + STATUS_TEXT[user.status] + '. Open details');
       $row.find('.user-name').text(user.name);
-      $row.find('.user-email').text(user.email + (user.phone ? ' · ' + user.phone : ''));
-      $row.find('.user-reason').text(user.status === 'suspended' && user.status_reason ? 'Reason: ' + user.status_reason : '')
-        .prop('hidden', !(user.status === 'suspended' && user.status_reason));
+      $row.find('.user-email').text(user.email);
       $row.find('.user-role').text(ROLE_TEXT[user.role]);
       $row.find('.user-info').text(infoText(user));
       $row.find('.user-status').append($('<span class="status-badge"></span>').addClass(STATUS_CLASS[user.status]).text(STATUS_TEXT[user.status]));
-      const $action = $row.find('.user-action');
-      if (user.role !== 'admin' && user.status !== 'suspended') {
-        $action.append('<button class="link-btn js-reset" type="button">Reset password</button>');
-      }
-      if (user.role !== 'admin' && user.status === 'active') {
-        $action.append('<button class="link-btn js-suspend" type="button">Suspend</button>');
-      } else if (user.status === 'suspended') {
-        $action.append('<button class="link-btn js-reactivate" type="button">Reactivate</button>');
-      } else if (user.status === 'pending') {
-        $action.append($('<a class="link-btn"></a>').attr('href', 'admin-applications.html' + (user.role === 'rider' ? '#riders' : '')).text('Review'));
-      }
       $rows.append($row);
     });
     const n = data.users.length;
@@ -107,8 +95,64 @@ $(function () {
     load();
   });
 
-  $rows.on('click', '.js-suspend', function () {
-    suspending = users[$(this).closest('.user-row').attr('data-id')];
+  // Account details, with the actions at the bottom.
+  const userDialog = document.getElementById('user-dialog');
+  const joined = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  let open = null;
+
+  function openUser(user) {
+    open = user;
+    const canManage = user.role !== 'admin';
+    $('#u-name').text(user.name);
+    $('#u-status').text(STATUS_TEXT[user.status]).removeClass('is-live is-off is-paused').addClass(STATUS_CLASS[user.status]);
+    $('#u-email').text(user.email);
+    $('#u-phone').text(user.phone || 'None on file');
+    $('#u-role').text(ROLE_TEXT[user.role]);
+    $('#u-joined').text(joined.format(new Date(user.created_at)));
+    $('#u-info').text(infoText(user));
+    $('#u-info-row').prop('hidden', infoText(user) === '');
+    $('#u-reason').text(user.status_reason || '');
+    $('#u-reason-row').prop('hidden', !(user.status === 'suspended' && user.status_reason));
+    $('#u-reset-box, #u-error, #u-done').prop('hidden', true);
+    $('#u-reset').prop('hidden', !canManage || user.status === 'suspended');
+    $('#u-suspend').prop('hidden', !canManage || user.status !== 'active');
+    $('#u-reactivate').prop('hidden', user.status !== 'suspended');
+    $('#u-review').prop('hidden', user.status !== 'pending')
+      .attr('href', 'admin-applications.html' + (user.role === 'rider' ? '#riders' : ''));
+    userDialog.showModal();
+  }
+
+  $rows.on('click', '.user-row', function () {
+    openUser(users[$(this).attr('data-id')]);
+  });
+
+  $('#u-close').on('click', function () {
+    userDialog.close();
+  });
+
+  $('#u-reset').on('click', function () {
+    $('#u-reset-email').text(open.email);
+    $('#u-reset-box').prop('hidden', false);
+    $('#u-error, #u-done').prop('hidden', true);
+    $('#u-send-link').prop('disabled', false);
+  });
+
+  $('#u-send-link').on('click', function () {
+    const $button = $(this).prop('disabled', true);
+    $('#u-error').prop('hidden', true);
+    Gursha.post('/api/admin/users/' + open.id + '/reset-link', {})
+      .done(function (data) {
+        $('#u-done').text('Sent. The link reached ' + data.email + ' and works for ' + data.minutes + ' minutes.').prop('hidden', false);
+      })
+      .fail(function (xhr) {
+        $('#u-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
+        $button.prop('disabled', false);
+      });
+  });
+
+  $('#u-suspend').on('click', function () {
+    suspending = open;
+    userDialog.close();
     $('#reason-title').text('Suspend ' + suspending.name + '?');
     $('#reason-text').text(suspending.role === 'merchant'
       ? 'They are logged out at once and their restaurant disappears from the site.'
@@ -140,23 +184,28 @@ $(function () {
       });
   });
 
-  $rows.on('click', '.js-reactivate', function () {
-    const user = users[$(this).closest('.user-row').attr('data-id')];
-    $(this).prop('disabled', true);
+  $('#u-reactivate').on('click', function () {
+    const user = open;
+    const $button = $(this).prop('disabled', true);
     Gursha.post('/api/admin/users/' + user.id + '/reactivate', {})
       .done(function () {
+        userDialog.close();
         done(user.name + ' can log in again.');
       })
       .fail(function (xhr) {
-        $error.text(Gursha.errorMessage(xhr)).prop('hidden', false);
+        $('#u-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      })
+      .always(function () {
+        $button.prop('disabled', false);
       });
   });
 
   // BR-92 to BR-94: confirm who is asking first, then show the temporary password once.
   const resetDialog = document.getElementById('reset-dialog');
   let resetting = null;
-  $rows.on('click', '.js-reset', function () {
-    resetting = users[$(this).closest('.user-row').attr('data-id')];
+  $('#u-temp').on('click', function () {
+    resetting = open;
+    userDialog.close();
     $('#reset-title').text('Reset the password of ' + resetting.name + '?');
     $('#reset-phone').text(resetting.phone || 'no phone number on file');
     $('#reset-step-confirm').prop('hidden', false);

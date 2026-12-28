@@ -15,7 +15,6 @@ $paused = $paused === '1';
 if ($paused !== (bool) $restaurant['is_paused']) {
     $stmt = db()->prepare('UPDATE restaurants SET is_paused = ? WHERE id = ?');
     $stmt->execute([$paused ? 1 : 0, $restaurant['id']]);
-    log_activity($user['id'], 'merchant', $paused ? 'restaurant_paused' : 'restaurant_resumed', 'restaurant', $restaurant['id']);
 }
 
 json_response(['ok' => true, 'is_paused' => $paused]);

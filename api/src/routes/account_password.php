@@ -17,7 +17,6 @@ $stmt = db()->prepare('SELECT password_hash, session_epoch FROM users WHERE id =
 $stmt->execute([$user['id']]);
 $row = $stmt->fetch();
 if (!password_verify($current, $row['password_hash'])) {
-    log_activity($user['id'], $user['role'], 'password_change_failed', 'user', $user['id']);
     json_response(['error' => 'Your current password is not right.'], 422);
 }
 if (mb_strlen($new) < 10 || mb_strlen($new) > 256) {

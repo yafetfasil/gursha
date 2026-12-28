@@ -53,19 +53,49 @@
     <div class="order-rows" id="user-rows"></div>
 
     <template id="user-row-template">
-      <div class="user-row">
+      <button class="user-row" type="button">
         <span class="user-main">
           <span class="user-name"></span>
           <span class="user-email"></span>
-          <span class="user-reason"></span>
         </span>
         <span class="user-role"></span>
         <span class="user-info"></span>
         <span class="user-status"></span>
-        <span class="user-action"></span>
-      </div>
+        <span class="user-open" aria-hidden="true">›</span>
+      </button>
     </template>
   </main>
+
+  <dialog class="modal" id="user-dialog" aria-labelledby="u-name">
+    <div class="area-head">
+      <h2 id="u-name"></h2>
+      <span class="status-badge" id="u-status"></span>
+    </div>
+    <dl class="app-facts">
+      <div><dt>Email</dt><dd id="u-email"></dd></div>
+      <div><dt>Phone</dt><dd id="u-phone"></dd></div>
+      <div><dt>Role</dt><dd id="u-role"></dd></div>
+      <div><dt>Joined</dt><dd id="u-joined"></dd></div>
+      <div class="app-address-row" id="u-info-row"><dt>Activity</dt><dd id="u-info"></dd></div>
+      <div class="app-address-row" id="u-reason-row"><dt>Suspended because</dt><dd id="u-reason"></dd></div>
+    </dl>
+    <div class="user-reset" id="u-reset-box" hidden>
+      <p>Send a link to choose a new password? It goes to <strong id="u-reset-email"></strong>, works once and lasts 30 minutes.</p>
+      <p class="form-error" id="u-error" role="alert" hidden></p>
+      <p class="form-success" id="u-done" role="status" hidden></p>
+      <div class="user-reset-actions">
+        <button class="btn btn-primary" id="u-send-link" type="button">Send reset link</button>
+        <button class="link-btn" id="u-temp" type="button">Can't open their email? Create a temporary password</button>
+      </div>
+    </div>
+    <div class="modal-actions user-actions">
+      <button class="btn btn-secondary" id="u-close" type="button">Close</button>
+      <a class="btn btn-secondary" id="u-review" hidden>Review application</a>
+      <button class="btn btn-secondary" id="u-reactivate" type="button" hidden>Reactivate</button>
+      <button class="btn btn-secondary" id="u-reset" type="button" hidden>Reset password</button>
+      <button class="btn btn-primary" id="u-suspend" type="button" hidden>Suspend</button>
+    </div>
+  </dialog>
 
   <dialog class="modal" id="reason-dialog" aria-labelledby="reason-title">
     <form id="reason-form" method="dialog">

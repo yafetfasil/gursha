@@ -14,6 +14,5 @@ if ((int) $stmt->fetchColumn() > 0) {
 }
 
 db()->prepare('DELETE FROM menu_categories WHERE id = ?')->execute([$category['id']]);
-log_activity($user['id'], 'merchant', 'category_deleted', 'category', $category['id'], ['name' => $category['name']]);
 
 json_response(['ok' => true]);

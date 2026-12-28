@@ -55,7 +55,5 @@ if ($changed === []) {
 
 db()->prepare('UPDATE users SET name = ?, phone = ? WHERE id = ?')
     ->execute([$name, $phone === '' ? null : $phone, $user['id']]);
-// Which fields changed, not their values: the log keeps no copy of personal details.
-log_activity($user['id'], $user['role'], 'account_updated', 'user', $user['id'], ['fields' => $changed]);
 
 json_response(['ok' => true, 'changed' => $changed]);

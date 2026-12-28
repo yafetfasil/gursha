@@ -9,6 +9,5 @@ declare(strict_types=1);
 $item = own_item($restaurant['id'], (int) $params[0]);
 
 db()->prepare('UPDATE menu_items SET is_archived = 1 WHERE id = ?')->execute([(int) $item['id']]);
-log_activity($user['id'], 'merchant', 'item_archived', 'item', (int) $item['id'], ['name' => $item['name']]);
 
 json_response(['ok' => true]);

@@ -53,9 +53,10 @@ $(function () {
     $('.restaurant-sub').text(restaurant.description || '').prop('hidden', !restaurant.description);
     $('.restaurant-facts').empty().append(facts(restaurant));
     $('.restaurant-address').text(restaurant.address);
-    // Only a wide photo fits the header; without one it stays plain green.
-    if (restaurant.hero_image) {
-      $('.cover-img').attr('src', restaurant.hero_image).prop('hidden', false);
+    // The wide photo fits the header best; restaurants without one show their card photo.
+    const headerPhoto = restaurant.hero_image || restaurant.image;
+    if (headerPhoto) {
+      $('.cover-img').attr('src', headerPhoto).prop('hidden', false);
       $('#restaurant-hero').addClass('has-photo');
     }
 

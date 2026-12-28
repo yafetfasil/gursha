@@ -23,6 +23,11 @@ $(function () {
       $('#phone').prop('required', phoneRequired);
       const since = new Date(account.member_since);
       $('#member-since').text('Member since ' + since.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
+      // Admins are support themselves: no "contact support" hint, no phone, no data-rights section.
+      if (account.role === 'admin') {
+        $('#email-hint, #phone-field, #data-section').prop('hidden', true);
+        $('#email').removeAttr('aria-describedby');
+      }
       if (account.role === 'customer') {
         $('#saved-address').text(data.saved_address || 'No saved address. The next address you enter is saved here.');
         $('#remove-address').prop('hidden', !data.saved_address);

@@ -15,6 +15,7 @@
       <a class="brand" href="rider.html">
         <span class="brand-name">Gursha</span>
         <span class="brand-amharic">Rider</span>
+        <span class="online-dot" id="brand-online" hidden>Online</span>
       </a>
       <div class="nav-actions"></div>
     </nav>
@@ -24,21 +25,18 @@
     <h1 class="visually-hidden">Deliver</h1>
     <div class="rider-map" id="rider-map" role="region" aria-label="Map of you and the orders near you"></div>
 
-    <section class="rider-status" aria-labelledby="online-label">
-      <div>
-        <h2 id="online-label">Offline</h2>
-        <p class="muted" id="online-hint">Go online to see orders near you.</p>
-        <button class="link-btn" id="move-position" type="button" hidden>Update my position</button>
-      </div>
-      <button class="switch" id="online-switch" type="button" role="switch" aria-checked="false" aria-labelledby="online-label">
-        <span class="switch-knob" aria-hidden="true"></span>
+    <div class="rider-controls">
+      <button class="power-btn" id="online-switch" type="button" role="switch" aria-checked="false" aria-labelledby="online-label" aria-describedby="online-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8"/><path d="M7.2 6.6a7 7 0 1 0 9.6 0"/></svg>
       </button>
-    </section>
+      <span class="power-label" id="online-label">Go online</span>
+      <button class="map-btn" id="move-position" type="button" aria-label="Update my position" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>
+      </button>
+      <p class="visually-hidden" id="online-hint">Go online to see orders near you.</p>
+    </div>
 
     <div class="rider-sheet" id="rider-sheet">
-      <button class="sheet-handle" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="rider-sheet">
-        <span class="visually-hidden">Show more of the list</span>
-      </button>
       <p class="form-ok" id="rider-flash" role="status" hidden></p>
       <p class="form-error" id="rider-error" role="alert" hidden></p>
 
@@ -69,8 +67,10 @@
       </section>
 
       <section id="available-panel" aria-labelledby="available-title">
-        <h2 id="available-title">Orders near you</h2>
-        <p class="muted" id="available-hint">Go online to see orders near you.</p>
+        <div class="available-head">
+          <h2 id="available-title">Orders near you</h2>
+          <p class="muted" id="available-hint">Go online to see orders near you.</p>
+        </div>
         <div class="available-list" id="available-list"></div>
         <template id="available-template">
           <article class="available-card">

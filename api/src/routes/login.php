@@ -10,10 +10,21 @@ function record_attempt(string $email, ?string $ip, bool $success): void
     $stmt->execute([$email, $ip ?? '', $success ? 1 : 0]);
 }
 
+// Wrong passwords are only counted; the log gets one entry when an email or a network is locked out.
 function login_failed(string $email, ?string $ip, ?int $userId): never
 {
     record_attempt($email, $ip, false);
-    log_activity($userId, null, 'login_failed', 'user', $userId, ['email' => $email]);
+    $stmt = db()->prepare(
+        'SELECT COALESCE(SUM(email = ?), 0) AS by_email, COALESCE(SUM(ip = ?), 0) AS by_ip
+         FROM login_attempts
+         WHERE success = 0 AND attempted_at > NOW() - INTERVAL 15 MINUTE'
+    );
+    $stmt->execute([$email, $ip ?? '']);
+    $fails = $stmt->fetch();
+    if ((int) $fails['by_email'] === MAX_FAILS_PER_EMAIL || (int) $fails['by_ip'] === MAX_FAILS_PER_IP) {
+        log_activity(null, 'system', 'login_locked', $userId === null ? null : 'user', $userId,
+            ['by' => (int) $fails['by_email'] === MAX_FAILS_PER_EMAIL ? 'email' : 'network']);
+    }
     json_response(['error' => 'Email or password is incorrect.'], 401);
 }
 
@@ -74,7 +85,6 @@ if ($user['role'] === 'customer') {
 }
 
 record_attempt($email, $ip, true);
-log_activity((int) $user['id'], $user['role'], 'login', 'user', (int) $user['id']);
 
 json_response([
     'ok' => true,

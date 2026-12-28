@@ -41,7 +41,7 @@ $(function () {
     }
     if (user.role === 'merchant' || user.role === 'rider') {
       return user.status === 'active'
-        ? [{ label: 'Dashboard', href: user.role + '.html' }, { label: 'Earnings', href: 'earnings.html' }]
+        ? [{ label: user.role === 'rider' ? 'Deliver' : 'Dashboard', href: user.role + '.html' }, { label: 'Earnings', href: 'earnings.html' }]
         : [{ label: 'Application status', href: 'application-status.html' }];
     }
     return [{ label: 'Your orders', href: 'orders.html' }];

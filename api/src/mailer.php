@@ -138,6 +138,27 @@ function send_reset_email(string $to, string $name, string $token): void
         . "Gursha\n");
 }
 
+// Creates a one-time reset link and emails it. Only the hash of the 32 random bytes is stored,
+// and a new link replaces any older unused one. If the email cannot be sent, the link is cancelled.
+function issue_reset_link(int $userId, string $email, string $name): void
+{
+    $pdo = db();
+    $token = bin2hex(random_bytes(32));
+    $tokenHash = hash('sha256', $token);
+    $pdo->beginTransaction();
+    $pdo->prepare('UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL')->execute([$userId]);
+    $pdo->prepare(
+        'INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (?, ?, NOW() + INTERVAL ' . PASSWORD_RESET_MINUTES . ' MINUTE)'
+    )->execute([$userId, $tokenHash]);
+    $pdo->commit();
+    try {
+        send_reset_email($email, $name, $token);
+    } catch (MailError $e) {
+        $pdo->prepare('UPDATE password_resets SET used_at = NOW() WHERE token_hash = ?')->execute([$tokenHash]);
+        throw $e;
+    }
+}
+
 // Tells the owner their password changed, so a change they didn't make doesn't go unnoticed.
 // A failure here never undoes the change.
 function notify_password_changed(string $to, string $name): void

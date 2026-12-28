@@ -17,10 +17,11 @@ $(function () {
 
   function render(data) {
     current = data;
-    $('#online-label').text(data.is_online ? 'Online' : 'Offline');
+    $('#online-label').text(data.is_online ? 'Online' : 'Go online');
     $('#online-hint').text(VEHICLES[data.vehicle] + ' · ' + (data.is_online
       ? 'The red pin is you. Orders are sorted by how far the pickup is.'
       : 'Go online to see orders near you.'));
+    $('.side-status, #brand-online').prop('hidden', !data.is_online);
     $('#move-position').prop('hidden', !data.is_online);
     $switch.attr('aria-checked', String(data.is_online));
     $(document).trigger('rider:status', [data]);

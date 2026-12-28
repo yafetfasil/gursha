@@ -51,7 +51,7 @@ $(function () {
   // Room taken by the floating cards, so pins never end up hidden underneath them.
   function clearArea() {
     const box = document.getElementById('rider-map').getBoundingClientRect();
-    const status = document.querySelector('.rider-status').getBoundingClientRect();
+    const status = document.querySelector('.rider-controls').getBoundingClientRect();
     const sheet = document.getElementById('rider-sheet').getBoundingClientRect();
     const sheetBelow = sheet.left - box.left < 10;
     return {
@@ -75,7 +75,12 @@ $(function () {
     }
   }
 
-  function select(ref) {
+  // On phones the cards sit side by side and are swiped; on computers they are a list.
+  function swiping() {
+    return getComputedStyle($list[0]).overflowX === 'auto';
+  }
+
+  function select(ref, scrollCard) {
     $list.find('.available-card').each(function () {
       $(this).toggleClass('is-selected', $(this).attr('data-ref') === ref);
     });
@@ -83,10 +88,36 @@ $(function () {
       $(pins[key].getElement()).toggleClass('is-selected', key === ref);
     });
     const $card = $list.find('.available-card[data-ref="' + ref + '"]');
-    if ($card.length) {
-      $card[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if ($card.length && scrollCard !== false) {
+      $card[0].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     }
   }
+
+  // Swiping to a card selects it and brings its pin into view.
+  let settle = null;
+  $list.on('scroll', function () {
+    if (!swiping()) {
+      return;
+    }
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      const middle = $list[0].getBoundingClientRect().left + $list[0].clientWidth / 2;
+      let best = null;
+      let bestGap = Infinity;
+      $list.find('.available-card').each(function () {
+        const box = this.getBoundingClientRect();
+        const gap = Math.abs(box.left + box.width / 2 - middle);
+        if (gap < bestGap) {
+          bestGap = gap;
+          best = $(this).attr('data-ref');
+        }
+      });
+      if (best && pins[best]) {
+        select(best, false);
+        map.panInside(pins[best].getLatLng(), clearArea());
+      }
+    }, 120);
+  });
 
   function renderActive(order) {
     $('#delivery-panel').prop('hidden', false);
@@ -121,6 +152,8 @@ $(function () {
   function renderAvailable(orders) {
     $('#delivery-panel').prop('hidden', true);
     $('#available-panel').prop('hidden', false);
+    // The list is redrawn on every refresh; keep the rider's place in it.
+    const keep = { ref: $list.find('.is-selected').attr('data-ref'), left: $list.scrollLeft() };
     $list.empty();
     layer.clearLayers();
     Object.keys(pins).forEach(function (key) { delete pins[key]; });
@@ -147,6 +180,12 @@ $(function () {
     });
     frame(orders.map(function (order) { return [order.lat, order.lng]; }),
       'list:' + orders.map(function (order) { return order.ref; }).join(','));
+    $list.scrollLeft(keep.left);
+    if (keep.ref && pins[keep.ref]) {
+      select(keep.ref, false);
+    } else if (swiping() && orders.length > 0) {
+      select(orders[0].ref, false);
+    }
   }
 
   function load() {
@@ -200,13 +239,6 @@ $(function () {
     if (pins[ref]) {
       map.panInside(pins[ref].getLatLng(), clearArea());
     }
-  });
-
-  // Phones: the list is a sheet over the map that can be pulled up.
-  $('#sheet-toggle').on('click', function () {
-    const expanded = $(this).attr('aria-expanded') !== 'true';
-    $(this).attr('aria-expanded', String(expanded));
-    $('#rider-sheet').toggleClass('is-expanded', expanded);
   });
 
   $list.on('click', '.js-claim', function () {

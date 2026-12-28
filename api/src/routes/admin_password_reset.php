@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// POST /api/admin/users/{id}/reset-password (BR-92 to BR-94). There is no email reset: Azure
-// blocks outgoing mail for student subscriptions and a DuckDNS name cannot carry SPF/DKIM.
+// POST /api/admin/users/{id}/reset-password (BR-92 to BR-94): the fallback for someone who can no
+// longer open their email (the normal way is the emailed link, admin_reset_link.php).
 // The admin first confirms the person through the phone number already on the account. The
 // temporary password is random, shown once, valid for 24 hours and must be replaced at the
 // next login. Every session of that account ends at once (session_epoch + 1), and the reset is

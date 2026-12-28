@@ -46,7 +46,6 @@ if (isset($params[0])) {
     if ($changes !== []) {
         $stmt = db()->prepare('UPDATE menu_items SET category_id = ?, name = ?, description = ?, price_cents = ? WHERE id = ?');
         $stmt->execute([$new['category_id'], $new['name'], $description, $new['price_cents'], (int) $item['id']]);
-        log_activity($user['id'], 'merchant', 'item_updated', 'item', (int) $item['id'], $changes);
     }
     json_response(['ok' => true, 'id' => (int) $item['id']]);
 }
@@ -56,6 +55,5 @@ $stmt = db()->prepare(
 );
 $stmt->execute([$restaurant['id'], $new['category_id'], $new['name'], $description, $new['price_cents']]);
 $id = (int) db()->lastInsertId();
-log_activity($user['id'], 'merchant', 'item_created', 'item', $id, ['name' => $new['name'], 'price_cents' => $new['price_cents']]);
 
 json_response(['ok' => true, 'id' => $id], 201);

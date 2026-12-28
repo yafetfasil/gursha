@@ -52,22 +52,11 @@ if ($user === false) {
     if ($refusal !== null) {
         log_activity($userId, $user['role'], 'password_reset_refused', 'user', $userId, ['reason' => $refusal]);
     } else {
-        // 32 random bytes; only the hash is stored. A new link replaces any older unused one.
-        $token = bin2hex(random_bytes(32));
-        $tokenHash = hash('sha256', $token);
-        $pdo->beginTransaction();
-        $pdo->prepare('UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND used_at IS NULL')->execute([$userId]);
-        $pdo->prepare(
-            'INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (?, ?, NOW() + INTERVAL ' . PASSWORD_RESET_MINUTES . ' MINUTE)'
-        )->execute([$userId, $tokenHash]);
-        $pdo->commit();
-
         try {
-            send_reset_email($email, $user['name'], $token);
+            issue_reset_link($userId, $email, $user['name']);
             log_activity($userId, $user['role'], 'password_reset_requested', 'user', $userId);
         } catch (MailError $e) {
             error_log('Reset email failed: ' . $e->getMessage());
-            $pdo->prepare('UPDATE password_resets SET used_at = NOW() WHERE token_hash = ?')->execute([$tokenHash]);
             log_activity($userId, $user['role'], 'password_reset_email_failed', 'user', $userId);
         }
     }

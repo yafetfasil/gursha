@@ -15,7 +15,6 @@ if (isset($params[0])) {
     $category = own_category($restaurant['id'], (int) $params[0]);
     if ($category['name'] !== $name) {
         db()->prepare('UPDATE menu_categories SET name = ? WHERE id = ?')->execute([$name, $category['id']]);
-        log_activity($user['id'], 'merchant', 'category_renamed', 'category', $category['id'], ['from' => $category['name'], 'to' => $name]);
     }
     json_response(['ok' => true, 'id' => $category['id']]);
 }
@@ -28,6 +27,5 @@ $position = (int) $stmt->fetchColumn();
 $stmt = db()->prepare('INSERT INTO menu_categories (restaurant_id, name, position) VALUES (?, ?, ?)');
 $stmt->execute([$restaurant['id'], $name, $position]);
 $id = (int) db()->lastInsertId();
-log_activity($user['id'], 'merchant', 'category_created', 'category', $id, ['name' => $name]);
 
 json_response(['ok' => true, 'id' => $id], 201);

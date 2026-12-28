@@ -112,7 +112,7 @@ $(function () {
     const $side = $('<aside class="side-nav"></aside>');
     $('<a class="side-brand"></a>').attr('href', config.items[0].href)
       .append('<span class="side-brand-name">Gursha <span class="side-brand-amharic" lang="am">ጉርሻ</span></span>',
-        $('<span class="side-brand-area"></span>').text(config.label))
+        $('<span class="side-brand-area"></span>').text(config.label).append(' <span class="online-dot side-status" hidden>Online</span>'))
       .appendTo($side);
     const $list = $('<nav class="side-list" aria-label="Sections"></nav>').appendTo($side);
     config.items.forEach(function (item) {

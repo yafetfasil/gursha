@@ -30,7 +30,6 @@ try {
     $stmt->execute([$name, $email, $phone === '' ? null : $phone, $hash]);
     $userId = (int) $pdo->lastInsertId();
 
-    log_activity($userId, 'customer', 'register', 'user', $userId);
     $pdo->commit();
 } catch (PDOException $e) {
     $pdo->rollBack();

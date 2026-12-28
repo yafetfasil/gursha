@@ -9,8 +9,5 @@ $user = require_user(['customer']);
 $stmt = db()->prepare('DELETE FROM customer_addresses WHERE user_id = ?');
 $stmt->execute([$user['id']]);
 unset($_SESSION['delivery']);
-if ($stmt->rowCount() > 0) {
-    log_activity($user['id'], 'customer', 'saved_address_removed', 'user', $user['id']);
-}
 
 json_response(['ok' => true]);
