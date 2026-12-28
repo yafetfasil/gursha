@@ -50,6 +50,7 @@ $(function () {
       $('[data-count="' + status + '"]').text(counts[status]);
       $('[data-empty="' + status + '"]').prop('hidden', counts[status] > 0);
     });
+    $(document).trigger('gursha:new-orders', [counts.placed]);
     document.title = counts.placed > 0 ? '(' + counts.placed + ') New orders · ' + baseTitle : baseTitle;
   }
 

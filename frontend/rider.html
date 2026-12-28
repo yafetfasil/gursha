@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
-<body class="theme-partner">
+<body class="theme-partner" data-area="rider">
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="rider.html">
@@ -20,14 +20,11 @@
     </nav>
   </header>
 
-  <main class="container area">
-    <div class="area-head">
-      <h1 class="page-title" id="r-name">Rider</h1>
-      <span class="status-badge" id="r-status">Loading…</span>
-    </div>
-    <p class="muted" id="r-hint"></p>
+  <main class="rider-stage">
+    <h1 class="visually-hidden">Deliver</h1>
+    <div class="rider-map" id="rider-map" role="region" aria-label="Map of you and the orders near you"></div>
 
-    <section class="panel switch-panel" aria-labelledby="online-label">
+    <section class="rider-status" aria-labelledby="online-label">
       <div>
         <h2 id="online-label">Offline</h2>
         <p class="muted" id="online-hint">Go online to see orders near you.</p>
@@ -38,54 +35,58 @@
       </button>
     </section>
 
-    <p class="form-ok" id="rider-flash" role="status" hidden></p>
-    <p class="form-error" id="rider-error" role="alert" hidden></p>
+    <div class="rider-sheet" id="rider-sheet">
+      <button class="sheet-handle" id="sheet-toggle" type="button" aria-expanded="false" aria-controls="rider-sheet">
+        <span class="visually-hidden">Show more of the list</span>
+      </button>
+      <p class="form-ok" id="rider-flash" role="status" hidden></p>
+      <p class="form-error" id="rider-error" role="alert" hidden></p>
 
-    <section class="panel" id="delivery-panel" aria-labelledby="delivery-title" hidden>
-      <div class="area-head">
-        <h2 id="delivery-title">Current delivery</h2>
-        <span class="status-badge is-live" id="d-status"></span>
-      </div>
-      <div class="delivery-stops">
-        <div class="delivery-stop">
-          <p class="stop-label">Pick up</p>
-          <p class="stop-name" id="d-restaurant"></p>
-          <p class="muted" id="d-restaurant-address"></p>
+      <section id="delivery-panel" aria-labelledby="delivery-title" hidden>
+        <div class="area-head">
+          <h2 id="delivery-title">Current delivery</h2>
+          <span class="status-badge is-live" id="d-status"></span>
         </div>
-        <div class="delivery-stop">
-          <p class="stop-label">Deliver to</p>
-          <p class="stop-name" id="d-customer"></p>
-          <p id="d-address"></p>
-          <p class="muted" id="d-notes"></p>
+        <div class="delivery-stops">
+          <div class="delivery-stop">
+            <p class="stop-label">Pick up</p>
+            <p class="stop-name" id="d-restaurant"></p>
+            <p class="muted" id="d-restaurant-address"></p>
+          </div>
+          <div class="delivery-stop">
+            <p class="stop-label">Deliver to</p>
+            <p class="stop-name" id="d-customer"></p>
+            <p id="d-address"></p>
+            <p class="muted" id="d-notes"></p>
+          </div>
         </div>
-      </div>
-      <div class="delivery-map" id="delivery-map" role="region" aria-label="Map of the pickup and drop-off"></div>
-      <p class="delivery-summary" id="d-summary"></p>
-      <div class="delivery-actions">
-        <button class="btn btn-secondary" id="d-call" type="button">Call customer</button>
-        <button class="btn btn-primary" id="d-next" type="button"></button>
-      </div>
-      <button class="link-btn" id="d-release" type="button" hidden>Release this order</button>
-    </section>
+        <p class="delivery-summary" id="d-summary"></p>
+        <div class="delivery-actions">
+          <button class="btn btn-secondary" id="d-call" type="button">Call customer</button>
+          <button class="btn btn-primary" id="d-next" type="button"></button>
+        </div>
+        <button class="link-btn" id="d-release" type="button" hidden>Release this order</button>
+      </section>
 
-    <section class="panel" id="available-panel" aria-labelledby="available-title">
-      <h2 id="available-title">Available orders</h2>
-      <p class="muted" id="available-hint">Go online to see orders near you.</p>
-      <div class="available-list" id="available-list"></div>
-      <template id="available-template">
-        <article class="available-card">
-          <div class="available-main">
-            <p class="available-restaurant"></p>
-            <p class="available-meta"></p>
-            <p class="available-status"></p>
-          </div>
-          <div class="available-side">
-            <p class="available-earning"></p>
-            <button class="btn btn-primary js-claim" type="button">Take order</button>
-          </div>
-        </article>
-      </template>
-    </section>
+      <section id="available-panel" aria-labelledby="available-title">
+        <h2 id="available-title">Orders near you</h2>
+        <p class="muted" id="available-hint">Go online to see orders near you.</p>
+        <div class="available-list" id="available-list"></div>
+        <template id="available-template">
+          <article class="available-card">
+            <div class="available-main">
+              <p class="available-restaurant"></p>
+              <p class="available-meta"></p>
+              <p class="available-status"></p>
+            </div>
+            <div class="available-side">
+              <p class="available-earning"></p>
+              <button class="btn btn-primary js-claim" type="button">Take order</button>
+            </div>
+          </article>
+        </template>
+      </section>
+    </div>
   </main>
 
   <dialog class="address-dialog" id="position-dialog" aria-labelledby="position-title">
@@ -118,6 +119,7 @@
   <script src="js/api.js"></script>
   <script src="js/header.js"></script>
   <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/area-nav.js"></script>
   <script src="js/rider.js"></script>
   <script src="js/rider-orders.js"></script>
 </body>

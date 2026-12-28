@@ -66,7 +66,7 @@ $(function () {
     }
     role = value;
     $('#brand-area').text(AREAS[role]);
-    $('#brand-link, #back-link').attr('href', role + '.html');
+    $('#brand-link').attr('href', role + '.html');
   }
 
   function renderWeek(data) {

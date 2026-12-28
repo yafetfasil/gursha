@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
-<body class="theme-partner">
+<body class="theme-partner" data-area="merchant">
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
       <a class="brand" href="merchant.html">
@@ -26,26 +26,22 @@
     </div>
     <p class="muted" id="m-visibility"></p>
 
-    <nav class="chips area-nav" aria-label="Sections">
-      <a class="chip" href="#orders">Orders</a>
-      <a class="chip" href="#menu">Menu</a>
-      <a class="chip" href="#hours">Hours</a>
-      <a class="chip" href="#profile">Profile</a>
-    </nav>
-
-    <section class="panel switch-panel" id="orders-switch" aria-labelledby="switch-label">
-      <div>
-        <h2 id="switch-label">Taking orders</h2>
-        <p class="muted" id="switch-hint">Pause when the kitchen is overloaded. Customers see “Not taking orders right now”.</p>
+    <section class="panel" id="orders" data-view="orders" aria-labelledby="orders-title">
+      <div class="orders-head">
+        <div>
+          <h2 id="orders-title">Orders</h2>
+          <p class="muted" id="orders-updated">Updates every 15 seconds.</p>
+        </div>
+        <div class="taking" id="orders-switch">
+        <div>
+          <p class="taking-label" id="switch-label">Taking orders</p>
+          <p class="taking-hint" id="switch-hint">Pause when the kitchen is overloaded.</p>
+        </div>
+        <button class="switch" id="taking-orders" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label">
+          <span class="switch-knob" aria-hidden="true"></span>
+        </button>
       </div>
-      <button class="switch" id="taking-orders" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label">
-        <span class="switch-knob" aria-hidden="true"></span>
-      </button>
-    </section>
-
-    <section class="panel" id="orders" aria-labelledby="orders-title">
-      <h2 id="orders-title">Orders</h2>
-      <p class="muted" id="orders-updated">Updates every 15 seconds.</p>
+      </div>
       <p class="form-error" id="orders-error" role="alert" hidden></p>
       <div class="order-board">
         <div class="order-col">
@@ -78,7 +74,7 @@
       </template>
     </section>
 
-    <section class="panel" id="menu" aria-labelledby="menu-title">
+    <section class="panel" id="menu" data-view="menu" aria-labelledby="menu-title">
       <h2 id="menu-title">Menu</h2>
       <p class="muted">Group dishes into sections. A sold-out dish stays on the menu, greyed out.</p>
       <p class="form-error" id="menu-error" role="alert" hidden></p>
@@ -119,7 +115,7 @@
       </template>
     </section>
 
-    <section class="panel" id="hours" aria-labelledby="hours-title">
+    <section class="panel" id="hours" data-view="hours" aria-labelledby="hours-title">
       <h2 id="hours-title">Opening hours</h2>
       <p class="muted">Italian time. Untick a day to close it. Up to two periods a day, for example lunch and dinner.</p>
       <form id="hours-form" action="#" method="post" novalidate>
@@ -146,7 +142,7 @@
       </template>
     </section>
 
-    <section class="panel" id="profile" aria-labelledby="profile-title">
+    <section class="panel" id="profile" data-view="profile" aria-labelledby="profile-title">
       <h2 id="profile-title">Profile</h2>
       <p class="muted">Changes go live straight away.</p>
       <form class="cover-form" id="cover-form" action="#" method="post" enctype="multipart/form-data" novalidate>
@@ -278,6 +274,7 @@
   <script src="js/jquery-3.7.1.min.js"></script>
   <script src="js/api.js"></script>
   <script src="js/header.js"></script>
+  <script src="js/area-nav.js"></script>
   <script src="js/merchant.js"></script>
   <script src="js/merchant-hours.js"></script>
   <script src="js/merchant-menu.js"></script>

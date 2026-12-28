@@ -17,12 +17,10 @@ $(function () {
 
   function render(data) {
     current = data;
-    $('#r-name').text(data.name);
-    $('#r-status').text(data.is_online ? 'Online' : 'Offline')
-      .removeClass('is-live is-off').addClass(data.is_online ? 'is-live' : 'is-off');
-    $('#r-hint').text(VEHICLES[data.vehicle] + ' · ' + (data.is_online ? 'You can take orders now.' : 'You are not taking orders.'));
     $('#online-label').text(data.is_online ? 'Online' : 'Offline');
-    $('#online-hint').text(data.is_online ? 'Orders are sorted by how far the pickup is from you.' : 'Go online to see orders near you.');
+    $('#online-hint').text(VEHICLES[data.vehicle] + ' · ' + (data.is_online
+      ? 'The red pin is you. Orders are sorted by how far the pickup is.'
+      : 'Go online to see orders near you.'));
     $('#move-position').prop('hidden', !data.is_online);
     $switch.attr('aria-checked', String(data.is_online));
     $(document).trigger('rider:status', [data]);
@@ -149,7 +147,7 @@ $(function () {
       } else if (xhr.status === 403) {
         window.location.href = 'application-status.html';
       } else {
-        $('#r-status').text(Gursha.errorMessage(xhr));
+        showError(Gursha.errorMessage(xhr));
       }
     });
 });

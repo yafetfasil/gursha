@@ -19,9 +19,9 @@
   --color-bg-translucent: rgba(250, 246, 239, 0.8);
   --color-ochre: #C99A2E;
   --color-backdrop: rgba(20, 33, 27, 0.45);
-  --color-partner-bg: #F3F1EA;   /* partner area header: the tibeb's cream */
-  --color-indigo: #1F2A44;       /* tibeb thread */
-  --color-charcoal: #1D1D1F;
+  --color-indigo: #161E31;       /* tibeb thread */
+  --color-charcoal: #141416;
+  --color-rider: #0B2224;        /* rider area: deep teal */
 
   /* Status labels: the same three meanings in every area, always with a word */
   --color-ok: #2E6B4A;           /* open, done, on the way */
@@ -48,6 +48,7 @@
   --text-3xl: 3rem;       /* 48px */
   --text-hero: 4rem;      /* 64px */
   --weight-regular: 400;
+  --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
   --leading-tight: 1.05;
@@ -80,7 +81,3 @@
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --duration: 250ms;
 }
-
-/* Work areas keep their own button colour until their redesign */
-.theme-partner { --color-button: var(--color-indigo); }
-.theme-admin { --color-button: var(--color-charcoal); }

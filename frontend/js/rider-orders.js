@@ -14,35 +14,78 @@ $(function () {
   let online = false;
   let active = null;
   let timer = null;
-  let map = null;
-  let layer = null;
+  // One map for the whole page: the rider (red), the orders nearby, or the current pickup and drop-off.
+  const START_VIEW = { center: [38.1938, 15.5540], zoom: 13 };
+  const map = L.map('rider-map', { zoomControl: false }).setView(START_VIEW.center, START_VIEW.zoom);
+  L.control.zoom({ position: 'bottomleft' }).addTo(map);
+  map.attributionControl.setPosition('bottomleft');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+  let me = null;
+  let meMarker = null;
+  let shownKey = '';
+  const pins = {};
 
-  function showError(message) {
-    $flash.prop('hidden', true);
-    $error.text(message).prop('hidden', false);
+  // Pins are drawn from fixed text and prices only; names go in the title attribute.
+  function pin(html, className, title, latlng) {
+    return L.marker(latlng, {
+      title: title,
+      icon: L.divIcon({ className: 'map-pin ' + className, html: html, iconSize: [0, 0], iconAnchor: [0, 0] })
+    });
   }
 
-  function showFlash(message) {
-    $error.prop('hidden', true);
-    $flash.text(message).prop('hidden', false);
-  }
-
-  function drawMap(order) {
-    if (map === null) {
-      map = L.map('delivery-map', { scrollWheelZoom: false });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(map);
-      layer = L.layerGroup().addTo(map);
+  function drawMe() {
+    if (meMarker) {
+      meMarker.remove();
+      meMarker = null;
     }
-    map.invalidateSize();
-    layer.clearLayers();
-    const pickup = [order.restaurant.lat, order.restaurant.lng];
-    const dropoff = [order.customer.lat, order.customer.lng];
-    L.marker(pickup, { title: 'Pick up: ' + order.restaurant.name }).addTo(layer);
-    L.marker(dropoff, { title: 'Deliver to ' + order.customer.first_name }).addTo(layer);
-    map.fitBounds([pickup, dropoff], { padding: [32, 32], maxZoom: 16 });
+    if (me) {
+      meMarker = pin('<span class="map-me"></span><span class="map-me-label">You are here</span>', 'is-me', 'You are here', me)
+        .setZIndexOffset(1000).addTo(map);
+    }
+  }
+
+  // Room taken by the floating cards, so pins never end up hidden underneath them.
+  function clearArea() {
+    const box = document.getElementById('rider-map').getBoundingClientRect();
+    const status = document.querySelector('.rider-status').getBoundingClientRect();
+    const sheet = document.getElementById('rider-sheet').getBoundingClientRect();
+    const sheetBelow = sheet.left - box.left < 10;
+    return {
+      paddingTopLeft: [40, status.bottom - box.top + 40],
+      paddingBottomRight: sheetBelow ? [40, box.bottom - sheet.top + 60] : [box.right - sheet.left + 40, 40],
+      maxZoom: 16
+    };
+  }
+
+  // Frame the points once per change, so the 15-second refresh never moves the map under the rider's finger.
+  function frame(points, key) {
+    if (key === shownKey) {
+      return;
+    }
+    shownKey = key;
+    const all = me ? points.concat([me]) : points;
+    if (all.length > 0) {
+      map.fitBounds(all, clearArea());
+    } else {
+      map.setView(START_VIEW.center, START_VIEW.zoom);
+    }
+  }
+
+  function select(ref) {
+    $list.find('.available-card').each(function () {
+      $(this).toggleClass('is-selected', $(this).attr('data-ref') === ref);
+    });
+    Object.keys(pins).forEach(function (key) {
+      $(pins[key].getElement()).toggleClass('is-selected', key === ref);
+    });
+    const $card = $list.find('.available-card[data-ref="' + ref + '"]');
+    if ($card.length) {
+      $card[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
   }
 
   function renderActive(order) {
@@ -66,15 +109,24 @@ $(function () {
       $next.text('Delivered').prop('disabled', false).data('action', 'delivered');
     }
     $('#d-release').prop('hidden', order.status === 'picked_up');
-    drawMap(order);
+
+    layer.clearLayers();
+    const pickup = [order.restaurant.lat, order.restaurant.lng];
+    const dropoff = [order.customer.lat, order.customer.lng];
+    pin('<span class="map-tag is-pickup">Pick up</span>', '', 'Pick up: ' + order.restaurant.name, pickup).addTo(layer);
+    pin('<span class="map-tag is-dropoff">Drop-off</span>', '', 'Deliver to ' + order.customer.first_name, dropoff).addTo(layer);
+    frame([pickup, dropoff], 'active:' + order.ref + ':' + order.status);
   }
 
   function renderAvailable(orders) {
     $('#delivery-panel').prop('hidden', true);
     $('#available-panel').prop('hidden', false);
     $list.empty();
+    layer.clearLayers();
+    Object.keys(pins).forEach(function (key) { delete pins[key]; });
     if (!online) {
       $('#available-hint').text('Go online to see orders near you.');
+      frame([], 'offline');
       return;
     }
     $('#available-hint').text(orders.length === 0
@@ -89,7 +141,12 @@ $(function () {
       $card.find('.available-status').text(STATUS_TEXT[order.status] + ' · ' + order.items + (order.items === 1 ? ' item' : ' items'));
       $card.find('.available-earning').text(Gursha.euros(order.earning_cents));
       $list.append($card);
+      pins[order.ref] = pin('<span class="map-tag">' + Gursha.euros(order.earning_cents) + '</span>', '', order.restaurant, [order.lat, order.lng])
+        .on('click', function () { select(order.ref); })
+        .addTo(layer);
     });
+    frame(orders.map(function (order) { return [order.lat, order.lng]; }),
+      'list:' + orders.map(function (order) { return order.ref; }).join(','));
   }
 
   function load() {
@@ -128,7 +185,28 @@ $(function () {
 
   $(document).on('rider:status', function (event, data) {
     online = data.is_online;
+    me = data.is_online && data.lat !== null ? [data.lat, data.lng] : null;
+    shownKey = '';
+    drawMe();
     load().always(schedule);
+  });
+
+  $list.on('click', '.available-card', function (event) {
+    if ($(event.target).closest('.js-claim').length) {
+      return;
+    }
+    const ref = $(this).attr('data-ref');
+    select(ref);
+    if (pins[ref]) {
+      map.panInside(pins[ref].getLatLng(), clearArea());
+    }
+  });
+
+  // Phones: the list is a sheet over the map that can be pulled up.
+  $('#sheet-toggle').on('click', function () {
+    const expanded = $(this).attr('aria-expanded') !== 'true';
+    $(this).attr('aria-expanded', String(expanded));
+    $('#rider-sheet').toggleClass('is-expanded', expanded);
   });
 
   $list.on('click', '.js-claim', function () {

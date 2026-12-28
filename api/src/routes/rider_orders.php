@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 // GET /api/rider/orders: the rider's current delivery, or the orders they can claim.
 // BR-50: customer details only for the rider's own active delivery, never the phone number.
-// BR-52/72: available orders only while online, with areas (not exact addresses), distance and earnings.
+// BR-52/72: available orders only while online, with areas (not exact addresses), distance and earnings;
+// their map pins sit on the restaurant, never on the customer.
 
 $user = require_user(['rider']);
 
@@ -68,6 +69,8 @@ if ($active === null && (bool) $profile['is_online'] && $profile['lat'] !== null
             'dropoff_area'   => trim($order['postcode'] . ' ' . $order['city']),
             'distance_m'     => (int) $order['distance_m'],
             'pickup_m'       => (int) round(haversine_m((float) $profile['lat'], (float) $profile['lng'], (float) $order['lat'], (float) $order['lng'])),
+            'lat'            => (float) $order['lat'],
+            'lng'            => (float) $order['lng'],
             'earning_cents'  => (int) $order['delivery_fee_cents'],
             'items'          => (int) $order['items'],
         ];
