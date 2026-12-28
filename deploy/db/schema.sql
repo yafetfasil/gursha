@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS restaurants (
   description VARCHAR(500) NULL,
   cuisine VARCHAR(50) NOT NULL,
   image_path VARCHAR(255) NULL,
+  hero_image_path VARCHAR(255) NULL,   -- wide photo for the home page slider and page header
   address VARCHAR(255) NOT NULL,
   lat DECIMAL(9,6) NOT NULL,
   lng DECIMAL(9,6) NOT NULL,

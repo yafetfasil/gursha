@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="18" viewBox="0 0 36 18">
+  <!-- Tibeb band: flared Ethiopian-style crosses and small diamonds between gold edges. Transparent, so it sits inside the glass header. One repeat; CSS tiles it. -->
+  <rect width="36" height="1.2" fill="#E9C46A"/><rect y="16.8" width="36" height="1.2" fill="#E9C46A"/><polygon points="7.60,7.60 5.90,4.00 12.10,4.00 10.40,7.60 14.00,5.90 14.00,12.10 10.40,10.40 12.10,14.00 5.90,14.00 7.60,10.40 4.00,12.10 4.00,5.90" fill="#E9C46A"/><polygon points="9,7.9 10.1,9 9,10.1 7.9,9" fill="#23382E"/><polygon points="27,6.8 29.2,9 27,11.2 24.8,9" fill="#E9C46A"/><polygon points="27,8.1 27.9,9 27,9.9 26.1,9" fill="#A8492A"/>
+</svg>

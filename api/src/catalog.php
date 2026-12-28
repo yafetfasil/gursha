@@ -51,7 +51,7 @@ function fetch_restaurants(?int $onlyId = null): array
     $time = $now->format('H:i:s');
     $location = delivery_location();
 
-    $sql = "SELECT r.id, r.name, r.description, r.cuisine, r.image_path, r.address,
+    $sql = "SELECT r.id, r.name, r.description, r.cuisine, r.image_path, r.hero_image_path, r.address,
                    r.lat, r.lng, r.min_order_cents, r.prep_minutes, r.is_paused,
                    EXISTS (SELECT 1 FROM opening_hours h
                            WHERE h.restaurant_id = r.id AND h.weekday = ?
@@ -82,6 +82,7 @@ function fetch_restaurants(?int $onlyId = null): array
             'description'     => $row['description'],
             'cuisine'         => $row['cuisine'],
             'image'           => $row['image_path'],
+            'hero_image'      => $row['hero_image_path'],
             'address'         => $row['address'],
             'min_order_cents' => (int) $row['min_order_cents'],
             'prep_minutes'    => (int) $row['prep_minutes'],

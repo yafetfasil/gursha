@@ -24,7 +24,7 @@
 
 /* Header: a colour bar with the mesob weave underneath. Each area sets its own colours below. */
 .site-header {
-  --header-bg: var(--color-brand);
+  --header-bg: rgba(35, 56, 46, 0.82);   /* the brand green, see-through */
   --header-fg: var(--color-on-dark);
   --header-muted: var(--color-on-dark-muted);
   --header-accent: var(--color-gold);
@@ -32,12 +32,16 @@
   --header-chip-hover: rgba(250, 246, 239, 0.22);
   position: sticky; top: 0; z-index: 10;
   background: var(--header-bg); color: var(--header-fg);
+  /* glass: what scrolls underneath shows through, blurred */
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 .site-header::after {
   content: "";
   display: block;
-  height: 6px;
-  background: url("../img/weave.svg") repeat-x top left / 24px 12px;
+  height: 18px;
+  background: url("../img/tibeb-cross.svg") repeat-x top left / 36px 18px;
 }
 .site-header :focus-visible { outline-color: var(--header-accent); }
 .nav {
@@ -182,8 +186,8 @@
 .site-footer::before {
   content: "";
   display: block;
-  height: 6px;
-  background: url("../img/weave.svg") repeat-x top left / 24px 12px;
+  height: 18px;
+  background: url("../img/tibeb-cross.svg") repeat-x top left / 36px 18px;
 }
 .site-footer .muted { color: var(--color-on-dark-muted); }
 .footer-inner {
@@ -234,19 +238,17 @@
 
 /* Restaurant page: the cover photo under a green veil, facts as pills */
 .restaurant-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--color-brand); color: var(--color-on-dark); }
+/* Pages that open with a photo let it run up under the glass header (header height on top of the page's own spacing) */
+.hero-photo, .restaurant-hero { margin-top: -86px; padding-top: 86px; }
+@media (max-width: 600px) { .hero-photo, .restaurant-hero { margin-top: -146px; padding-top: 146px; } }
 .restaurant-hero::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
   /* dark only behind the text on the left, so the photo keeps its own colours */
   background: linear-gradient(90deg, rgba(var(--photo-shade), 0.82) 0%, rgba(var(--photo-shade), 0.6) 50%, rgba(var(--photo-shade), 0.15) 100%);
 }
-.restaurant-hero::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: 6px;
-  background: url("../img/weave.svg") repeat-x top left / 24px 12px;
-}
 .cover-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.restaurant-hero:not(.has-photo)::before { content: none; }  /* plain green when there is no wide photo */
 .restaurant-hero-inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding-block: var(--space-12) var(--space-12); }
 .restaurant-hero .back-link { margin: 0; color: var(--color-on-dark-muted); }
 .restaurant-hero .back-link:hover { color: var(--color-on-dark); }
@@ -630,6 +632,7 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
   --header-chip-hover: var(--color-hairline);
 }
 .theme-admin .site-header { --header-bg: var(--color-card); }
+.theme-admin .site-header::after { height: 6px; background: url("../img/weave.svg") repeat-x top left / 24px 12px; }
 .theme-partner .site-header::after {
   height: 14px;
   background: url("../img/tibeb.svg") repeat-x top left / 28px 14px;
@@ -1134,12 +1137,7 @@ a.user-row:hover { background: var(--color-surface); color: var(--color-text); }
     linear-gradient(90deg, rgba(var(--photo-shade), 0.82) 0%, rgba(var(--photo-shade), 0.6) 50%, rgba(var(--photo-shade), 0.12) 100%);
 }
 .hero-photo h1, .hero-photo .lead, .restaurant-hero h1, .restaurant-sub { text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35); }
-.hero-photo::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: 6px;
-  background: url("../img/weave.svg") repeat-x top left / 24px 12px;
-}
+.hero-photo h1, .restaurant-title { text-wrap: balance; }  /* even line lengths, no single word left on the last line */
 .hero-track {
   position: absolute; inset: 0; z-index: -2;
   display: flex;
@@ -1199,7 +1197,7 @@ a.user-row:hover { background: var(--color-surface); color: var(--color-text); }
   .hero-inner { min-height: 0; padding-block: var(--space-8) var(--space-4); gap: var(--space-3); }
   .hero-photo h1 { font-size: 2.25rem; }
   .hero-photo::before, .restaurant-hero::before {
-    background: linear-gradient(180deg, rgba(var(--photo-shade), 0.55) 0%, rgba(var(--photo-shade), 0.72) 100%);
+    background: linear-gradient(180deg, rgba(var(--photo-shade), 0.4) 0%, rgba(var(--photo-shade), 0.62) 100%);
   }
   .hero-photo .lead { font-size: var(--text-base); }
   .hero-basket { width: 260px; height: 260px; right: -110px; top: 20px; }

@@ -137,7 +137,7 @@ $(function () {
     $laterTitle.text(onlyClosed ? 'Opening later' : 'Not available right now').prop('hidden', later.length === 0);
   }
 
-  // Hero: the photos of nearby restaurants take turns, open ones first.
+  // Hero: the wide photos of nearby restaurants take turns, open ones first.
   const hero = (function () {
     const $track = $('#hero-track');
     const $dots = $('#hero-dots');
@@ -175,7 +175,7 @@ $(function () {
     }
 
     function load(list) {
-      slides = list.filter(function (r) { return r.image; })
+      slides = list.filter(function (r) { return r.hero_image; })
         .sort(function (a, b) { return Gursha.isOrderable(b) - Gursha.isOrderable(a); })
         .slice(0, MAX_SLIDES);
       $track.empty();
@@ -186,7 +186,7 @@ $(function () {
         return;
       }
       slides.forEach(function (r, n) {
-        $('<img class="hero-slide" alt="">').attr('src', r.image).appendTo($track);
+        $('<img class="hero-slide" alt="">').attr('src', r.hero_image).appendTo($track);
         if (slides.length > 1) {
           $('<button class="hero-dot" type="button"></button>')
             .attr('aria-label', 'Show ' + r.name)
