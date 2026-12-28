@@ -928,7 +928,6 @@ textarea.text-field { min-height: 96px; padding-block: var(--space-3); resize: v
 
 /* Rider dashboard: position, current delivery, available orders */
 #move-position { margin-top: var(--space-2); }
-.position-lookup { margin-top: var(--space-4); }
 #use-location { margin-top: var(--space-2); }
 .stop-label { font-size: var(--text-xs); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .stop-name { margin-top: var(--space-1); font-size: var(--text-lg); font-weight: var(--weight-semibold); }
@@ -1339,8 +1338,8 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
   #restaurant { padding-bottom: 96px; }
 }
 
-/* Work areas: side panel on computers, tab bar on phones (built by area-nav.js) */
-.side-nav, .tab-bar { display: none; }
+/* Work areas: side panel on computers, a drawer from the menu button on phones (built by area-nav.js) */
+.side-nav { display: none; }
 .side-icon { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .side-badge {
   margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box;
@@ -1396,34 +1395,6 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
   .has-side .site-header { display: none; }
   .side-nav { display: flex; }
 }
-@media (max-width: 899px) {
-  .has-side { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .tab-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    display: flex; padding: var(--space-2) var(--space-1) calc(var(--space-2) + env(safe-area-inset-bottom));
-    background: var(--area);
-  }
-  .tab-link {
-    flex: 1 1 0; min-width: 0; min-height: 52px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    border: 0; background: none; font: inherit; cursor: pointer;
-    color: rgba(250, 246, 239, 0.62); font-size: 11px; font-weight: var(--weight-semibold);
-  }
-  .tab-link .side-icon { width: 24px; height: 24px; }
-  .tab-link:hover { color: var(--color-on-dark); }
-  .tab-link[aria-current="page"], .tab-more.is-current { color: var(--color-gold); }
-  .tab-link { position: relative; }
-  .tab-link .side-badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; font-size: 10px; }
-  .tab-bar :focus-visible { outline-color: var(--color-gold); }
-}
-.more-list { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-4); }
-.more-link {
-  display: flex; align-items: center; gap: var(--space-3);
-  min-height: 52px; padding: 0 var(--space-4); border-radius: var(--radius-field);
-  color: var(--color-text); font-weight: var(--weight-medium);
-}
-.more-link:hover { background: var(--color-surface); color: var(--color-text); }
-.more-link[aria-current="page"] { background: var(--color-surface); font-weight: var(--weight-semibold); }
 @media (max-width: 600px) { .panel { padding: var(--space-5); } }
 
 /* Work areas: tibeb bands frame the side panel, the mesob emblem sits behind the page title */
@@ -1439,7 +1410,7 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
   height: 18px; transform: translateY(-50%);
   background: url("../img/tibeb-cross.svg") repeat-x top left / 36px 18px;
 }
-.has-side { overflow-x: clip; }
+.has-side { overflow-x: hidden; overflow-x: clip; }
 .has-side main { position: relative; isolation: isolate; }
 .has-side main::before {
   content: ""; position: absolute; top: -70px; right: -150px; z-index: -1;
@@ -1450,6 +1421,8 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
 
 /* Rider: the map fills the page; the power button and the orders float on it as frosted glass */
 .rider-stage { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
+.has-side .rider-stage::before { content: none; }  /* no emblem behind the map */
+@media (min-width: 900px) { .has-side .rider-stage { position: fixed; top: 0; right: 0; bottom: 0; left: 248px; height: auto; } }
 .rider-map { position: absolute; inset: 0; z-index: 0; background: var(--color-surface); }
 .rider-controls { position: absolute; z-index: 2; top: var(--space-6); left: var(--space-6); display: flex; align-items: center; gap: var(--space-3); }
 .power-btn, .map-btn {
@@ -1519,10 +1492,8 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
   font: var(--weight-bold) 12px/1.3 var(--font-sans); white-space: nowrap;
 }
 
-/* Rider on phones: no tab bar (its links are in the account menu); the orders are cards swiped sideways */
+/* Rider on phones: the orders are cards swiped sideways */
 @media (max-width: 899px) {
-  [data-area="rider"] .tab-bar { display: none; }
-  [data-area="rider"].has-side { padding-bottom: 0; }
   .has-side .rider-stage { position: fixed; left: 0; right: 0; top: 82px; bottom: 0; height: auto; }
   .rider-controls { top: var(--space-3); left: var(--space-3); }
   .rider-sheet {
@@ -1587,7 +1558,7 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
 }
 .side-nav.has-photo .side-brand, .side-nav.has-photo .side-link { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55); }
 
-/* Riders on phones: the menu button opens the side panel as a drawer */
+/* Phones: the menu button opens the side panel as a drawer */
 .menu-btn { display: none; }
 @media (max-width: 899px) {
   .nav.has-menu-btn { grid-template-columns: auto 1fr; }
@@ -1599,6 +1570,11 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
   }
   .menu-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .menu-btn:hover { background: rgba(255, 255, 255, 0.1); }
+  .menu-btn { position: relative; }
+  .menu-dot {
+    position: absolute; top: 9px; right: 7px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--color-gold); box-shadow: 0 0 0 2px var(--area);
+  }
   .side-open .side-nav {
     display: flex; position: fixed; inset: 0 auto 0 0; z-index: 40; width: min(300px, 84vw);
     padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));

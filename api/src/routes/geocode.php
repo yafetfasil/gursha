@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // POST /api/geocode: look up an address.
-// purpose=restaurant (partner form) and purpose=rider (rider position) only look up; otherwise
+// purpose=restaurant (partner form) only looks up; otherwise
 // the result also becomes the visitor's delivery address.
 
 $address = input('address');
@@ -21,7 +21,7 @@ if ($place === null) {
     json_response(['error' => "We couldn't find that address. Try adding the street number and city."], 404);
 }
 
-if (!in_array(input('purpose'), ['restaurant', 'rider'], true)) {
+if (input('purpose') !== 'restaurant') {
     remember_delivery($place);
 }
 json_response($place);

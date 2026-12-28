@@ -24,10 +24,39 @@ $(function () {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   const layer = L.layerGroup().addTo(map);
+  // The side panel and fonts can settle after the map starts; measure it again once they have.
+  $(window).on('load', function () { map.invalidateSize(); });
   let me = null;
   let meMarker = null;
   let shownKey = '';
   const pins = {};
+  const MESSAGE_MS = 6000;
+  let messageTimer = null;
+
+  // One message at a time on the sheet; it clears itself after a few seconds.
+  function showMessage($shown, text) {
+    clearTimeout(messageTimer);
+    $error.add($flash).prop('hidden', true);
+    $shown.text(text).prop('hidden', false);
+    messageTimer = setTimeout(clearMessage, MESSAGE_MS);
+  }
+
+  function clearMessage() {
+    clearTimeout(messageTimer);
+    $error.add($flash).prop('hidden', true);
+  }
+
+  function showError(text) {
+    showMessage($error, text);
+  }
+
+  function showFlash(text) {
+    showMessage($flash, text);
+  }
+
+  $(document).on('rider:message', function (event, type, text) {
+    showMessage(type === 'error' ? $error : $flash, text);
+  });
 
   // Pins are drawn from fixed text and prices only; names go in the title attribute.
   function pin(html, className, title, latlng) {
@@ -216,6 +245,7 @@ $(function () {
   }
 
   function act(ref, action, $button) {
+    clearMessage();
     $button.prop('disabled', true);
     return Gursha.post('/api/rider/orders/' + encodeURIComponent(ref) + '/' + action, {})
       .fail(function (xhr) {
@@ -262,8 +292,6 @@ $(function () {
     act(order.ref, action, $(this)).done(function (data) {
       if (action === 'delivered') {
         showFlash('Delivered. You earned ' + Gursha.euros(data.earning_cents) + '.');
-      } else {
-        $flash.prop('hidden', true);
       }
     });
   });

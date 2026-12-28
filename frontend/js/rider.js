@@ -1,19 +1,13 @@
 'use strict';
 
-// Rider dashboard: online switch and position (BR-52). Other rider scripts listen for "rider:status".
+// Rider dashboard: online switch and position (BR-52). The position is the device's location,
+// read once when the rider goes online or taps the locate button. Other rider scripts listen
+// for "rider:status"; messages go out as "rider:message".
 $(function () {
   const VEHICLES = { bicycle: 'Bicycle', scooter: 'Scooter', car: 'Car' };
-  const START_VIEW = { center: [38.1938, 15.5540], zoom: 13 };
-  const STREET_ZOOM = 16;
   const $switch = $('#online-switch');
-  const $error = $('#rider-error');
-  const dialog = document.getElementById('position-dialog');
-  const $positionError = $('#position-error');
-  const $positionStatus = $('#position-status');
-  const $confirm = $('#position-confirm');
+  const $locate = $('#move-position');
   let current = null;
-  let map = null;
-  let marker = null;
 
   function render(data) {
     current = data;
@@ -22,123 +16,72 @@ $(function () {
       ? 'The red pin is you. Orders are sorted by how far the pickup is.'
       : 'Go online to see orders near you.'));
     $('.side-status, #brand-online').prop('hidden', !data.is_online);
-    $('#move-position').prop('hidden', !data.is_online);
+    $locate.prop('hidden', !data.is_online);
     $switch.attr('aria-checked', String(data.is_online));
     $(document).trigger('rider:status', [data]);
   }
 
-  function showError(message) {
-    $error.text(message).prop('hidden', false);
+  function message(type, text) {
+    $(document).trigger('rider:message', [type, text]);
   }
 
-  function pinPlaced(message) {
-    $confirm.prop('disabled', false);
-    $positionStatus.text(message);
-  }
-
-  function createMap() {
-    map = L.map('position-map').setView(START_VIEW.center, START_VIEW.zoom);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-    marker = L.marker(START_VIEW.center, { draggable: true, title: 'You' }).addTo(map);
-    marker.on('dragend', function () {
-      pinPlaced('Pin placed.');
-    });
-    map.on('click', function (event) {
-      marker.setLatLng(event.latlng);
-      pinPlaced('Pin placed.');
-    });
-  }
-
-  function moveTo(lat, lng) {
-    marker.setLatLng([lat, lng]);
-    map.setView([lat, lng], STREET_ZOOM);
-  }
-
-  function openPosition() {
-    $positionError.prop('hidden', true);
-    $error.prop('hidden', true);
-    dialog.showModal();
-    if (map === null) {
-      createMap();
+  function locationError(error) {
+    if (error && error.code === 1) {
+      return 'Gursha needs your location to show orders near you. Allow location for this site in your browser settings, then try again.';
     }
-    map.invalidateSize();
-    if (current && current.lat !== null) {
-      moveTo(current.lat, current.lng);
-      pinPlaced('This is your current position. Move the pin if you are somewhere else.');
+    return 'We could not find your location. Check that location is turned on, then try again.';
+  }
+
+  function busy(on) {
+    $switch.prop('disabled', on);
+    $locate.prop('disabled', on).attr('aria-busy', String(on));
+    $('#online-label').text(on ? 'Finding you…' : (current && current.is_online ? 'Online' : 'Go online'));
+  }
+
+  // Goes online, or moves the rider, to where the device says they are.
+  function shareLocation() {
+    if (!navigator.geolocation) {
+      message('error', 'This browser cannot share your location, so you cannot go online with it.');
+      return;
     }
-    $confirm.text(current && current.is_online ? 'Update my position' : 'Go online here');
+    busy(true);
+    navigator.geolocation.getCurrentPosition(function (position) {
+      Gursha.post('/api/rider/status', {
+        online: '1',
+        lat: position.coords.latitude,
+        lng: position.coords.longitude
+      })
+        .done(function (data) {
+          busy(false);
+          render(data);
+        })
+        .fail(function (xhr) {
+          busy(false);
+          message('error', Gursha.errorMessage(xhr));
+        });
+    }, function (error) {
+      busy(false);
+      message('error', locationError(error));
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
   }
 
   $switch.on('click', function () {
     if ($switch.attr('aria-checked') !== 'true') {
-      openPosition();
+      shareLocation();
       return;
     }
-    $error.prop('hidden', true);
     $switch.prop('disabled', true);
     Gursha.post('/api/rider/status', { online: '0' })
       .done(render)
       .fail(function (xhr) {
-        showError(Gursha.errorMessage(xhr));
+        message('error', Gursha.errorMessage(xhr));
       })
       .always(function () {
         $switch.prop('disabled', false);
       });
   });
 
-  $('#move-position').on('click', openPosition);
-  $('#position-cancel').on('click', function () {
-    dialog.close();
-  });
-
-  $('#use-location').on('click', function () {
-    $positionError.prop('hidden', true);
-    if (!navigator.geolocation) {
-      $positionError.text('Your browser cannot share your location. Search or drag the pin instead.').prop('hidden', false);
-      return;
-    }
-    $positionStatus.text('Finding you…');
-    navigator.geolocation.getCurrentPosition(function (position) {
-      moveTo(position.coords.latitude, position.coords.longitude);
-      pinPlaced('Found you. Move the pin if it is not quite right.');
-    }, function () {
-      $positionStatus.text('');
-      $positionError.text('We could not get your location. Search or drag the pin instead.').prop('hidden', false);
-    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
-  });
-
-  $('#position-lookup').on('submit', function (event) {
-    event.preventDefault();
-    $positionError.prop('hidden', true);
-    Gursha.post('/api/geocode', { address: $('#position-input').val(), purpose: 'rider' })
-      .done(function (place) {
-        moveTo(place.lat, place.lng);
-        pinPlaced(place.label);
-      })
-      .fail(function (xhr) {
-        $positionError.text(Gursha.errorMessage(xhr)).prop('hidden', false);
-      });
-  });
-
-  $confirm.on('click', function () {
-    const pin = marker.getLatLng();
-    const label = $confirm.text();
-    $confirm.prop('disabled', true).text('Saving…');
-    Gursha.post('/api/rider/status', { online: '1', lat: pin.lat, lng: pin.lng })
-      .done(function (data) {
-        dialog.close();
-        render(data);
-      })
-      .fail(function (xhr) {
-        $positionError.text(Gursha.errorMessage(xhr)).prop('hidden', false);
-      })
-      .always(function () {
-        $confirm.prop('disabled', false).text(label);
-      });
-  });
+  $locate.on('click', shareLocation);
 
   $.getJSON('/api/rider/status')
     .done(render)
@@ -148,7 +91,7 @@ $(function () {
       } else if (xhr.status === 403) {
         window.location.href = 'application-status.html';
       } else {
-        showError(Gursha.errorMessage(xhr));
+        message('error', Gursha.errorMessage(xhr));
       }
     });
 });

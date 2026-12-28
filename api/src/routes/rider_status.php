@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 // GET  /api/rider/status: the rider's profile, online state and position.
 // POST /api/rider/status: online=1 with lat/lng goes online or moves the position; online=0 goes
-// offline and deletes the position (BR-52). The position is set by the rider, never tracked.
+// offline and deletes the position (BR-52). The position comes from the device's location when
+// the rider goes online or taps locate; it is never tracked in the background.
 
 $user = require_user(['rider']);
 
@@ -23,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $lat = filter_var(input('lat'), FILTER_VALIDATE_FLOAT);
         $lng = filter_var(input('lng'), FILTER_VALIDATE_FLOAT);
         if ($lat === false || $lng === false || $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
-            json_response(['error' => 'Set your position on the map to go online.'], 422);
+            json_response(['error' => 'Share your location to go online.'], 422);
         }
         db()->prepare('UPDATE rider_profiles SET is_online = 1, lat = ?, lng = ? WHERE user_id = ?')
             ->execute([round($lat, 6), round($lng, 6), $user['id']]);
