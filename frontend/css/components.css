@@ -138,7 +138,7 @@
 .restaurant-card:hover .card-photo { transform: scale(1.02); }
 .card-title { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
 .card-meta { margin: 0; font-size: var(--text-sm); }
-.is-closed .card-photo { opacity: 0.5; }
+.is-closed .card-photo { opacity: 0.5; filter: grayscale(1); }
 
 /* Footer */
 .site-footer { background: var(--color-surface); }

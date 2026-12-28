@@ -46,9 +46,7 @@ if ($order['status'] === 'delivered' && $report === null) {
     $canReport = $minutes !== false && (int) $minutes < PROBLEM_WINDOW_HOURS * 60;
 }
 
-$etaMinutes = (int) $order['prep_minutes']
-    + (int) ceil((int) $order['distance_m'] / RIDER_METRES_PER_MINUTE)
-    + PICKUP_BUFFER_MINUTES;
+$etaMinutes = eta_minutes((int) $order['prep_minutes'], (int) $order['distance_m']);
 
 json_response([
     'ref'            => $order['ref_code'],

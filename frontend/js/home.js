@@ -79,14 +79,13 @@ $(function () {
 
   function render() {
     const terms = words(query);
-    let list = restaurants.filter(function (r) {
+    // Restaurants you can order from now come first; the sort is stable, so each group keeps
+    // the server's order (nearest first once an address is set).
+    const list = restaurants.filter(function (r) {
       return (cuisine === '' || r.cuisine === cuisine) && matches(r, terms);
+    }).sort(function (a, b) {
+      return Gursha.isOrderable(b) - Gursha.isOrderable(a);
     });
-    if (!location) {
-      list = list.slice().sort(function (a, b) {
-        return Gursha.isOrderable(b) - Gursha.isOrderable(a);
-      });
-    }
 
     $count.text(countText(list.length, restaurants.length));
     $grid.empty();

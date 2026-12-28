@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 const PLATFORM_TIMEZONE = 'Europe/Rome';
-const RIDER_METRES_PER_MINUTE = 250;
+const RIDER_MINUTES_PER_KM = 3;
 const PICKUP_BUFFER_MINUTES = 5;
 // The cuisines a restaurant can choose: an allow-list, the one source for every form (GET /api/cuisines).
 // The home page only shows chips for cuisines that restaurants near the customer actually have.
@@ -17,6 +17,12 @@ const CUISINES = [
 function platform_now(): DateTimeImmutable
 {
     return new DateTimeImmutable('now', new DateTimeZone(PLATFORM_TIMEZONE));
+}
+
+// Estimated minutes from order to door: preparation, the ride at 3 min/km (spec), and the pickup.
+function eta_minutes(int $prepMinutes, int $distanceM): int
+{
+    return $prepMinutes + (int) ceil($distanceM * RIDER_MINUTES_PER_KM / 1000) + PICKUP_BUFFER_MINUTES;
 }
 
 function remember_delivery(array $place): void
@@ -89,9 +95,7 @@ function fetch_restaurants(?int $onlyId = null): array
             $item['distance_m']  = $quote['distance_m'];
             $item['fee_cents']   = $quote['fee_cents'];
             $item['in_range']    = $quote['in_range'];
-            $item['eta_minutes'] = $item['prep_minutes']
-                + (int) ceil($quote['distance_m'] / RIDER_METRES_PER_MINUTE)
-                + PICKUP_BUFFER_MINUTES;
+            $item['eta_minutes'] = eta_minutes($item['prep_minutes'], $quote['distance_m']);
         }
 
         $list[] = $item;
