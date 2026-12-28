@@ -10,7 +10,6 @@ $(function () {
   const $count = $('#restaurant-count');
   const $chips = $('#cuisine-chips');
   const $search = $('#food-search');
-  const $heroButton = $('#hero-address-btn');
 
   const SLIDE_MS = 5000;
   const MAX_SLIDES = 4;
@@ -235,7 +234,6 @@ $(function () {
         restaurants = data.restaurants;
         location = data.location;
         Gursha.showLocation(location);
-        $heroButton.prop('hidden', Boolean(location));
         renderChips();
         render();
         hero.load(restaurants);

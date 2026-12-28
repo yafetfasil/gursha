@@ -8,7 +8,7 @@
   --color-text: #1D1D1F;
   --color-text-muted: #6B645C;
   --color-brand: #23382E;        /* coffee-leaf green: header, footer, main buttons */
-  --color-brand-veil: rgba(20, 33, 27, 0.74);  /* over photos, so white text stays readable */
+  --photo-shade: 14, 18, 16;    /* near-black, used with opacity over photos so white text stays readable */
   --color-gold: #E9C46A;         /* buttons on dark, avatar, highlights */
   --color-button: var(--color-brand);
   --color-on-button: #FAF6EF;
