@@ -92,11 +92,6 @@ $(function () {
     $('#summary-address').text('To ' + order.address_line + ' · ' + Gursha.km(order.distance_m));
     $('#cancel-btn').prop('hidden', !order.can_cancel);
     $('#report-btn').prop('hidden', !order.can_report);
-    // Arriving from "Report a problem" in the order list opens the form straight away, once.
-    if (order.can_report && window.location.hash === '#report' && !reportDialog.open) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      $('#report-btn').trigger('click');
-    }
     renderReport(order.report);
 
     $('#order-loading').prop('hidden', true);

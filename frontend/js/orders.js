@@ -11,6 +11,7 @@ $(function () {
     cancelled: 'Cancelled · refunded'
   };
   const ACTIVE = ['placed', 'preparing', 'ready', 'picked_up'];
+  const ENDED = ['rejected', 'cancelled'];
   const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
   $.getJSON('/api/orders')
@@ -24,13 +25,11 @@ $(function () {
         $item.find('.history-restaurant').text(order.restaurant);
         $item.find('.history-meta').text(dateFormat.format(new Date(order.created_at)) + ' · '
           + order.items + (order.items === 1 ? ' item' : ' items') + ' · ' + order.ref);
+        $item.find('.history-thumb').attr('src', order.restaurant_image || 'img/sefed.svg');
         $item.find('.history-status').text(LABELS[order.status] || order.status)
-          .toggleClass('is-active', ACTIVE.indexOf(order.status) !== -1);
+          .toggleClass('is-active', ACTIVE.indexOf(order.status) !== -1)
+          .toggleClass('is-ended', ENDED.indexOf(order.status) !== -1);
         $item.find('.history-total').text(Gursha.euros(order.total_cents));
-        if (order.can_report) {
-          $('<a class="history-report"></a>').attr('href', 'order.html?ref=' + encodeURIComponent(order.ref) + '#report')
-            .text('Report a problem').appendTo($item);
-        }
         $list.append($item);
       });
     })
