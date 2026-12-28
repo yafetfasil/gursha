@@ -1,4 +1,7 @@
 
+SET NAMES utf8mb4;
+
+
 START TRANSACTION;
 
 CREATE TEMPORARY TABLE weekdays (d TINYINT UNSIGNED NOT NULL);
@@ -81,7 +84,7 @@ INSERT INTO users (name, email, password_hash, role, status)
 VALUES ('Trattoria dello Stretto', 'stretto@example.com', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status)
-VALUES (@owner, 'Trattoria dello Stretto', 'Fish from the Strait, cooked simply.', 'Sicilian · Seafood',
+VALUES (@owner, 'Trattoria dello Stretto', 'Fish from the Strait, cooked simply.', 'Seafood',
         'Via Cesare Battisti 88, Messina', 38.185900, 15.561200, 1500, 30, 'live');
 SET @r = LAST_INSERT_ID();
 INSERT INTO opening_hours (restaurant_id, weekday, opens_at, closes_at)
