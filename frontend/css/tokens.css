@@ -1,22 +1,38 @@
 :root {
-  /* Colour */
-  --color-bg: #FFFFFF;
-  --color-surface: #F5F5F7;      /* soft grey panels */
-  --color-border: #D2D2D7;
-  --color-hairline: #E8E8ED;     /* thin dividers */
-  --color-text: #1D1D1F;         /* near-black, softer than pure black */
-  --color-text-muted: #6E6E73;
-  --color-button: #000000;
-  --color-on-button: #FFFFFF;
-  --color-danger: #B3261E;       /* the only colour: errors */
-  --color-bg-translucent: rgba(255, 255, 255, 0.8);  /* frosted header */
-  --color-danger-surface: #FCEEEE;  /* soft background behind error messages */
+  /* Colour: warm cream pages, white cards, coffee-leaf green brand */
+  --color-bg: #FAF6EF;           /* cream page */
+  --color-card: #FFFFFF;         /* cards and panels on the cream */
+  --color-surface: #F3ECE1;      /* soft beige panels */
+  --color-border: #E6DDD0;
+  --color-hairline: #EEE6DA;     /* thin dividers */
+  --color-text: #1D1D1F;
+  --color-text-muted: #6B645C;
+  --color-brand: #23382E;        /* coffee-leaf green: header, footer, main buttons */
+  --color-brand-veil: rgba(20, 33, 27, 0.74);  /* over photos, so white text stays readable */
+  --color-gold: #E9C46A;         /* buttons on dark, avatar, highlights */
+  --color-button: var(--color-brand);
+  --color-on-button: #FAF6EF;
+  --color-on-dark: #FAF6EF;
+  --color-on-dark-muted: #C9BFB3;
+  --color-danger: #B3261E;       /* errors */
+  --color-danger-surface: #FCEEEE;
+  --color-bg-translucent: rgba(250, 246, 239, 0.8);
   --color-ochre: #C99A2E;
-  --color-on-dark-muted: #A1A1A6;
-  --color-backdrop: rgba(0, 0, 0, 0.4);
+  --color-backdrop: rgba(20, 33, 27, 0.45);
   --color-partner-bg: #F3F1EA;   /* partner area header: the tibeb's cream */
   --color-indigo: #1F2A44;       /* tibeb thread */
-  /* Status dots: Apple's system colours, used only as small dots next to a word */
+  --color-charcoal: #1D1D1F;
+
+  /* Status labels: the same three meanings in every area, always with a word */
+  --color-ok: #2E6B4A;           /* open, done, on the way */
+  --color-ok-surface: #E4EFE7;
+  --color-wait: #8A5A12;         /* paused, waiting, refunded */
+  --color-wait-surface: #F8EBCF;
+  --color-problem: #A8492A;      /* cancelled, open problem */
+  --color-problem-surface: #F6E3DC;
+  --color-neutral-surface: #EFE8DD;
+
+  /* Status dots next to a word */
   --color-live: #34C759;
   --color-paused: #FF9F0A;
   --color-off: #86868B;
@@ -33,6 +49,7 @@
   --text-hero: 4rem;      /* 64px */
   --weight-regular: 400;
   --weight-semibold: 600;
+  --weight-bold: 700;
   --leading-tight: 1.05;
   --leading-body: 1.5;
 
@@ -41,6 +58,7 @@
   --space-2: 0.5rem;   /* 8px */
   --space-3: 0.75rem;  /* 12px */
   --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
   --space-6: 1.5rem;   /* 24px */
   --space-8: 2rem;     /* 32px */
   --space-12: 3rem;    /* 48px */
@@ -48,7 +66,7 @@
   --space-24: 6rem;    /* 96px */
 
   /* Shape */
-  --radius-card: 18px;
+  --radius-card: 20px;
   --radius-panel: 24px;
   --radius-pill: 999px;  /* any value bigger than half the height makes a pill */
   --radius-field: 12px;  /* text boxes in forms */
@@ -56,8 +74,13 @@
   /* Layout */
   --content-max: 1200px;
   --touch-min: 44px;     /* smallest comfortable tap target */
+  --header-h: 78px;      /* sticky header height, for scroll offsets */
 
   /* Motion */
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --duration: 250ms;
 }
+
+/* Work areas keep their own button colour until their redesign */
+.theme-partner { --color-button: var(--color-indigo); }
+.theme-admin { --color-button: var(--color-charcoal); }

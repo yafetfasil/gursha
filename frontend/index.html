@@ -28,20 +28,44 @@
   </header>
 
   <main>
-    <section class="hero container">
-      <p class="eyebrow">Food delivery near you</p>
-      <h1>Local kitchens, brought to you with care.</h1>
-      <p class="lead">Gursha is the Ethiopian gesture of feeding someone you love. Order from local restaurants and follow every step to your door.</p>
-      <form class="search-form" id="food-search-form" role="search" action="#" method="post">
-        <label class="visually-hidden" for="food-search">Search restaurants, dishes or cuisines</label>
-        <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input class="input search-input" id="food-search" name="q" type="search" placeholder="Search restaurants, dishes or cuisines" autocomplete="off" maxlength="80" enterkeyhint="search">
-      </form>
-      <div class="hero-address">
-        <button class="btn btn-secondary js-open-address" id="hero-address-btn" type="button">Set your delivery address</button>
-        <p class="hint">Delivery from €1.50, plus €0.50 per km. Up to 8 km.</p>
+    <section class="hero-photo" aria-labelledby="hero-title">
+      <div class="hero-track" id="hero-track" aria-hidden="true"></div>
+      <img class="hero-basket" src="img/sefed-line.svg" alt="" width="460" height="460">
+      <div class="container hero-inner">
+        <p class="eyebrow"><span lang="am">ጉርሻ</span> · the bite you share with someone you love</p>
+        <h1 id="hero-title">Dinner from the kitchens next door.</h1>
+        <p class="lead">Order from restaurants near you and follow every step to your door.</p>
+        <form class="search-form" id="food-search-form" role="search" action="#" method="post">
+          <label class="visually-hidden" for="food-search">Search restaurants, dishes or cuisines</label>
+          <svg class="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="search-input" id="food-search" name="q" type="search" placeholder="Dishes or restaurants" autocomplete="off" maxlength="80" enterkeyhint="search">
+          <button class="btn btn-gold search-btn" type="submit">Find food</button>
+        </form>
+        <button class="hero-address-btn js-open-address" id="hero-address-btn" type="button" hidden>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>Set your delivery address</span>
+        </button>
+      </div>
+      <div class="container hero-foot">
+        <div class="hero-dots" id="hero-dots" role="group" aria-label="Dish photos"></div>
+        <a class="hero-caption" id="hero-caption" href="#" hidden>
+          <img alt="" width="28" height="28">
+          <span><span class="hero-caption-name"></span> · <span class="hero-caption-meta"></span></span>
+        </a>
       </div>
     </section>
+
+    <div class="container">
+      <a class="live-order" id="live-order" href="#" hidden>
+        <img class="live-order-img" alt="" width="56" height="56">
+        <div class="live-order-text">
+          <p class="live-order-status"></p>
+          <p class="live-order-title"></p>
+          <div class="live-order-steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <span class="btn btn-primary">Track order</span>
+      </a>
+    </div>
 
     <section class="container section" aria-labelledby="near-title">
       <div class="section-head">
@@ -53,22 +77,38 @@
       </div>
 
       <div class="card-grid" id="restaurant-grid"></div>
+
+      <h2 class="subsection-title" id="later-title" hidden>Opening later</h2>
+      <div class="card-grid card-grid-compact" id="later-grid"></div>
     </section>
 
-    <section class="story-feature" aria-labelledby="gursha-title">
-      <div class="container story-feature-inner">
-        <div class="story-feature-text">
-          <p class="eyebrow"><span lang="am">ጉርሻ</span> · gursha</p>
-          <h2 id="gursha-title">The bite you feed someone you love.</h2>
-          <p class="story-body">In Ethiopia, a gursha is a bite of food placed in another person's mouth by hand, a gesture of care and respect. Every Gursha order is meant to feel like that.</p>
+    <section class="container join" id="join" aria-label="Work with Gursha">
+      <div class="join-row">
+        <div class="join-art" aria-hidden="true"></div>
+        <div>
+          <p class="join-kicker">For restaurants</p>
+          <h2>Bring your kitchen to your neighbours.</h2>
+          <p class="join-text">No setup fee. Get orders from people within 8 km and see every euro you earn, week by week.</p>
+          <a class="btn btn-primary" href="partners.html">Add your restaurant</a>
         </div>
-        <img class="story-feature-art" src="img/sefed.svg" alt="" width="320" height="320">
+      </div>
+      <div class="join-row is-flipped">
+        <div class="join-art join-art-rider" aria-hidden="true"></div>
+        <div>
+          <p class="join-kicker">For riders</p>
+          <h2>Deliver on your own hours.</h2>
+          <p class="join-text">Go online when it suits you, see what each trip pays before you take it, and get paid every week.</p>
+          <a class="btn btn-primary" href="riders.html">Deliver with us</a>
+        </div>
       </div>
     </section>
 
     <template id="restaurant-card-template">
       <a class="restaurant-card" href="#">
-        <div class="card-photo"><img class="card-img" alt="" loading="lazy" decoding="async" hidden></div>
+        <div class="card-photo">
+          <img class="card-img" alt="" loading="lazy" decoding="async" hidden>
+          <div class="card-badges" hidden><span class="card-badge card-eta"></span><span class="card-badge card-fee"></span></div>
+        </div>
         <h3 class="card-title"></h3>
         <p class="card-meta muted card-cuisine"></p>
         <p class="card-meta card-status"></p>
@@ -77,9 +117,17 @@
     </template>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer has-story">
+    <section class="container footer-story" aria-labelledby="gursha-title">
+      <img class="footer-story-art" src="img/sefed.svg" alt="" width="144" height="144">
+      <div>
+        <p class="eyebrow"><span lang="am">ጉርሻ</span> · gursha</p>
+        <h2 id="gursha-title">The bite you feed someone you love.</h2>
+        <p class="story-body">In Ethiopia, a gursha is food placed in another person's mouth by hand, a gesture of care. Every order should feel like that.</p>
+      </div>
+    </section>
     <div class="container footer-inner">
-      <p class="muted">© 2027 Gursha</p>
+      <p><span class="footer-brand">Gursha</span><span class="footer-amharic" lang="am">ጉርሻ</span>© 2027</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="partners.html">Add your restaurant</a>
         <a href="riders.html">Deliver with us</a>
