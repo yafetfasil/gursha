@@ -88,6 +88,7 @@ $(function () {
         $('#cover-ok').text('New cover photo saved. Customers see it now.').prop('hidden', false);
         $('#cover-input').val('');
         showCover(data.image);
+        $(document).trigger('merchant:cover-changed', [data.image]);
       })
       .fail(function (xhr) {
         $('#cover-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);

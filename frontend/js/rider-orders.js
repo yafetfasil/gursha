@@ -122,24 +122,29 @@ $(function () {
   function renderActive(order) {
     $('#delivery-panel').prop('hidden', false);
     $('#available-panel').prop('hidden', true);
+    // One stop at a time: the pickup until the food is collected, then only the customer.
+    const collected = order.status === 'picked_up';
+    const items = order.items + (order.items === 1 ? ' item' : ' items');
     $('#d-status').text(STATUS_TEXT[order.status]);
-    $('#d-restaurant').text(order.restaurant.name);
-    $('#d-restaurant-address').text(order.restaurant.address);
-    $('#d-customer').text(order.customer.first_name);
-    $('#d-address').text(order.customer.address_line + ', ' + order.customer.area);
-    $('#d-notes').text(order.customer.notes ? 'Note: ' + order.customer.notes : '').prop('hidden', !order.customer.notes);
-    $('#d-summary').text('Order ' + order.ref + ' · ' + order.items + (order.items === 1 ? ' item' : ' items') + ' · ' +
-      Gursha.km(order.distance_m) + ' delivery · You earn ' + Gursha.euros(order.earning_cents));
+    $('#d-step').text(collected ? 'Deliver to' : 'Pick up at');
+    $('#delivery-title').text(collected ? order.customer.first_name : order.restaurant.name);
+    $('#d-where').text(collected ? order.customer.address_line + ', ' + order.customer.area : order.restaurant.address);
+    $('#d-notes').text(collected && order.customer.notes ? 'Note: ' + order.customer.notes : '')
+      .prop('hidden', !(collected && order.customer.notes));
+    $('#d-summary').text(collected
+      ? 'Order ' + order.ref + ' · ' + items + ' · You earn ' + Gursha.euros(order.earning_cents)
+      : Gursha.km(order.distance_m) + ' delivery · You earn ' + Gursha.euros(order.earning_cents) + ' · ' + items);
+    $('#d-call').prop('hidden', !collected);
 
     const $next = $('#d-next');
     if (order.status === 'preparing') {
-      $next.text('Waiting for the restaurant').prop('disabled', true).data('action', '');
+      $next.text('Not ready yet').prop('disabled', true).data('action', '');
     } else if (order.status === 'ready') {
       $next.text('Picked up').prop('disabled', false).data('action', 'picked-up');
     } else {
       $next.text('Delivered').prop('disabled', false).data('action', 'delivered');
     }
-    $('#d-release').prop('hidden', order.status === 'picked_up');
+    $('#d-release').prop('hidden', collected);
 
     layer.clearLayers();
     const pickup = [order.restaurant.lat, order.restaurant.lng];

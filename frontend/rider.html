@@ -41,29 +41,19 @@
       <p class="form-error" id="rider-error" role="alert" hidden></p>
 
       <section id="delivery-panel" aria-labelledby="delivery-title" hidden>
-        <div class="area-head">
-          <h2 id="delivery-title">Current delivery</h2>
+        <div class="delivery-head">
+          <p class="stop-label" id="d-step"></p>
           <span class="status-badge is-live" id="d-status"></span>
         </div>
-        <div class="delivery-stops">
-          <div class="delivery-stop">
-            <p class="stop-label">Pick up</p>
-            <p class="stop-name" id="d-restaurant"></p>
-            <p class="muted" id="d-restaurant-address"></p>
-          </div>
-          <div class="delivery-stop">
-            <p class="stop-label">Deliver to</p>
-            <p class="stop-name" id="d-customer"></p>
-            <p id="d-address"></p>
-            <p class="muted" id="d-notes"></p>
-          </div>
-        </div>
+        <h2 class="stop-name" id="delivery-title"></h2>
+        <p class="muted" id="d-where"></p>
+        <p class="muted" id="d-notes" hidden></p>
         <p class="delivery-summary" id="d-summary"></p>
         <div class="delivery-actions">
-          <button class="btn btn-secondary" id="d-call" type="button">Call customer</button>
+          <button class="btn btn-secondary" id="d-release" type="button" hidden>Release</button>
+          <button class="btn btn-secondary" id="d-call" type="button" hidden>Call customer</button>
           <button class="btn btn-primary" id="d-next" type="button"></button>
         </div>
-        <button class="link-btn" id="d-release" type="button" hidden>Release this order</button>
       </section>
 
       <section id="available-panel" aria-labelledby="available-title">

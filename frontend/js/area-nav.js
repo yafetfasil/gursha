@@ -150,9 +150,64 @@ $(function () {
       $body.append($sheet);
     }
 
+    $side.attr('id', 'side-nav');
     $body.prepend($side).append($tabs);
+    if (area === 'rider') {
+      addMenuButton($side);
+    }
     markCurrent();
     loadBadges(area);
+    loadPhoto(area);
+  }
+
+  // Restaurant owners see their own cover photo at the top of the side panel, fading into the indigo.
+  function showPhoto(src) {
+    if (!src) {
+      return;
+    }
+    let $photo = $('.side-photo');
+    if ($photo.length === 0) {
+      $photo = $('<img class="side-photo" alt="">').prependTo('.side-nav');
+      $('.side-nav').addClass('has-photo');
+    }
+    $photo.attr('src', src);
+  }
+
+  function loadPhoto(area) {
+    if (area !== 'merchant') {
+      return;
+    }
+    $(document).on('merchant:cover-changed', function (event, src) { showPhoto(src); });
+    if ($views.length) {
+      $(document).on('merchant:loaded', function (event, data) { showPhoto(data.restaurant.image); });
+    } else {
+      $.getJSON('/api/merchant/restaurant').done(function (data) { showPhoto(data.restaurant.image); });
+    }
+  }
+
+  // Phones without a tab bar open the side panel as a drawer from the menu button.
+  function addMenuButton($side) {
+    const $button = $('<button class="menu-btn" type="button" aria-label="Menu" aria-controls="side-nav" aria-expanded="false"></button>')
+      .append('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>');
+    const $backdrop = $('<div class="side-backdrop" hidden></div>');
+    function setOpen(open) {
+      $body.toggleClass('side-open', open);
+      $button.attr('aria-expanded', String(open));
+      $backdrop.prop('hidden', !open);
+      if (open) {
+        $side.find('.side-link').first().trigger('focus');
+      }
+    }
+    $button.on('click', function () { setOpen(!$body.hasClass('side-open')); });
+    $backdrop.on('click', function () { setOpen(false); });
+    $(document).on('keydown', function (event) {
+      if (event.key === 'Escape' && $body.hasClass('side-open')) {
+        setOpen(false);
+        $button.trigger('focus');
+      }
+    });
+    $('.site-header .nav').prepend($button).addClass('has-menu-btn');
+    $body.append($backdrop);
   }
 
   function setBadge(key, count) {
