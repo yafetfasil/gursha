@@ -24,7 +24,7 @@
 
 /* Header: a colour bar with the mesob weave underneath. Each area sets its own colours below. */
 .site-header {
-  --header-bg: rgba(35, 56, 46, 0.82);   /* the brand green, see-through */
+  --header-bg: rgba(35, 56, 46, 0.9);   /* the brand green, see-through */
   --header-fg: var(--color-on-dark);
   --header-muted: var(--color-on-dark-muted);
   --header-accent: var(--color-gold);
