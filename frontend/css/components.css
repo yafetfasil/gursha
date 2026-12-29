@@ -1600,14 +1600,13 @@ button.user-row { width: 100%; border: 0; border-top: 1px solid var(--color-hair
   }
   .side-backdrop { position: fixed; inset: 0; z-index: 39; background: var(--color-backdrop); }
 }
-/* iPhone Safari ends fixed panels where its floating toolbar starts. These reach the bottom of the
-   screen (100lvh) and pad their content by the toolbar's height (100lvh - 100dvh) instead. */
-@media (max-width: 899px) {
-  .side-open .side-nav, .side-backdrop { bottom: auto; height: 100vh; height: 100lvh; }
-  .side-open .side-nav { padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom) + 100lvh - 100dvh); }
-  .has-side .rider-stage { bottom: auto; height: calc(100vh - 82px); height: calc(100lvh - 82px); }
-  .rider-sheet { padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom) + 100lvh - 100dvh); }
-}
+/* Sticky footer: header, content, footer; the content grows so a short page still ends at the window's bottom */
+body:has(> .site-footer) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body:has(> .site-footer) > main { flex: 1 0 auto; width: 100%; }
+
+/* iPhone Safari (iOS 26) never draws fixed panels under its floating toolbar and fills that strip with
+   the page's background colour, so the page background follows what fills the screen. */
+body[data-area="rider"], body.side-open { background-color: var(--area); }
 @keyframes side-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce) { .side-open .side-nav { animation: none; } }
 
