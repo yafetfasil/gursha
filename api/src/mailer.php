@@ -10,8 +10,9 @@ declare(strict_types=1);
 const APP_URL = 'https://gursha.duckdns.org';
 const PASSWORD_RESET_MINUTES = 30;
 const MAIL_TIMEOUT_SECONDS = 10;
-// Reserved for documentation and testing (RFC 2606): nothing sent there can arrive.
-const RESERVED_MAIL_DOMAINS = ['example.com', 'example.net', 'example.org', 'example', 'test', 'invalid'];
+// Never mailed: domains reserved for testing (RFC 2606), and gursha.com, which the demo accounts
+// use but the project does not own.
+const RESERVED_MAIL_DOMAINS = ['example.com', 'example.net', 'example.org', 'example', 'test', 'invalid', 'gursha.com'];
 
 final class MailError extends RuntimeException
 {

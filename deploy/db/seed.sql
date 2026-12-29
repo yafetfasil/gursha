@@ -8,7 +8,7 @@ INSERT INTO weekdays (d) VALUES (1), (2), (3), (4), (5), (6), (7);
 
 -- 1. Arancineria Peloro
 INSERT INTO users (name, email, phone, password_hash, role, status)
-VALUES ('Arancineria Peloro', 'merchant.peloro@example.com', '+39 000 0000000', '!', 'merchant', 'active');
+VALUES ('Arancineria Peloro', 'merchant.peloro@gursha.com', '+39 000 0000000', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status)
 VALUES (@owner, 'Arancineria Peloro', 'Arancini fried to order, the Messina way.', 'Sicilian',
@@ -33,7 +33,7 @@ INSERT INTO menu_items (restaurant_id, category_id, name, description, price_cen
 
 -- 2. Habesha Kitchen
 INSERT INTO users (name, email, phone, password_hash, role, status)
-VALUES ('Habesha Kitchen', 'merchant.habesha@example.com', '+39 000 0000000', '!', 'merchant', 'active');
+VALUES ('Habesha Kitchen', 'merchant.habesha@gursha.com', '+39 000 0000000', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status)
 VALUES (@owner, 'Habesha Kitchen', 'Ethiopian stews and injera, made for sharing.', 'Ethiopian',
@@ -59,7 +59,7 @@ INSERT INTO menu_items (restaurant_id, category_id, name, description, price_cen
 
 -- 3. Pizzeria del Faro
 INSERT INTO users (name, email, phone, password_hash, role, status)
-VALUES ('Pizzeria del Faro', 'merchant.faro@example.com', '+39 000 0000000', '!', 'merchant', 'active');
+VALUES ('Pizzeria del Faro', 'merchant.faro@gursha.com', '+39 000 0000000', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status)
 VALUES (@owner, 'Pizzeria del Faro', 'Wood-fired pizza near the lighthouse.', 'Pizza',
@@ -80,7 +80,7 @@ INSERT INTO menu_items (restaurant_id, category_id, name, description, price_cen
 
 -- 4. Trattoria dello Stretto
 INSERT INTO users (name, email, phone, password_hash, role, status)
-VALUES ('Trattoria dello Stretto', 'merchant.stretto@example.com', '+39 000 0000000', '!', 'merchant', 'active');
+VALUES ('Trattoria dello Stretto', 'merchant.stretto@gursha.com', '+39 000 0000000', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status)
 VALUES (@owner, 'Trattoria dello Stretto', 'Fish from the Strait, cooked simply.', 'Seafood',
@@ -106,7 +106,7 @@ INSERT INTO menu_items (restaurant_id, category_id, name, description, price_cen
 
 -- 5. Granita & Brioche (paused: not taking orders)
 INSERT INTO users (name, email, phone, password_hash, role, status)
-VALUES ('Granita & Brioche', 'merchant.granita@example.com', '+39 000 0000000', '!', 'merchant', 'active');
+VALUES ('Granita & Brioche', 'merchant.granita@gursha.com', '+39 000 0000000', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status, is_paused)
 VALUES (@owner, 'Granita & Brioche', 'Sicilian breakfast, any time of day.', 'Desserts',
@@ -126,7 +126,7 @@ INSERT INTO menu_items (restaurant_id, category_id, name, description, price_cen
 
 -- 6. Sushi dello Stretto (evenings only)
 INSERT INTO users (name, email, phone, password_hash, role, status)
-VALUES ('Sushi dello Stretto', 'merchant.sushi@example.com', '+39 000 0000000', '!', 'merchant', 'active');
+VALUES ('Sushi dello Stretto', 'merchant.sushi@gursha.com', '+39 000 0000000', '!', 'merchant', 'active');
 SET @owner = LAST_INSERT_ID();
 INSERT INTO restaurants (owner_id, name, description, cuisine, address, lat, lng, min_order_cents, prep_minutes, status)
 VALUES (@owner, 'Sushi dello Stretto', 'Sushi made with fish from the Strait.', 'Japanese',
