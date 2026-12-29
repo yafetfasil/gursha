@@ -10,7 +10,7 @@ Live: https://gursha.duckdns.org
 
 - **Customers:** restaurants found by distance, food search, cart, simulated card payment, live order tracking, cancelling before the restaurant accepts, problem reports with photos within 24 hours.
 - **Restaurants:** application and approval, profile and cover photo, opening hours, menu, pause switch, orders board, weekly earnings and statements.
-- **Riders:** application and approval, online switch, nearby orders, claim, pick up and deliver, weekly earnings.
+- **Riders:** application and approval, going online with the phone's location, nearby orders on a map, claim, pick up and deliver, weekly earnings.
 - **Admin:** dashboard, applications, orders, problem decisions with refunds, money and weekly payouts, users and restaurants, activity log, fee and commission settings, password reset for users.
 - **Accounts:** one login for every role, password reset by email, change password, account page.
 
@@ -38,34 +38,38 @@ Only gursha-web has a public IP address. Firewall rules (Azure network security 
 
 ```
 api/            PHP API: public/index.php is the single entry point, src/ holds the code and routes
-api/bin/        command-line tools (create-admin.php)
+api/bin/        command-line tools (create-admin.php, set-password.php)
 frontend/       the website: HTML pages, css/, js/, img/ (photo credits in img/CREDITS.md)
 deploy/web/     Nginx configuration and compose file for gursha-web
 deploy/api/     Dockerfile, PHP and Apache settings, compose file for gursha-api
-deploy/db/      database schema, grants, seed data and compose file for gursha-db
-deploy/db/migrations/   changes that were applied to the live database while it was being built
+deploy/db/      database schema, grants, seed data, rebuild script and compose file for gursha-db
 ```
 
 ## Setting up the database
 
 Each server reads its secrets from a `.env` file next to its `compose.yaml`; copy `.env.example` and fill it in. `.env` files are never committed.
 
-A fresh database is built from these files, in this order (run as the MySQL root user on gursha-db):
+The database is built from these files, in this order:
 
 1. `schema.sql`: every table.
-2. `grants.sql`: what the app's database account may do, table by table (least privilege).
-3. `settings.sql`: default delivery fee, distance and commission settings.
-4. `seed.sql` and `seed-images.sql`: demo restaurants and menus.
+2. `settings.sql`: default delivery fee, distance and commission settings.
+3. `seed.sql` and `seed-images.sql`: demo restaurants, their owners and menus.
+4. `grants.sql`: what the app's database account may do, table by table (least privilege).
 
-The files in `deploy/db/migrations/` are only for upgrading a database created before those changes; a fresh setup doesn't need them.
+On gursha-db, `sh rebuild.sh` (in `deploy/db/`) does all of this in one go. It asks for confirmation and saves a backup of the old data, then deletes all of it, so use it only to start over.
 
-The first admin account is created on gursha-api with `api/bin/create-admin.php`.
+After a rebuild, on gursha-api:
+
+- the admin account is created with `api/bin/create-admin.php`;
+- the demo restaurant owners get their passwords with `api/bin/set-password.php`.
+
+Both print a random password once; it is never stored in the repository.
 
 ## Security
 
 - HTTPS only, with HSTS, a strict Content Security Policy and other security headers.
-- Passwords hashed with Argon2id; login attempts limited; sessions end after a password change.
+- Passwords hashed with Argon2id and checked against common, easy-to-guess choices (following NIST SP 800-63B); login attempts limited; sessions end after a password change.
 - Every SQL query uses prepared statements; the database account has only the rights each feature needs.
 - CSRF tokens on every change; every request checks the user's role and that the order, report or restaurant belongs to them.
 - Uploaded photos are checked, decoded and saved again, which removes hidden data such as GPS location.
-- An append-only activity log of logins and every restaurant, rider and admin action.
+- An append-only activity log of the important restaurant, rider and admin actions and of accounts locked after repeated failed logins.
