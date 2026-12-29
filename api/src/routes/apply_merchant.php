@@ -37,11 +37,10 @@ if ($name === '' || mb_strlen($name) > 100) {
 if (mb_strlen($email) > 254 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
     json_response(['error' => 'Please enter a valid email address.'], 422);
 }
-if (preg_match('/^\+?[0-9 ]{6,20}$/', $phone) !== 1) {
-    json_response(['error' => 'Please enter a phone number we can reach you on.'], 422);
-}
-if (mb_strlen($password) < 10 || mb_strlen($password) > 256) {
-    json_response(['error' => 'Your password needs at least 10 characters.'], 422);
+$phone = italian_phone($phone) ?? json_response(['error' => PHONE_HELP], 422);
+$problem = password_problem($password, [$name, $email]);
+if ($problem !== null) {
+    json_response(['error' => $problem], 422);
 }
 if ($restaurantName === '' || mb_strlen($restaurantName) > 100) {
     json_response(['error' => "Please enter the restaurant's name (up to 100 characters)."], 422);

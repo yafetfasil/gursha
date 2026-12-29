@@ -32,9 +32,7 @@ if (mb_strlen($city) < 2 || mb_strlen($city) > 80) {
 if (preg_match('/^[A-Za-z0-9 -]{3,10}$/', $postcode) !== 1) {
     json_response(['error' => 'Please enter a valid postcode.'], 422);
 }
-if (preg_match('/^\+?[0-9 ]{6,20}$/', $phone) !== 1) {
-    json_response(['error' => 'Please enter a phone number we can reach you on.'], 422);
-}
+$phone = italian_phone($phone) ?? json_response(['error' => PHONE_HELP], 422);
 if (mb_strlen($notes) > 200) {
     json_response(['error' => 'Keep the notes for the rider under 200 characters.'], 422);
 }

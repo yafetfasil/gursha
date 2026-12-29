@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/http.php';
+require __DIR__ . '/checks.php';
 require __DIR__ . '/db.php';
 require __DIR__ . '/log.php';
 require __DIR__ . '/session.php';

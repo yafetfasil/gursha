@@ -64,10 +64,13 @@ $(function () {
     $('#cover-empty').prop('hidden', Boolean(image));
   }
 
+  // The upload button only works once a usable photo is chosen.
+  $('#cover-upload').prop('disabled', true);
   $('#cover-input').on('change', function () {
-    const problem = Gursha.photoProblem(this.files, 1);
+    const problem = this.files.length ? Gursha.photoProblem(this.files, 1) : null;
     $('#cover-ok').prop('hidden', true);
-    $('#cover-error').text(problem).prop('hidden', !problem);
+    $('#cover-error').text(problem || '').prop('hidden', !problem);
+    $('#cover-upload').prop('disabled', this.files.length === 0 || Boolean(problem));
   });
 
   $('#cover-form').on('submit', function (event) {
@@ -94,7 +97,7 @@ $(function () {
         $('#cover-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
       })
       .always(function () {
-        $button.prop('disabled', false).text('Upload photo');
+        $button.text('Upload photo').prop('disabled', $('#cover-input')[0].files.length === 0);
       });
   });
 

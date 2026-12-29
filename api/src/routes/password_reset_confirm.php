@@ -11,8 +11,8 @@ $invalid = 'This reset link has expired or was already used. Ask for a new one.'
 if (preg_match('/^[a-f0-9]{64}$/', $token) !== 1) {
     json_response(['error' => $invalid], 400);
 }
-if (mb_strlen($password) < 10 || mb_strlen($password) > 256) {
-    json_response(['error' => 'Your new password needs at least 10 characters.'], 422);
+if (mb_strlen($password) < PASSWORD_MIN || mb_strlen($password) > PASSWORD_MAX) {
+    json_response(['error' => password_problem($password)], 422);
 }
 
 $pdo = db();
@@ -25,6 +25,10 @@ $stmt->execute([hash('sha256', $token)]);
 $reset = $stmt->fetch();
 if ($reset === false || $reset['role'] === 'admin' || $reset['status'] === 'suspended') {
     json_response(['error' => $invalid], 400);
+}
+$problem = password_problem($password, [$reset['name'], $reset['email']]);
+if ($problem !== null) {
+    json_response(['error' => $problem], 422);
 }
 $userId = (int) $reset['user_id'];
 $hash = password_hash($password, PASSWORD_ARGON2ID);

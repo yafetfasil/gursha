@@ -35,8 +35,8 @@ if ($name === '' || mb_strlen($name) > 100) {
 if ($phone === '' && $phoneRequired) {
     json_response(['error' => 'Partners and riders need a phone number support can reach.'], 422);
 }
-if ($phone !== '' && preg_match('/^\+?[0-9 ]{6,20}$/', $phone) !== 1) {
-    json_response(['error' => 'Please enter a valid phone number' . ($phoneRequired ? '.' : ', or leave it empty.')], 422);
+if ($phone !== '') {
+    $phone = italian_phone($phone) ?? json_response(['error' => PHONE_HELP . ($phoneRequired ? '' : ' Or leave it empty.')], 422);
 }
 
 $stmt = db()->prepare('SELECT name, phone FROM users WHERE id = ?');

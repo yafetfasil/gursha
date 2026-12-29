@@ -19,8 +19,9 @@ $row = $stmt->fetch();
 if (!password_verify($current, $row['password_hash'])) {
     json_response(['error' => 'Your current password is not right.'], 422);
 }
-if (mb_strlen($new) < 10 || mb_strlen($new) > 256) {
-    json_response(['error' => 'Your new password needs at least 10 characters.'], 422);
+$problem = password_problem($new, [$user['name'], $user['email']]);
+if ($problem !== null) {
+    json_response(['error' => $problem], 422);
 }
 if (hash_equals($current, $new)) {
     json_response(['error' => 'Choose a password different from the current one.'], 422);

@@ -41,9 +41,7 @@ function restaurant_profile_from_input(): array
     if (mb_strlen($new['description']) < 10 || mb_strlen($new['description']) > 500) {
         json_response(['error' => 'Please describe the restaurant in 10 to 500 characters.'], 422);
     }
-    if (preg_match('/^\+?[0-9 ]{6,20}$/', $new['phone']) !== 1) {
-        json_response(['error' => 'Please enter a phone number the rider and support can call.'], 422);
-    }
+    $new['phone'] = italian_phone($new['phone']) ?? json_response(['error' => PHONE_HELP . ' The rider and support call it.'], 422);
     if ($new['min_order_cents'] === null || $new['min_order_cents'] > 10000) {
         json_response(['error' => 'Minimum order must be between €0 and €100, for example 8.50.'], 422);
     }
