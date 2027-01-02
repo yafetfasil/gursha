@@ -111,7 +111,7 @@ $(function () {
       .always(load);
   });
 
-  // Tabs (WAI-ARIA tabs pattern); the hash keeps the open tab on reload.
+  // Tabs; the hash keeps the open tab on reload.
   const TABS = ['tab-payouts', 'tab-earnings'];
   function selectTab(id, focus) {
     TABS.forEach(function (each) {

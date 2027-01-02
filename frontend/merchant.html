@@ -30,12 +30,10 @@
       <div class="orders-head">
         <div>
           <h2 id="orders-title">Orders</h2>
-          <p class="muted" id="orders-updated">Updates every 15 seconds.</p>
         </div>
         <div class="taking" id="orders-switch">
         <div>
           <p class="taking-label" id="switch-label">Taking orders</p>
-          <p class="taking-hint" id="switch-hint">Pause when the kitchen is overloaded.</p>
         </div>
         <button class="switch" id="taking-orders" type="button" role="switch" aria-checked="false" aria-labelledby="switch-label">
           <span class="switch-knob" aria-hidden="true"></span>
@@ -76,7 +74,6 @@
 
     <section class="panel" id="menu" data-view="menu" aria-labelledby="menu-title">
       <h2 id="menu-title">Menu</h2>
-      <p class="muted">Group dishes into sections. A sold-out dish stays on the menu, greyed out.</p>
       <p class="form-error" id="menu-error" role="alert" hidden></p>
       <div class="menu-sections" id="menu-sections"></div>
       <form class="inline-form" id="category-form" action="#" method="post" novalidate>
@@ -117,7 +114,7 @@
 
     <section class="panel" id="hours" data-view="hours" aria-labelledby="hours-title">
       <h2 id="hours-title">Opening hours</h2>
-      <p class="muted">Italian time. Untick a day to close it. Up to two periods a day, for example lunch and dinner.</p>
+      <p class="muted">Italian time. Up to two periods a day.</p>
       <form id="hours-form" action="#" method="post" novalidate>
         <div class="hours-grid" id="hours-grid"></div>
         <p class="form-error" role="alert" hidden></p>
@@ -144,17 +141,16 @@
 
     <section class="panel" id="profile" data-view="profile" aria-labelledby="profile-title">
       <h2 id="profile-title">Profile</h2>
-      <p class="muted">Changes go live straight away.</p>
       <form class="cover-form" id="cover-form" action="#" method="post" enctype="multipart/form-data" novalidate>
         <span class="field-label">Cover photo</span>
         <img class="cover-preview" id="cover-preview" alt="Your current cover photo" hidden>
-        <p class="muted" id="cover-empty" hidden>No cover photo yet. Restaurants with a photo get more orders.</p>
+        <p class="muted" id="cover-empty" hidden>No cover photo yet.</p>
         <div class="cover-controls">
           <label class="visually-hidden" for="cover-input">Choose a cover photo</label>
           <input class="file-field" id="cover-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-hint">
           <button class="btn btn-secondary" id="cover-upload" type="submit">Upload photo</button>
         </div>
-        <p class="field-hint" id="cover-hint">JPEG, PNG or WebP up to 5 MB. A wide photo of your food looks best. Location data is removed.</p>
+        <p class="field-hint" id="cover-hint">JPEG, PNG or WebP, up to 5 MB. Location data is removed.</p>
         <p class="form-error" id="cover-error" role="alert" hidden></p>
         <p class="form-ok" id="cover-ok" role="status" hidden></p>
       </form>
@@ -185,8 +181,7 @@
           </div>
           <div class="field">
             <label for="p-prep">Preparation time (minutes)</label>
-            <input class="text-field" id="p-prep" name="prep_minutes" type="number" min="5" max="90" step="1" required aria-describedby="p-prep-hint">
-            <p class="field-hint" id="p-prep-hint">Used in the delivery time customers see.</p>
+            <input class="text-field" id="p-prep" name="prep_minutes" type="number" min="5" max="90" step="1" required>
           </div>
         </div>
         <div class="field">

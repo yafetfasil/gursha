@@ -39,26 +39,12 @@ $stmt = $pdo->prepare('SELECT id, name, role, status FROM users WHERE email = ?'
 $stmt->execute([$email]);
 $user = $stmt->fetch();
 
-if ($user === false) {
-    log_activity(null, null, 'password_reset_unknown_email');
-} else {
-    $userId = (int) $user['id'];
-    $refusal = match (true) {
-        $user['role'] === 'admin'        => 'admin',
-        $user['status'] === 'suspended'  => 'suspended',
-        !mail_deliverable($email)        => 'undeliverable',
-        default                          => null,
-    };
-    if ($refusal !== null) {
-        log_activity($userId, $user['role'], 'password_reset_refused', 'user', $userId, ['reason' => $refusal]);
-    } else {
-        try {
-            issue_reset_link($userId, $email, $user['name']);
-            log_activity($userId, $user['role'], 'password_reset_requested', 'user', $userId);
-        } catch (MailError $e) {
-            error_log('Reset email failed: ' . $e->getMessage());
-            log_activity($userId, $user['role'], 'password_reset_email_failed', 'user', $userId);
-        }
+// No link for unknown emails, admins, suspended accounts or test domains.
+if ($user !== false && $user['role'] !== 'admin' && $user['status'] !== 'suspended' && mail_deliverable($email)) {
+    try {
+        issue_reset_link((int) $user['id'], $email, $user['name']);
+    } catch (MailError $e) {
+        error_log('Reset email failed: ' . $e->getMessage());
     }
 }
 

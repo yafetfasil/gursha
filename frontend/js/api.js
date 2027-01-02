@@ -249,7 +249,7 @@ const Gursha = (function () {
       showHint($field, '✓ Good password.', 'good');
       return true;
     }
-    // While typing, a short password is just "keep going"; the warning comes on submit.
+    // While typing, a short password shows no warning; it comes on submit.
     const tooShort = Array.from(value).length < PASSWORD_MIN;
     showHint($field, tooShort && !submitting ? '' : problem, tooShort && !submitting ? null : 'error');
     return false;

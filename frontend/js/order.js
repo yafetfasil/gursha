@@ -109,7 +109,7 @@ $(function () {
     }
     if (report.status === 'open') {
       $('#report-label').text('Problem reported: ' + report.kind_text);
-      $('#report-text').text('Support is looking at it. Check back here for the answer.');
+      $('#report-text').text('Support is looking at it.');
     } else if (report.status === 'refunded') {
       $('#report-label').text('Problem solved: ' + report.kind_text);
       $('#report-text').text(Gursha.euros(report.refund_cents) + ' was refunded to your card.' + (report.decision_note ? ' ' + report.decision_note : ''));

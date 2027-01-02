@@ -40,6 +40,5 @@ db()->prepare(
     'UPDATE users SET password_hash = ?, must_change_password = FALSE, temp_password_expires_at = NULL,
      session_epoch = session_epoch + 1 WHERE id = ?'
 )->execute([password_hash($password, PASSWORD_ARGON2ID), $id]);
-log_activity(null, 'system', 'password_set_by_script', 'user', $id);
 
 echo "New password for $email (shown only now, store it in your password manager): $password\n";

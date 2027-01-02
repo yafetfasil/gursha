@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Photo uploads (problem reports, restaurant covers). Nothing the browser says about a file is
 // trusted: the real content type is read from the bytes, the size and pixel count are limited
 // before decoding, and every photo is decoded and saved again as a fresh JPEG. Re-encoding drops
-// anything hidden in the file (a "polyglot" that is also a script) and all metadata, including
+// anything hidden in the file and all metadata, including
 // the GPS position phones store. Files get random names and live outside the web root.
 
 const UPLOAD_DIR = '/var/www/uploads';
@@ -60,7 +60,7 @@ function store_photo(array $file, string $folder, int $maxSide): string
         throw new UploadError('Photos must be JPEG, PNG or WebP images.');
     }
     // Width and height come from the header, before decoding, so a tiny file that claims to be
-    // enormous (a "decompression bomb") is refused without using up memory.
+    // enormous is refused without using up memory.
     $size = getimagesize($file['tmp_name']);
     if ($size === false || $size[0] < 1 || $size[1] < 1 || $size[0] * $size[1] > UPLOAD_MAX_PIXELS) {
         throw new UploadError('That image is too large or damaged.');

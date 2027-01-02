@@ -110,7 +110,7 @@ $(function () {
         showStatus(restaurant);
         setSwitch(!restaurant.is_paused);
         fillProfile(restaurant, data.cuisines);
-        // Other dashboard scripts (hours, later the menu) listen for this instead of loading again.
+        // Other dashboard scripts listen for this instead of loading again.
         $(document).trigger('merchant:loaded', [data]);
       })
       .fail(function (xhr) {

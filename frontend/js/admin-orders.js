@@ -70,7 +70,7 @@ $(function () {
     });
     const n = data.orders.length;
     $count.text(n === 0 ? 'No orders match these filters.'
-      : n + (n === 1 ? ' order' : ' orders') + (n === data.limit ? ', showing the newest ' + data.limit : '') + '. Refreshes by itself.');
+      : n + (n === 1 ? ' order' : ' orders') + (n === data.limit ? ', showing the newest ' + data.limit : ''));
   }
 
   function load() {

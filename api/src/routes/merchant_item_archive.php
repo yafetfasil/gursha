@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 // POST /api/merchant/items/{id}/archive: take a dish off the menu for good.
-// It's a "soft delete": the row stays (is_archived = 1) so past orders can still show it.
-// The database user isn't even allowed to DELETE dishes.
+// Soft delete: the row stays (is_archived = 1) so past orders can still show it.
+// The app's database user has no DELETE on dishes.
 
 [$user, $restaurant] = require_merchant();
 $item = own_item($restaurant['id'], (int) $params[0]);

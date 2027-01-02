@@ -261,7 +261,6 @@ $(function () {
     });
   });
 
-  // Filter on every keystroke.
   $search.on('input', function () {
     query = $search.val().trim();
     render();
@@ -273,7 +272,7 @@ $(function () {
     document.getElementById('near-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // One listener on the container handles every chip, even ones added later (event delegation).
+  // One listener handles every chip, including ones added later.
   $chips.on('click', '.chip', function () {
     cuisine = $(this).attr('data-cuisine');
     renderChips();

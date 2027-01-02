@@ -36,7 +36,7 @@ $(function () {
       .toggleClass('is-live', late.length === 0).toggleClass('is-paused', late.length > 0);
     $('#late-hint').text(late.length === 0
       ? 'Every new order was accepted within ' + data.late_after + ' minutes.'
-      : 'Placed orders the restaurant has not accepted yet. Call the restaurant, or cancel and refund from Orders.');
+      : 'Not accepted by the restaurant yet.');
     const $late = $('#late-list').empty();
     late.forEach(function (order) {
       const $row = Gursha.fromTemplate('late-template');
@@ -57,7 +57,7 @@ $(function () {
         .appendTo($status);
     });
 
-    $('#dash-updated').text('Updated at ' + timeFormat.format(new Date()) + '. Refreshes by itself.');
+    $('#dash-updated').text('Updated at ' + timeFormat.format(new Date()));
   }
 
   function load() {

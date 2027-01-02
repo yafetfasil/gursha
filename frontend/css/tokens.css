@@ -69,7 +69,7 @@
   /* Shape */
   --radius-card: 20px;
   --radius-panel: 24px;
-  --radius-pill: 999px;  /* any value bigger than half the height makes a pill */
+  --radius-pill: 999px;
   --radius-field: 12px;  /* text boxes in forms */
 
   /* Layout */

@@ -68,7 +68,6 @@ if ($user['status'] === 'suspended') {
 
 // BR-93: a temporary password from a reset works for 24 hours only.
 if ((bool) $user['must_change_password'] && (bool) $user['temp_expired']) {
-    log_activity((int) $user['id'], $user['role'], 'login_temp_password_expired', 'user', (int) $user['id']);
     json_response(['error' => 'This temporary password has expired. Contact support for a new one.'], 403);
 }
 

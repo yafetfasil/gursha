@@ -187,7 +187,7 @@ $(function () {
     return;
   }
 
-  // Tabs (WAI-ARIA tabs pattern); the hash keeps the open tab on reload.
+  // Tabs; the hash keeps the open tab on reload.
   const $tabs = $('.seg-tab');
   function selectTab(id, focus) {
     $tabs.each(function () {

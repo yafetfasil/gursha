@@ -79,7 +79,7 @@ $(function () {
     $error.prop('hidden', true);
 
     if (!$form[0].checkValidity()) {
-      $form[0].reportValidity();   // the browser points at the first field that needs fixing
+      $form[0].reportValidity();
       return;
     }
     if (marker === null) {

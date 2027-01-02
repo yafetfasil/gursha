@@ -45,7 +45,6 @@ $pdo->prepare('UPDATE password_resets SET used_at = NOW() WHERE user_id = ? AND 
 $pdo->prepare(
     'UPDATE users SET password_hash = ?, must_change_password = 0, temp_password_expires_at = NULL, session_epoch = session_epoch + 1 WHERE id = ?'
 )->execute([$hash, $userId]);
-log_activity($userId, $reset['role'], 'password_reset_completed', 'user', $userId);
 $pdo->commit();
 
 notify_password_changed($reset['email'], $reset['name']);

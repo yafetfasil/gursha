@@ -67,12 +67,10 @@ $(function () {
     return null;
   }
 
-  // Every dialog's Cancel button just closes it.
   $('.modal .js-cancel').on('click', function () {
     this.closest('dialog').close();
   });
 
-  // ---- Sections ----
   $('#category-form').on('submit', function (event) {
     event.preventDefault();
     $menuError.prop('hidden', true);
@@ -112,7 +110,7 @@ $(function () {
       .fail(function (xhr) { $error.text(Gursha.errorMessage(xhr)).prop('hidden', false); });
   });
 
-  // A small "are you sure?" dialog used for deleting sections and removing dishes.
+  // Confirm dialog for deleting sections and removing dishes.
   function askConfirm(title, text, yesLabel, action) {
     $('#confirm-title').text(title);
     $('#confirm-text').text(text);
@@ -139,7 +137,6 @@ $(function () {
     });
   });
 
-  // ---- Dishes ----
   function openDishDialog(categoryId, item) {
     editing = item ? item.id : null;
     const $select = $('#d-category').empty();

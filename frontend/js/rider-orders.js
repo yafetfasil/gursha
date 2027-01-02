@@ -197,8 +197,8 @@ $(function () {
       return;
     }
     $('#available-hint').text(orders.length === 0
-      ? 'No orders to take right now. This list refreshes by itself.'
-      : 'Nearest pickup first. You can take one order at a time.');
+      ? 'No orders to take right now.'
+      : 'Nearest pickup first.');
     orders.forEach(function (order) {
       const $card = Gursha.fromTemplate('available-template');
       $card.attr('data-ref', order.ref);
@@ -311,8 +311,7 @@ $(function () {
     if (!active) {
       return;
     }
-    $('#call-text').text('In the live service this call goes through a masked number, so you and ' +
-      active.customer.first_name + ' never see each other\'s real numbers. This demo does not place calls.');
+    $('#call-text').text('Calls go through a masked number. Not placed in this demo.');
     document.getElementById('call-dialog').showModal();
   });
 

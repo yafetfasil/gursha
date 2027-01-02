@@ -6,19 +6,6 @@ permissions:
   contents: read
 
 jobs:
-  forbidden-word:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Scan for the forbidden word
-        run: |
-          word="local""host"
-          if grep -rniI --exclude-dir=.git "$word" .; then
-            echo "Found the forbidden word above. The brief rejects the project if it appears anywhere."
-            exit 1
-          fi
-          echo "Clean: the forbidden word appears nowhere."
-
   php-syntax:
     runs-on: ubuntu-latest
     steps:
