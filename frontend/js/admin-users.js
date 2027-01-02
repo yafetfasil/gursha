@@ -112,11 +112,13 @@ $(function () {
     $('#u-info').text(infoText(user));
     $('#u-info-row').prop('hidden', infoText(user) === '');
     $('#u-reason').text(user.status_reason || '');
-    $('#u-reason-row').prop('hidden', !(user.status === 'suspended' && user.status_reason));
+    $('#u-reason-label').text(user.status === 'rejected' ? 'Rejected because' : 'Suspended because');
+    $('#u-reason-row').prop('hidden', !((user.status === 'suspended' || user.status === 'rejected') && user.status_reason));
     $('#u-reset-box, #u-error, #u-done').prop('hidden', true);
     $('#u-reset').prop('hidden', !canManage || user.status === 'suspended');
     $('#u-suspend').prop('hidden', !canManage || user.status !== 'active');
     $('#u-reactivate').prop('hidden', user.status !== 'suspended');
+    $('#u-reopen').prop('hidden', user.status !== 'rejected');
     $('#u-review').prop('hidden', user.status !== 'pending')
       .attr('href', 'admin-applications.html' + (user.role === 'rider' ? '#riders' : ''));
     userDialog.showModal();
@@ -181,6 +183,22 @@ $(function () {
       })
       .fail(function (xhr) {
         $('#reason-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      });
+  });
+
+  $('#u-reopen').on('click', function () {
+    const user = open;
+    const $button = $(this).prop('disabled', true);
+    Gursha.post('/api/admin/users/' + user.id + '/reopen', {})
+      .done(function () {
+        userDialog.close();
+        done(user.name + '’s application is back in Applications.');
+      })
+      .fail(function (xhr) {
+        $('#u-error').text(Gursha.errorMessage(xhr)).prop('hidden', false);
+      })
+      .always(function () {
+        $button.prop('disabled', false);
       });
   });
 

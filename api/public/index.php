@@ -80,6 +80,7 @@ $patternRoutes = [
     'POST #^/api/admin/users/([0-9]+)/(suspend|reactivate)$#' => 'admin_user_action',
     'POST #^/api/admin/users/([0-9]+)/reset-password$#' => 'admin_password_reset',
     'POST #^/api/admin/users/([0-9]+)/reset-link$#' => 'admin_reset_link',
+    'POST #^/api/admin/users/([0-9]+)/reopen$#' => 'admin_reopen',
     'GET #^/api/admin/restaurants/([0-9]+)$#' => 'admin_restaurant_view',
     'POST #^/api/admin/restaurants/([0-9]+)$#' => 'admin_restaurant_action',
     'POST #^/api/admin/restaurants/([0-9]+)/(suspend|reactivate)$#' => 'admin_restaurant_action',
