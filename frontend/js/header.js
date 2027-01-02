@@ -59,7 +59,11 @@ $(function () {
       .append($('<p class="account-menu-email"></p>').text(user.email))
       .appendTo($menu);
 
-    menuLinks(user).concat([{ label: 'Account', href: 'account.html' }]).forEach(function (link) {
+    const links = menuLinks(user);
+    if (user.status === 'active') {
+      links.push({ label: 'Account', href: 'account.html' });
+    }
+    links.forEach(function (link) {
       $('<a class="account-menu-item" role="menuitem"></a>').attr('href', link.href).text(link.label).appendTo($menu);
     });
     $('<button class="account-menu-item js-logout" type="button" role="menuitem">Log out</button>').appendTo($menu);
@@ -158,6 +162,7 @@ $(function () {
 
   // One role per account (BR-1, BR-13): partner, rider and admin accounts stay in their own area.
   const CUSTOMER_PAGES = ['', 'index.html', 'restaurant.html', 'checkout.html', 'order.html', 'orders.html'];
+  const APPLICANT_PAGES = ['application-status.html', 'help.html', 'privacy.html'];
   function homeFor(user) {
     if (user.role === 'admin') {
       return 'admin.html';
@@ -170,6 +175,11 @@ $(function () {
     // BR-94: after a password reset, the new password comes first (the API refuses everything else).
     if (user && user.must_change_password && page !== 'change-password.html') {
       window.location.replace('change-password.html');
+      return;
+    }
+    // Pending and rejected applicants may only read their application status (BR-7).
+    if (user && user.status !== 'active' && APPLICANT_PAGES.indexOf(page) === -1) {
+      window.location.replace('application-status.html');
       return;
     }
     if (user && user.role !== 'customer' && CUSTOMER_PAGES.indexOf(page) !== -1) {
